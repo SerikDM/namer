@@ -8,7 +8,7 @@ jobs:
       matrix:
         yq: [mikefarah, kislyuk]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # ubuntu-latest ships mikefarah/yq (Go); swap in kislyuk/yq (Python) for the other leg
       - if: matrix.yq == 'kislyuk'
         run: |
