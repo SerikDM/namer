@@ -4,7 +4,7 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-usage: namer-used ARG...
+usage: namer-used [--] ARG...
 
 Each ARG is one of:
   -                 read names from stdin
@@ -55,7 +55,7 @@ from_arg() {
   else
     [[ -e $arg ]] && printf "namer-used: hint: '%s' is read as a name; use ./%s for the path\n" "$arg" "$arg" >&2
     while IFS= read -r token; do
-      if [[ ! $token =~ ^[A-Za-z0-9-]+$ ]]; then
+      if [[ ! $token =~ ^[A-Za-z0-9][A-Za-z0-9-]*$ ]]; then
         [[ -e $token ]] && die "not a valid name: '$token' (did you mean ./$token?)"
         die "not a valid name: '$token' (names are letters, digits and hyphens)"
       fi
@@ -65,9 +65,10 @@ from_arg() {
 }
 
 case ${1:-} in
-  "") usage >&2; exit 1 ;;
   -h | --help) usage; exit 0 ;;
+  --) shift ;; # namer passes its --unused values after --, so "-h" there is a name
 esac
+(($#)) || { usage >&2; exit 1; }
 
 out=$(for arg in "$@"; do from_arg "$arg"; done)
 [[ -n $out ]] && tr '[:upper:]' '[:lower:]' <<<"$out" | sort -u

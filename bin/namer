@@ -44,7 +44,7 @@ check_theme() {
     check_theme "$right"
     return
   fi
-  [[ -f $(theme_list "$1") ]] || die "unknown theme '$1' (see: namer themes)"
+  [[ $1 =~ ^[a-z0-9]+(-[a-z0-9]+)*$ && -f $(theme_list "$1") ]] || die "unknown theme '$1' (see: namer themes)"
 }
 
 # Two-word pairs. $1: field, $2: file of left items, stdin: right items; both "id" or
@@ -128,12 +128,16 @@ cmd_list() {
   [[ -n $names ]] || die "no names match"
   if ((${#unused[@]})); then
     tool=$(used_tool)
-    used=$("$tool" "${unused[@]}")
+    used=$("$tool" -- "${unused[@]}")
     names=$(awk -F'\t' 'NR == FNR { used[$0]; next } !($1 in used)' <(printf '%s\n' "$used") - <<<"$names")
     [[ -n $names ]] || die "every matching name in '$theme' is already used"
   fi
   [[ $field == name ]] && names=$(cut -f2 <<<"$names")
-  if [[ -n $count ]]; then sample "$count" <<<"$names"; else printf '%s\n' "$names"; fi
+  [[ -z $count ]] && { printf '%s\n' "$names"; return; }
+  local available
+  available=$(wc -l <<<"$names")
+  ((count <= available)) || die "only $available names available, asked for $count"
+  sample "$count" <<<"$names"
 }
 
 cmd_pick() {
@@ -147,7 +151,7 @@ cmd_themes() {
   local f
   (($# == 0)) || die "usage: namer themes"
   for f in "$NAMER_HOME"/lists/*.txt; do
-    [[ -f $f ]] && printf '%-12s %4d\n' "$(basename "$f" .txt)" "$(wc -l <"$f" | tr -d ' ')"
+    if [[ -f $f ]]; then printf '%-12s %4d\n' "$(basename "$f" .txt)" "$(wc -l <"$f")"; fi
   done
 }
 

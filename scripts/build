@@ -30,7 +30,8 @@ def allowed: (.meta.extra_fields // {}) | if type == "object" then keys else [] 
      else
        . as $it
        | ($it.id | if type == "string" then . else "?" end) as $id
-       | (if ($it.id | type) != "string" then "item \($it | tojson): id missing"
+       | (if $it.id == null then "item \($it | tojson): id missing"
+          elif ($it.id | type) != "string" then "\($it.id | tojson): id must be a string (quote it)"
           elif ($it.id | test("^[a-z0-9]+(-[a-z0-9]+)*$") | not) then "\($id): id must be lowercase a-z/0-9 words joined by single hyphens"
           elif ($it.id | length) > 20 then "\($id): id is longer than 20 characters"
           else empty end),
@@ -39,10 +40,16 @@ def allowed: (.meta.extra_fields // {}) | if type == "object" then keys else [] 
           else empty end),
          (($it.extra // {})
           | if type != "object" then "\($id): extra must be a mapping"
-            else keys[] | select(IN($allowed[]) | not) | "\($id): extra.\(.) is not declared in meta.extra_fields"
+            else to_entries[]
+              | if (.key | IN($allowed[]) | not) then "\($id): extra.\(.key) is not declared in meta.extra_fields"
+                elif (.value | type | IN("string", "number", "boolean") | not)
+                  or (.value | type == "string" and (. == "" or test("[[:cntrl:]]")))
+                then "\($id): extra.\(.key) must be one line of text, a number or true/false"
+                else empty end
             end)
      end),
-  ([items[] | objects | .id | strings] | group_by(.) | map(select(length > 1) | .[0]) | .[] | "\(.): duplicate id")
+  ([items[] | objects | .id | strings] | group_by(.) | map(select(length > 1) | .[0]) | .[] | "\(.): duplicate id"),
+  ([items[] | objects | .name | strings] | group_by(.) | map(select(length > 1) | .[0]) | .[] | "\(.): duplicate name")
 JQ
 
 out=$(mktemp -d)

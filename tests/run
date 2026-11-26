@@ -97,6 +97,9 @@ expect "themes takes no arguments" 1 "usage: namer themes" -- "$namer" themes fo
 expect "unknown theme" 1 "unknown theme" -- "$fn" pick nope
 expect "unknown option" 1 "unknown option '--bogus'" -- "$fn" pick right --bogus
 expect "-n must be a positive number" 1 "positive number" -- "$fn" pick right -n 0
+expect "-n larger than the pool is an error" 1 "only 7 names available, asked for 8" -- "$fn" pick right -n 8
+expect "theme must be a plain name, not a path" 1 "unknown theme" -- "$fn" pick ../lists/right
+check "errors print nothing on stdout" '[[ -z $("$fn" pick nope 2>/dev/null) ]]'
 out=$("$fn" pick right -n 7)
 check "pick -n gives distinct names" '[[ $(sort -u <<<"$out" | wc -l) -eq 7 ]]' "$out"
 eq "list prints every name" "bear cat lark longerword x y-z z" -- "$fn" list right
@@ -144,6 +147,11 @@ bad "double hyphen" "id must be" t.yml $'meta: {theme: t}\nitems: [{id: a--b, na
 bad "long id" "longer than 20" t.yml $'meta: {theme: t}\nitems: [{id: abcdefghijklmnopqrstu, name: A}]'
 bad "missing name" "name missing" t.yml $'meta: {theme: t}\nitems: [{id: a}]'
 bad "control character in name" "control character" t.json '{"meta": {"theme": "t"}, "items": [{"id": "a", "name": "A\tB"}]}'
+bad "unquoted numeric id" "1984: id must be a string" t.yml $'meta: {theme: t}\nitems: [{id: 1984, name: A}]'
+bad "duplicate name" "A: duplicate name" t.yml $'meta: {theme: t}\nitems: [{id: a, name: A}, {id: b, name: A}]'
+bad "extra value is a list" "extra.k must be one line" t.yml $'meta: {theme: t, extra_fields: {k: x}}\nitems: [{id: a, name: A, extra: {k: [1, 2]}}]'
+bad "extra value has a newline" "extra.k must be one line" t.json '{"meta": {"theme": "t", "extra_fields": {"k": "x"}}, "items": [{"id": "a", "name": "A", "extra": {"k": "a\nb"}}]}'
+bad "extra value is empty" "extra.k must be one line" t.json '{"meta": {"theme": "t", "extra_fields": {"k": "x"}}, "items": [{"id": "a", "name": "A", "extra": {"k": ""}}]}'
 bad "duplicate id" "a: duplicate id" t.yml $'meta: {theme: t}\nitems: [{id: a, name: A}, {id: a, name: B}]'
 bad "undeclared extra" "extra.colour is not declared" t.yml $'meta: {theme: t, extra_fields: {color: x}}\nitems: [{id: a, name: A, extra: {colour: red}}]'
 bad "theme/file mismatch" "meta.theme must be" t.yml $'meta: {theme: other}\nitems: [{id: a, name: A}]'
@@ -181,6 +189,8 @@ eq "directory: subdirs and files without extension" "kyoto lisbon porto tokyo" -
 eq "~ is expanded to HOME" "oslo" -- env HOME="$work/home" "$used" "~/names/list"
 expect "missing path is an error" 1 "no such file" -- "$used" "$work/nope"
 expect "invalid name is an error" 1 "not a valid name" -- "$used" "a_b"
+expect "an option-like word is not a name" 1 "not a valid name: '-x'" -- "$used" a -x
+expect "after --, -h is a name, not help" 1 "not a valid name: '-h'" -- "$used" -- -h
 expect "bare file name suggests ./" 1 "did you mean ./used.txt" -- sh -c "cd '$work' && '$used' used.txt"
 expect "bare word naming a path: hint" 0 "hint: 'wt' is read as a name" -- sh -c "cd '$work' && '$used' wt"
 eq "bare word naming a path: still a name" "wt" -- sh -c "cd '$work' && '$used' wt"
@@ -203,6 +213,7 @@ eq "pick's default -n does not swallow options" "x" -- "$fn" pick right --unused
 expect "all names used is an error" 1 "already used" -- "$fn" pick right --where kind=mammal --unused bear,cat
 expect "namer-used errors are passed through" 1 "no such file" -- "$fn" pick right --unused ./nope
 expect "--unused needs an argument" 1 "needs an argument" -- "$fn" pick right --unused
+expect "--unused -h is not namer-used's help" 1 "not a valid name: '-h'" -- "$fn" pick right --unused -h
 
 echo "pair themes"
 eq "pairs alliterate, skip same word, drop over 20 chars" "bold-bear brave-bear calm-cat longlonglong-lark x-y-x" -- \
@@ -235,7 +246,7 @@ eq "finds namer-used on PATH" "x" -- env PATH="$repo/bin:$PATH" "$home/bin/namer
 expect "namer-used missing" 1 "namer-used not found" -- env PATH=/usr/bin:/bin "$home/bin/namer" list right --unused bear
 noshuf="$tmp/noshuf"
 mkdir -p "$noshuf"
-for c in bash awk sort cut cat readlink dirname tr; do ln -s "$(command -v "$c")" "$noshuf/$c"; done
+for c in bash awk sort cut cat readlink dirname tr wc; do ln -s "$(command -v "$c")" "$noshuf/$c"; done
 # busybox awk seeds srand() from the clock in seconds: the case the $RANDOM seed fixes
 command -v busybox >/dev/null && ln -sf "$(command -v busybox)" "$noshuf/awk"
 out=$(PATH=$noshuf "$namer" pick adjectives+animals --any-letter -n 3)
