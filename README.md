@@ -41,7 +41,7 @@ namer list mythology --where tradition=norse
 namer info prometheus                        # every theme that has it, with all fields
 ```
 
-The CLI needs bash, coreutils (`shuf`) and awk, and reads only `lists/`: copying `bin/`
+The CLI needs bash, coreutils (`shuf`), sed and awk, and reads only `lists/`: copying `bin/`
 and `lists/` is a full install.
 
 Names go to stdout, one per line; errors go to stderr. Exit status is 0 on success,

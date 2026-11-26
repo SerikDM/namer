@@ -3,9 +3,9 @@
 # Behavior is tested on small fixture themes; the real lists only get sanity checks.
 set -uo pipefail
 
-repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-namer=$repo/bin/namer
-used=$repo/bin/namer-used
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+namer=$root/bin/namer
+used=$root/bin/namer-used
 pass=0 fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -13,12 +13,13 @@ trap 'rm -rf "$tmp"' EXIT
 ok() { pass=$((pass + 1)); printf '  ok   %s\n' "$1"; }
 ko() { fail=$((fail + 1)); printf '  FAIL %s\n%s\n' "$1" "${2:-}" | sed '2,$s/^/       /'; }
 check() { if eval "$2"; then ok "$1"; else ko "$1" "${3:-}"; fi; }
+dashes() { [[ $1 == -- ]] || { echo "${FUNCNAME[1]}: missing -- in '$2'" >&2; exit 2; }; }
 
 # expect <description> <exit-code> <pattern-or-empty> -- command...
 # The exit code must match and stdout+stderr must match the pattern.
 expect() {
   local desc=$1 code=$2 pattern=$3 out rc
-  [[ ${4:-} == -- ]] || { echo "expect: missing -- in '$desc'" >&2; exit 2; }
+  dashes "${4:-}" "$desc"
   shift 4
   out=$("$@" 2>&1)
   rc=$?
@@ -32,7 +33,7 @@ expect() {
 # The command must exit 0 and print exactly these lines, in any order.
 eq() {
   local desc=$1 want=$2 got rc
-  [[ ${3:-} == -- ]] || { echo "eq: missing -- in '$desc'" >&2; exit 2; }
+  dashes "${3:-}" "$desc"
   shift 3
   got=$("$@" 2>/dev/null)
   rc=$?
@@ -43,15 +44,20 @@ eq() {
   fi
 }
 
-# A scratch NAMER_HOME with the code and the given source files.
+# A scratch copy of the repo with the code and the given source files.
 scratch() {
-  local home="$tmp/$1"
+  local copy="$tmp/$1"
   shift
-  mkdir -p "$home/sources" "$home/lists"
-  cp -r "$repo/bin" "$repo/scripts" "$home/"
-  for f in "$@"; do cp "$f" "$home/sources/"; done
-  printf '%s\n' "$home"
+  mkdir -p "$copy/sources" "$copy/lists"
+  cp -r "$root/bin" "$root/scripts" "$copy/"
+  for f in "$@"; do cp "$f" "$copy/sources/"; done
+  printf '%s\n' "$copy"
 }
+
+# Small wrappers so tests can pass whole commands to expect and eq.
+in_dir() { (cd "$1" && "${@:2}"); }
+with_stdin() { printf '%s\n' "$1" | "${@:2}"; }
+theme_names() { "$namer" themes | cut -d' ' -f1; }
 
 # Fixture themes. Designed cases: same first letter (b, c, l, x), a pair over 20 chars
 # (longlonglong-longerword), an id in both themes (x), and a pair reachable two ways
@@ -76,11 +82,11 @@ fx=$(scratch fixture "$tmp/left.json" "$tmp/right.json")
 fn=$fx/bin/namer
 
 echo "real lists"
-expect "build --check passes on committed lists" 0 "^ok:" -- "$repo/scripts/build" --check
-eq "themes lists every theme" "adjectives animals cities mythology plants spacecraft" -- \
-  sh -c "'$namer' themes | cut -d' ' -f1"
+expect "build --check passes on committed lists" 0 "^ok:" -- "$root/scripts/build" --check
+themes=$(for f in "$root"/sources/*; do f=${f##*/}; echo "${f%.*}"; done | sort | tr '\n' ' ')
+eq "themes lists every theme" "${themes% }" -- theme_names
 id=$("$namer" pick cities)
-check "pick prints an id from the list" 'grep -qxF -- "$id" "$repo/lists/cities.txt"' "$id"
+check "pick prints an id from the list" 'grep -qxF -- "$id" "$root/lists/cities.txt"' "$id"
 for mode in "" --any-letter; do
   pairs=$("$namer" list adjectives+animals $mode)
   bad=$(awk -v any="${mode:+1}" '{ split($0, w, "-") }
@@ -93,13 +99,14 @@ echo "cli"
 expect "no arguments: usage, exit 2" 2 "^usage" -- "$namer"
 expect "help: exit 0" 0 "^usage" -- "$namer" help
 expect "--help after a command: exit 0" 0 "^usage" -- "$namer" pick --help
-check "no result exits 1" '"$fn" pick right --where kind=fish 2>/dev/null; [[ $? == 1 ]]'
+expect "no result exits 1" 1 "no names match" -- "$fn" pick right --where kind=fish
 expect "unknown command" 2 "^usage" -- "$namer" frobnicate
 expect "themes takes no arguments" 2 "usage: namer themes" -- "$namer" themes foo
 expect "unknown theme" 2 "unknown theme" -- "$fn" pick nope
 expect "unknown option" 2 "unknown option '--bogus'" -- "$fn" pick right --bogus
 expect "-n must be a positive number" 2 "positive number" -- "$fn" pick right -n 0
 expect "-n larger than the pool is an error" 1 "only 7 names available, asked for 8" -- "$fn" pick right -n 8
+expect "...singular for one" 1 "only 1 name available" -- "$fn" pick right --where size=big -n 2
 expect "theme must be a plain name, not a path" 2 "unknown theme" -- "$fn" pick ../lists/right
 check "errors print nothing on stdout" '[[ -z $("$fn" pick nope 2>/dev/null) ]]'
 out=$("$fn" pick right -n 7)
@@ -115,10 +122,12 @@ eq "--name prints display names" "Big Bear" -- "$fn" list right --where size=big
 
 echo "info"
 expect "info shows all fields" 0 "kind: mammal" -- "$fn" info bear
-eq "info shows every theme that has the id" "left/x right/x" -- sh -c "'$fn' info x | grep /"
-eq "info --theme limits to one theme" "right/x" -- sh -c "'$fn' info x --theme right | grep /"
+out=$("$fn" info x)
+want=$'left/x\n  name: X\n\nright/x\n  name: X'
+check "info: every theme with the id, a blank line between, no empty fields" '[[ $out == "$want" ]]' "$out"
 out=$("$fn" info x --theme right)
-check "info skips fields the item does not have" '[[ $out == $'"'"'right/x\n  name: X'"'"' ]]' "$out"
+want=$'right/x\n  name: X'
+check "info --theme limits to one theme" '[[ $out == "$want" ]]' "$out"
 expect "info unknown id" 1 "no name 'nope'" -- "$fn" info nope
 expect "info rejects extra arguments" 2 "usage: namer info" -- "$fn" info x --bogus
 expect "info rejects combined themes" 2 "single theme" -- "$fn" info x --theme left+right
@@ -132,23 +141,23 @@ cat >"$tmp/colors.json" <<'EOF'
   {"id": "sea-green", "name": "Sea Green"}
  ]}
 EOF
-home=$(scratch mixed "$tmp/colors.json" "$repo/sources/spacecraft.yml")
-expect "build reads JSON and YAML side by side" 0 "colors +3" -- "$home/scripts/build"
-eq "yaml theme: --where and --name" "Millennium Falcon" -- sh -c \
-  "'$home/bin/namer' list spacecraft --where franchise='Star Wars' --name | grep -x 'Millennium Falcon'"
-eq "--where on a boolean" "Red" -- "$home/bin/namer" list colors --where warm=true --name
-eq "--where on false" "Blue" -- "$home/bin/namer" list colors --where warm=false --name
-eq "tsv: header, then id, name and fields; missing is empty" "id	name	warm|red	Red	true|blue	Blue	false|sea-green	Sea Green	" -- \
-  sh -c "tr '\n' '|' <'$home/lists/colors.tsv' | sed 's/|$//'"
+copy=$(scratch mixed "$tmp/colors.json" "$root/sources/spacecraft.yml")
+expect "build reads JSON and YAML side by side" 0 "colors +3" -- "$copy/scripts/build"
+eq "yaml theme: --where and --name" "TARDIS" -- "$copy/bin/namer" list spacecraft --where "franchise=Doctor Who" --name
+eq "--where on a boolean" "Red" -- "$copy/bin/namer" list colors --where warm=true --name
+eq "--where on false" "Blue" -- "$copy/bin/namer" list colors --where warm=false --name
+want=$'id\tname\twarm\nred\tRed\ttrue\nblue\tBlue\tfalse\nsea-green\tSea Green\t'
+check "tsv: header, then id, name and fields; missing is empty" '[[ $(<"$copy/lists/colors.tsv") == "$want" ]]' \
+  "$(<"$copy/lists/colors.tsv")"
 
 echo "validation"
 n=0
 bad() { # bad <description> <pattern> <file-name> <content>
-  local home
+  local copy
   n=$((n + 1))
   printf '%s\n' "$4" >"$tmp/$3"
-  home=$(scratch "bad-$n" "$tmp/$3")
-  expect "rejects: $1" 1 "$2" -- "$home/scripts/build"
+  copy=$(scratch "bad-$n" "$tmp/$3")
+  expect "rejects: $1" 1 "$2" -- "$copy/scripts/build"
   rm -f "$tmp/$3"
 }
 bad "uppercase id" "id must be" t.yml $'meta: {theme: t}\nitems: [{id: Foo, name: Foo}]'
@@ -168,19 +177,20 @@ bad "theme/file mismatch" "meta.theme must be" t.yml $'meta: {theme: other}\nite
 bad "invalid theme name" "theme name must be" a+b.json '{"meta": {"theme": "a+b"}, "items": [{"id": "a", "name": "A"}]}'
 bad "empty items" "non-empty list" t.json '{"meta": {"theme": "t"}, "items": []}'
 bad "broken json" "cannot parse" t.json '{"meta": '
-home=$(scratch dup "$tmp/colors.json")
-cp "$tmp/colors.json" "$home/sources/colors.yml"
-expect "rejects: theme with two sources" 1 "more than one source" -- "$home/scripts/build"
+bad "empty file" "cannot parse|meta: missing" t.yml ''
+copy=$(scratch dup "$tmp/colors.json")
+cp "$tmp/colors.json" "$copy/sources/colors.yml"
+expect "rejects: theme with two sources" 1 "more than one source" -- "$copy/scripts/build"
 
 echo "check mode"
-home=$(scratch stale "$tmp/colors.json")
-"$home/scripts/build" >/dev/null
-expect "check passes after build" 0 "^ok:" -- "$home/scripts/build" --check
-echo extra-line >>"$home/lists/colors.txt"
-expect "check fails on a stale list" 1 "out of date" -- "$home/scripts/build" --check
-touch "$home/lists/ghost.txt"
-"$home/scripts/build" >/dev/null
-check "build removes lists without a source" '[[ ! -e $home/lists/ghost.txt ]]'
+copy=$(scratch stale "$tmp/colors.json")
+"$copy/scripts/build" >/dev/null
+expect "check passes after build" 0 "^ok:" -- "$copy/scripts/build" --check
+echo extra-line >>"$copy/lists/colors.txt"
+expect "check fails on a stale list" 1 "out of date" -- "$copy/scripts/build" --check
+touch "$copy/lists/ghost.txt"
+"$copy/scripts/build" >/dev/null
+check "build removes lists without a source" '[[ ! -e $copy/lists/ghost.txt ]]'
 
 echo "namer-used"
 work="$tmp/used"
@@ -192,7 +202,7 @@ printf 'oslo\n' >"$work/home/names/list"
 expect "no arguments prints usage" 2 "usage" -- "$used"
 eq "literal names, commas and spaces, lowercased" "lisbon porto rome" -- "$used" "Lisbon, porto" rome
 eq "duplicates are printed once" "a" -- "$used" a A a,a
-eq "stdin with -" "a b" -- sh -c "printf 'b a' | '$used' -"
+eq "stdin with -" "a b" -- with_stdin "b a" "$used" -
 eq "file: comments, commas, newlines" "lisbon porto tokyo" -- "$used" "$work/used.txt"
 eq "directory: subdirs and files without extension" "kyoto lisbon porto tokyo" -- "$used" "$work/wt"
 # shellcheck disable=SC2088 # namer-used expands the literal ~ itself
@@ -201,10 +211,11 @@ expect "missing path is an error" 1 "no such file" -- "$used" "$work/nope"
 expect "invalid name is an error" 2 "not a valid name" -- "$used" "a_b"
 expect "an option-like word is not a name" 2 "not a valid name: '-x'" -- "$used" a -x
 expect "after --, -h is a name, not help" 2 "not a valid name: '-h'" -- "$used" -- -h
-expect "bare file name suggests ./" 2 "did you mean ./used.txt" -- sh -c "cd '$work' && '$used' used.txt"
-expect "bare word naming a path: hint" 0 "hint: 'wt' is read as a name" -- sh -c "cd '$work' && '$used' wt"
-eq "bare word naming a path: still a name" "wt" -- sh -c "cd '$work' && '$used' wt"
-eq ". is a path" "kyoto lisbon porto tokyo" -- sh -c "cd '$work/wt' && '$used' ."
+expect "bare file name suggests ./" 2 "did you mean ./used.txt" -- in_dir "$work" "$used" used.txt
+check "...in one message" '[[ $(in_dir "$work" "$used" used.txt 2>&1 | wc -l) -eq 1 ]]'
+expect "bare word naming a path: hint" 0 "hint: 'wt' is read as a name" -- in_dir "$work" "$used" wt
+eq "bare word naming a path: still a name" "wt" -- in_dir "$work" "$used" wt
+eq ". is a path" "kyoto lisbon porto tokyo" -- in_dir "$work/wt" "$used" .
 
 git_repo="$work/repo"
 git init -q -b main "$git_repo"
@@ -217,7 +228,7 @@ eq "git repo: branches (full + last segment) and worktrees" \
 echo "namer --unused"
 eq "skips used names" "lark longerword x y-z z" -- "$fn" list right --unused bear,cat
 eq "is repeatable" "x y-z" -- "$fn" list right --unused bear --unused cat,lark --unused "longerword z"
-eq "reads stdin with -" "cat" -- sh -c "echo bear | '$fn' list right --where kind=mammal --unused -"
+eq "reads stdin with -" "cat" -- with_stdin bear "$fn" list right --where kind=mammal --unused -
 eq "filters by id with --name" "Cat" -- "$fn" list right --where kind=mammal --unused bear --name
 eq "pick's default -n does not swallow options" "x" -- "$fn" pick right --unused bear,cat,lark,longerword,z,y-z
 expect "all names used is an error" 1 "already used" -- "$fn" pick right --where kind=mammal --unused bear,cat
@@ -246,20 +257,20 @@ expect "empty part is rejected" 2 "exactly two themes" -- "$fn" pick left+
 
 echo "install and environment"
 mkdir -p "$tmp/install"
-ln -s "$repo/bin/namer" "$tmp/install/namer"
+ln -s "$root/bin/namer" "$tmp/install/namer"
 expect "runs through a symlink, finds namer-used next to the real file" 0 "^[a-z0-9-]+$" -- \
   "$tmp/install/namer" pick cities --unused lisbon
-home=$(scratch onpath "$tmp/right.json")
-"$home/scripts/build" >/dev/null
-rm "$home/bin/namer-used"
-eq "finds namer-used on PATH" "x" -- env PATH="$repo/bin:$PATH" "$home/bin/namer" list right --unused bear,cat,lark,longerword,z,y-z
-expect "namer-used missing" 1 "namer-used not found" -- env PATH=/usr/bin:/bin "$home/bin/namer" list right --unused bear
+copy=$(scratch onpath "$tmp/right.json")
+"$copy/scripts/build" >/dev/null
+rm "$copy/bin/namer-used"
+eq "finds namer-used on PATH" "x" -- env PATH="$root/bin:$PATH" "$copy/bin/namer" list right --unused bear,cat,lark,longerword,z,y-z
+expect "namer-used missing" 1 "namer-used not found" -- env PATH=/usr/bin:/bin "$copy/bin/namer" list right --unused bear
 bare="$tmp/bare"
 mkdir -p "$bare/path"
-cp -r "$repo/bin" "$fx/lists" "$bare/"
-for c in bash awk basename cat cut dirname grep readlink shuf sort tr wc; do ln -s "$(command -v "$c")" "$bare/path/$c"; done
-eq "needs only bin/, lists/, bash, coreutils and awk" "Cat" -- \
-  env PATH="$bare/path" "$bare/bin/namer" pick right --where size=small --where kind=mammal --name --unused bear
+cp -r "$root/bin" "$fx/lists" "$bare/"
+for c in bash awk cat cut readlink sed shuf sort tr wc; do ln -s "$(command -v "$c")" "$bare/path/$c"; done
+eq "needs only bin/, lists/, bash, coreutils, sed and awk" "Lark" -- \
+  env PATH="$bare/path" "$bare/bin/namer" pick right --where size=small --unused cat --name
 expect "info, without jq or yq" 0 "kind: mammal" -- env PATH="$bare/path" "$bare/bin/namer" info cat
 
 echo

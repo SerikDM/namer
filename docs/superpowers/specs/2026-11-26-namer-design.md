@@ -43,7 +43,7 @@ Conductor's 295-city pool shows a curated list is the valuable part.
   `list <theme> [...]`, `info <id> [--theme t]`; `<theme>` may be `A+B`.
 - Contract: names on stdout, errors on stderr; exit 0 ok, 1 no result, 2 wrong command.
   Stability promises for `lists/` are in the README.
-- Runtime needs bash, coreutils (`shuf`) and awk. macOS is best effort: supported when
+- Runtime needs bash, coreutils (`shuf`), sed and awk. macOS is best effort: supported when
   free, no workarounds.
 - Public repo: code MIT, lists CC0 (written from scratch, not copied); spacecraft `extra`
   limited to franchise and class, with a trademark notice.
