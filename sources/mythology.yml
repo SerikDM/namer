@@ -1,0 +1,326 @@
+meta:
+  theme: mythology
+  description: Gods, heroes, creatures and places from world mythologies
+  license: CC0-1.0
+  extra_fields:
+    tradition: Mythology it comes from (greek, norse, egyptian, ...)
+    kind: deity, hero, figure, creature, place or object
+
+items:
+  # Greek
+  - {id: zeus, name: "Zeus", extra: {tradition: greek, kind: deity}}
+  - {id: hera, name: "Hera", extra: {tradition: greek, kind: deity}}
+  - {id: athena, name: "Athena", extra: {tradition: greek, kind: deity}}
+  - {id: apollo, name: "Apollo", extra: {tradition: greek, kind: deity}}
+  - {id: artemis, name: "Artemis", extra: {tradition: greek, kind: deity}}
+  - {id: ares, name: "Ares", extra: {tradition: greek, kind: deity}}
+  - {id: aphrodite, name: "Aphrodite", extra: {tradition: greek, kind: deity}}
+  - {id: hermes, name: "Hermes", extra: {tradition: greek, kind: deity}}
+  - {id: hephaestus, name: "Hephaestus", extra: {tradition: greek, kind: deity}}
+  - {id: poseidon, name: "Poseidon", extra: {tradition: greek, kind: deity}}
+  - {id: hades, name: "Hades", extra: {tradition: greek, kind: deity}}
+  - {id: demeter, name: "Demeter", extra: {tradition: greek, kind: deity}}
+  - {id: dionysus, name: "Dionysus", extra: {tradition: greek, kind: deity}}
+  - {id: hestia, name: "Hestia", extra: {tradition: greek, kind: deity}}
+  - {id: persephone, name: "Persephone", extra: {tradition: greek, kind: deity}}
+  - {id: hecate, name: "Hecate", extra: {tradition: greek, kind: deity}}
+  - {id: eos, name: "Eos", extra: {tradition: greek, kind: deity}}
+  - {id: helios, name: "Helios", extra: {tradition: greek, kind: deity}}
+  - {id: selene, name: "Selene", extra: {tradition: greek, kind: deity}}
+  - {id: nyx, name: "Nyx", extra: {tradition: greek, kind: deity}}
+  - {id: gaia, name: "Gaia", extra: {tradition: greek, kind: deity}}
+  - {id: uranus, name: "Uranus", extra: {tradition: greek, kind: deity}}
+  - {id: cronus, name: "Cronus", extra: {tradition: greek, kind: deity}}
+  - {id: rhea, name: "Rhea", extra: {tradition: greek, kind: deity}}
+  - {id: atlas, name: "Atlas", extra: {tradition: greek, kind: deity}}
+  - {id: prometheus, name: "Prometheus", extra: {tradition: greek, kind: deity}}
+  - {id: hyperion, name: "Hyperion", extra: {tradition: greek, kind: deity}}
+  - {id: themis, name: "Themis", extra: {tradition: greek, kind: deity}}
+  - {id: nike, name: "Nike", extra: {tradition: greek, kind: deity}}
+  - {id: iris, name: "Iris", extra: {tradition: greek, kind: deity}}
+  - {id: pan, name: "Pan", extra: {tradition: greek, kind: deity}}
+  - {id: morpheus, name: "Morpheus", extra: {tradition: greek, kind: deity}}
+  - {id: hypnos, name: "Hypnos", extra: {tradition: greek, kind: deity}}
+  - {id: thanatos, name: "Thanatos", extra: {tradition: greek, kind: deity}}
+  - {id: eros, name: "Eros", extra: {tradition: greek, kind: deity}}
+  - {id: nemesis, name: "Nemesis", extra: {tradition: greek, kind: deity}}
+  - {id: tyche, name: "Tyche", extra: {tradition: greek, kind: deity}}
+  - {id: chaos, name: "Chaos", extra: {tradition: greek, kind: deity}}
+  - {id: erebus, name: "Erebus", extra: {tradition: greek, kind: deity}}
+  - {id: aether, name: "Aether", extra: {tradition: greek, kind: deity}}
+  - {id: nereus, name: "Nereus", extra: {tradition: greek, kind: deity}}
+  - {id: triton, name: "Triton", extra: {tradition: greek, kind: deity}}
+  - {id: proteus, name: "Proteus", extra: {tradition: greek, kind: deity}}
+  - {id: psyche, name: "Psyche", extra: {tradition: greek, kind: figure}}
+  - {id: achilles, name: "Achilles", extra: {tradition: greek, kind: hero}}
+  - {id: odysseus, name: "Odysseus", extra: {tradition: greek, kind: hero}}
+  - {id: heracles, name: "Heracles", extra: {tradition: greek, kind: hero}}
+  - {id: perseus, name: "Perseus", extra: {tradition: greek, kind: hero}}
+  - {id: theseus, name: "Theseus", extra: {tradition: greek, kind: hero}}
+  - {id: jason, name: "Jason", extra: {tradition: greek, kind: hero}}
+  - {id: orpheus, name: "Orpheus", extra: {tradition: greek, kind: hero}}
+  - {id: ajax, name: "Ajax", extra: {tradition: greek, kind: hero}}
+  - {id: hector, name: "Hector", extra: {tradition: greek, kind: hero}}
+  - {id: atalanta, name: "Atalanta", extra: {tradition: greek, kind: hero}}
+  - {id: icarus, name: "Icarus", extra: {tradition: greek, kind: figure}}
+  - {id: daedalus, name: "Daedalus", extra: {tradition: greek, kind: figure}}
+  - {id: pandora, name: "Pandora", extra: {tradition: greek, kind: figure}}
+  - {id: echo, name: "Echo", extra: {tradition: greek, kind: figure}}
+  - {id: narcissus, name: "Narcissus", extra: {tradition: greek, kind: figure}}
+  - {id: ariadne, name: "Ariadne", extra: {tradition: greek, kind: figure}}
+  - {id: penelope, name: "Penelope", extra: {tradition: greek, kind: figure}}
+  - {id: cassandra, name: "Cassandra", extra: {tradition: greek, kind: figure}}
+  - {id: electra, name: "Electra", extra: {tradition: greek, kind: figure}}
+  - {id: antigone, name: "Antigone", extra: {tradition: greek, kind: figure}}
+  - {id: calypso, name: "Calypso", extra: {tradition: greek, kind: figure}}
+  - {id: circe, name: "Circe", extra: {tradition: greek, kind: figure}}
+  - {id: medusa, name: "Medusa", extra: {tradition: greek, kind: creature}}
+  - {id: minotaur, name: "Minotaur", extra: {tradition: greek, kind: creature}}
+  - {id: cerberus, name: "Cerberus", extra: {tradition: greek, kind: creature}}
+  - {id: hydra, name: "Hydra", extra: {tradition: greek, kind: creature}}
+  - {id: chimera, name: "Chimera", extra: {tradition: greek, kind: creature}}
+  - {id: pegasus, name: "Pegasus", extra: {tradition: greek, kind: creature}}
+  - {id: sphinx, name: "Sphinx", extra: {tradition: greek, kind: creature}}
+  - {id: cyclops, name: "Cyclops", extra: {tradition: greek, kind: creature}}
+  - {id: siren, name: "Siren", extra: {tradition: greek, kind: creature}}
+  - {id: harpy, name: "Harpy", extra: {tradition: greek, kind: creature}}
+  - {id: centaur, name: "Centaur", extra: {tradition: greek, kind: creature}}
+  - {id: satyr, name: "Satyr", extra: {tradition: greek, kind: creature}}
+  - {id: griffin, name: "Griffin", extra: {tradition: greek, kind: creature}}
+  - {id: phoenix, name: "Phoenix", extra: {tradition: greek, kind: creature}}
+  - {id: typhon, name: "Typhon", extra: {tradition: greek, kind: creature}}
+  - {id: scylla, name: "Scylla", extra: {tradition: greek, kind: creature}}
+  - {id: charybdis, name: "Charybdis", extra: {tradition: greek, kind: creature}}
+  - {id: argus, name: "Argus", extra: {tradition: greek, kind: creature}}
+  - {id: talos, name: "Talos", extra: {tradition: greek, kind: creature}}
+  - {id: olympus, name: "Olympus", extra: {tradition: greek, kind: place}}
+  - {id: elysium, name: "Elysium", extra: {tradition: greek, kind: place}}
+  - {id: tartarus, name: "Tartarus", extra: {tradition: greek, kind: place}}
+  - {id: styx, name: "Styx", extra: {tradition: greek, kind: place}}
+  - {id: arcadia, name: "Arcadia", extra: {tradition: greek, kind: place}}
+  - {id: atlantis, name: "Atlantis", extra: {tradition: greek, kind: place}}
+
+  # Roman
+  - {id: jupiter, name: "Jupiter", extra: {tradition: roman, kind: deity}}
+  - {id: juno, name: "Juno", extra: {tradition: roman, kind: deity}}
+  - {id: minerva, name: "Minerva", extra: {tradition: roman, kind: deity}}
+  - {id: mars, name: "Mars", extra: {tradition: roman, kind: deity}}
+  - {id: venus, name: "Venus", extra: {tradition: roman, kind: deity}}
+  - {id: mercury, name: "Mercury", extra: {tradition: roman, kind: deity}}
+  - {id: neptune, name: "Neptune", extra: {tradition: roman, kind: deity}}
+  - {id: pluto, name: "Pluto", extra: {tradition: roman, kind: deity}}
+  - {id: vulcan, name: "Vulcan", extra: {tradition: roman, kind: deity}}
+  - {id: vesta, name: "Vesta", extra: {tradition: roman, kind: deity}}
+  - {id: ceres, name: "Ceres", extra: {tradition: roman, kind: deity}}
+  - {id: bacchus, name: "Bacchus", extra: {tradition: roman, kind: deity}}
+  - {id: diana, name: "Diana", extra: {tradition: roman, kind: deity}}
+  - {id: janus, name: "Janus", extra: {tradition: roman, kind: deity}}
+  - {id: saturn, name: "Saturn", extra: {tradition: roman, kind: deity}}
+  - {id: aurora, name: "Aurora", extra: {tradition: roman, kind: deity}}
+  - {id: luna, name: "Luna", extra: {tradition: roman, kind: deity}}
+  - {id: sol, name: "Sol", extra: {tradition: roman, kind: deity}}
+  - {id: fortuna, name: "Fortuna", extra: {tradition: roman, kind: deity}}
+  - {id: cupid, name: "Cupid", extra: {tradition: roman, kind: deity}}
+  - {id: faunus, name: "Faunus", extra: {tradition: roman, kind: deity}}
+  - {id: terminus, name: "Terminus", extra: {tradition: roman, kind: deity}}
+  - {id: bellona, name: "Bellona", extra: {tradition: roman, kind: deity}}
+  - {id: romulus, name: "Romulus", extra: {tradition: roman, kind: hero}}
+  - {id: remus, name: "Remus", extra: {tradition: roman, kind: hero}}
+  - {id: aeneas, name: "Aeneas", extra: {tradition: roman, kind: hero}}
+
+  # Norse
+  - {id: odin, name: "Odin", extra: {tradition: norse, kind: deity}}
+  - {id: thor, name: "Thor", extra: {tradition: norse, kind: deity}}
+  - {id: loki, name: "Loki", extra: {tradition: norse, kind: deity}}
+  - {id: freya, name: "Freya", extra: {tradition: norse, kind: deity}}
+  - {id: frigg, name: "Frigg", extra: {tradition: norse, kind: deity}}
+  - {id: baldur, name: "Baldur", extra: {tradition: norse, kind: deity}}
+  - {id: tyr, name: "Týr", extra: {tradition: norse, kind: deity}}
+  - {id: heimdall, name: "Heimdall", extra: {tradition: norse, kind: deity}}
+  - {id: freyr, name: "Freyr", extra: {tradition: norse, kind: deity}}
+  - {id: njord, name: "Njörðr", extra: {tradition: norse, kind: deity}}
+  - {id: idun, name: "Iðunn", extra: {tradition: norse, kind: deity}}
+  - {id: bragi, name: "Bragi", extra: {tradition: norse, kind: deity}}
+  - {id: vidar, name: "Víðarr", extra: {tradition: norse, kind: deity}}
+  - {id: hel, name: "Hel", extra: {tradition: norse, kind: deity}}
+  - {id: skadi, name: "Skaði", extra: {tradition: norse, kind: deity}}
+  - {id: sif, name: "Sif", extra: {tradition: norse, kind: deity}}
+  - {id: ullr, name: "Ullr", extra: {tradition: norse, kind: deity}}
+  - {id: mimir, name: "Mímir", extra: {tradition: norse, kind: figure}}
+  - {id: ymir, name: "Ymir", extra: {tradition: norse, kind: creature}}
+  - {id: surtr, name: "Surtr", extra: {tradition: norse, kind: creature}}
+  - {id: fenrir, name: "Fenrir", extra: {tradition: norse, kind: creature}}
+  - {id: jormungandr, name: "Jörmungandr", extra: {tradition: norse, kind: creature}}
+  - {id: sleipnir, name: "Sleipnir", extra: {tradition: norse, kind: creature}}
+  - {id: huginn, name: "Huginn", extra: {tradition: norse, kind: creature}}
+  - {id: muninn, name: "Muninn", extra: {tradition: norse, kind: creature}}
+  - {id: ratatoskr, name: "Ratatoskr", extra: {tradition: norse, kind: creature}}
+  - {id: nidhogg, name: "Níðhöggr", extra: {tradition: norse, kind: creature}}
+  - {id: valkyrie, name: "Valkyrie", extra: {tradition: norse, kind: figure}}
+  - {id: yggdrasil, name: "Yggdrasil", extra: {tradition: norse, kind: place}}
+  - {id: asgard, name: "Asgard", extra: {tradition: norse, kind: place}}
+  - {id: midgard, name: "Midgard", extra: {tradition: norse, kind: place}}
+  - {id: valhalla, name: "Valhalla", extra: {tradition: norse, kind: place}}
+  - {id: bifrost, name: "Bifröst", extra: {tradition: norse, kind: place}}
+  - {id: mjolnir, name: "Mjölnir", extra: {tradition: norse, kind: object}}
+  - {id: gungnir, name: "Gungnir", extra: {tradition: norse, kind: object}}
+
+  # Egyptian
+  - {id: ra, name: "Ra", extra: {tradition: egyptian, kind: deity}}
+  - {id: osiris, name: "Osiris", extra: {tradition: egyptian, kind: deity}}
+  - {id: isis, name: "Isis", extra: {tradition: egyptian, kind: deity}}
+  - {id: horus, name: "Horus", extra: {tradition: egyptian, kind: deity}}
+  - {id: anubis, name: "Anubis", extra: {tradition: egyptian, kind: deity}}
+  - {id: thoth, name: "Thoth", extra: {tradition: egyptian, kind: deity}}
+  - {id: set, name: "Set", extra: {tradition: egyptian, kind: deity}}
+  - {id: bastet, name: "Bastet", extra: {tradition: egyptian, kind: deity}}
+  - {id: sekhmet, name: "Sekhmet", extra: {tradition: egyptian, kind: deity}}
+  - {id: ptah, name: "Ptah", extra: {tradition: egyptian, kind: deity}}
+  - {id: amun, name: "Amun", extra: {tradition: egyptian, kind: deity}}
+  - {id: hathor, name: "Hathor", extra: {tradition: egyptian, kind: deity}}
+  - {id: maat, name: "Maat", extra: {tradition: egyptian, kind: deity}}
+  - {id: nut, name: "Nut", extra: {tradition: egyptian, kind: deity}}
+  - {id: geb, name: "Geb", extra: {tradition: egyptian, kind: deity}}
+  - {id: shu, name: "Shu", extra: {tradition: egyptian, kind: deity}}
+  - {id: tefnut, name: "Tefnut", extra: {tradition: egyptian, kind: deity}}
+  - {id: sobek, name: "Sobek", extra: {tradition: egyptian, kind: deity}}
+  - {id: khnum, name: "Khnum", extra: {tradition: egyptian, kind: deity}}
+  - {id: aten, name: "Aten", extra: {tradition: egyptian, kind: deity}}
+  - {id: nephthys, name: "Nephthys", extra: {tradition: egyptian, kind: deity}}
+  - {id: khonsu, name: "Khonsu", extra: {tradition: egyptian, kind: deity}}
+  - {id: apep, name: "Apep", extra: {tradition: egyptian, kind: creature}}
+  - {id: bennu, name: "Bennu", extra: {tradition: egyptian, kind: creature}}
+  - {id: ammit, name: "Ammit", extra: {tradition: egyptian, kind: creature}}
+
+  # Hindu
+  - {id: brahma, name: "Brahma", extra: {tradition: hindu, kind: deity}}
+  - {id: vishnu, name: "Vishnu", extra: {tradition: hindu, kind: deity}}
+  - {id: shiva, name: "Shiva", extra: {tradition: hindu, kind: deity}}
+  - {id: ganesha, name: "Ganesha", extra: {tradition: hindu, kind: deity}}
+  - {id: lakshmi, name: "Lakshmi", extra: {tradition: hindu, kind: deity}}
+  - {id: saraswati, name: "Saraswati", extra: {tradition: hindu, kind: deity}}
+  - {id: parvati, name: "Parvati", extra: {tradition: hindu, kind: deity}}
+  - {id: durga, name: "Durga", extra: {tradition: hindu, kind: deity}}
+  - {id: kali, name: "Kali", extra: {tradition: hindu, kind: deity}}
+  - {id: indra, name: "Indra", extra: {tradition: hindu, kind: deity}}
+  - {id: agni, name: "Agni", extra: {tradition: hindu, kind: deity}}
+  - {id: varuna, name: "Varuna", extra: {tradition: hindu, kind: deity}}
+  - {id: surya, name: "Surya", extra: {tradition: hindu, kind: deity}}
+  - {id: vayu, name: "Vayu", extra: {tradition: hindu, kind: deity}}
+  - {id: yama, name: "Yama", extra: {tradition: hindu, kind: deity}}
+  - {id: soma, name: "Soma", extra: {tradition: hindu, kind: deity}}
+  - {id: kama, name: "Kama", extra: {tradition: hindu, kind: deity}}
+  - {id: krishna, name: "Krishna", extra: {tradition: hindu, kind: deity}}
+  - {id: rama, name: "Rama", extra: {tradition: hindu, kind: deity}}
+  - {id: hanuman, name: "Hanuman", extra: {tradition: hindu, kind: deity}}
+  - {id: garuda, name: "Garuda", extra: {tradition: hindu, kind: creature}}
+  - {id: nandi, name: "Nandi", extra: {tradition: hindu, kind: creature}}
+  - {id: naga, name: "Naga", extra: {tradition: hindu, kind: creature}}
+
+  # Celtic
+  - {id: dagda, name: "Dagda", extra: {tradition: celtic, kind: deity}}
+  - {id: brigid, name: "Brigid", extra: {tradition: celtic, kind: deity}}
+  - {id: lugh, name: "Lugh", extra: {tradition: celtic, kind: deity}}
+  - {id: morrigan, name: "Morrígan", extra: {tradition: celtic, kind: deity}}
+  - {id: danu, name: "Danu", extra: {tradition: celtic, kind: deity}}
+  - {id: cernunnos, name: "Cernunnos", extra: {tradition: celtic, kind: deity}}
+  - {id: epona, name: "Epona", extra: {tradition: celtic, kind: deity}}
+  - {id: nuada, name: "Nuada", extra: {tradition: celtic, kind: deity}}
+  - {id: manannan, name: "Manannán", extra: {tradition: celtic, kind: deity}}
+  - {id: aengus, name: "Aengus", extra: {tradition: celtic, kind: deity}}
+  - {id: taranis, name: "Taranis", extra: {tradition: celtic, kind: deity}}
+  - {id: belenus, name: "Belenus", extra: {tradition: celtic, kind: deity}}
+  - {id: cuchulainn, name: "Cú Chulainn", extra: {tradition: celtic, kind: hero}}
+  - {id: avalon, name: "Avalon", extra: {tradition: celtic, kind: place}}
+  - {id: tir-na-nog, name: "Tír na nÓg", extra: {tradition: celtic, kind: place}}
+
+  # Japanese
+  - {id: amaterasu, name: "Amaterasu", extra: {tradition: japanese, kind: deity}}
+  - {id: susanoo, name: "Susanoo", extra: {tradition: japanese, kind: deity}}
+  - {id: tsukuyomi, name: "Tsukuyomi", extra: {tradition: japanese, kind: deity}}
+  - {id: izanagi, name: "Izanagi", extra: {tradition: japanese, kind: deity}}
+  - {id: izanami, name: "Izanami", extra: {tradition: japanese, kind: deity}}
+  - {id: inari, name: "Inari", extra: {tradition: japanese, kind: deity}}
+  - {id: raijin, name: "Raijin", extra: {tradition: japanese, kind: deity}}
+  - {id: fujin, name: "Fūjin", extra: {tradition: japanese, kind: deity}}
+  - {id: hachiman, name: "Hachiman", extra: {tradition: japanese, kind: deity}}
+  - {id: ebisu, name: "Ebisu", extra: {tradition: japanese, kind: deity}}
+  - {id: benzaiten, name: "Benzaiten", extra: {tradition: japanese, kind: deity}}
+  - {id: ryujin, name: "Ryūjin", extra: {tradition: japanese, kind: deity}}
+  - {id: kitsune, name: "Kitsune", extra: {tradition: japanese, kind: creature}}
+  - {id: tengu, name: "Tengu", extra: {tradition: japanese, kind: creature}}
+  - {id: kappa, name: "Kappa", extra: {tradition: japanese, kind: creature}}
+  - {id: oni, name: "Oni", extra: {tradition: japanese, kind: creature}}
+  - {id: tanuki, name: "Tanuki", extra: {tradition: japanese, kind: creature}}
+
+  # Mesopotamian
+  - {id: anu, name: "Anu", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: enlil, name: "Enlil", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: enki, name: "Enki", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: inanna, name: "Inanna", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: ishtar, name: "Ishtar", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: marduk, name: "Marduk", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: tiamat, name: "Tiamat", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: shamash, name: "Shamash", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: nabu, name: "Nabu", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: ereshkigal, name: "Ereshkigal", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: apsu, name: "Apsu", extra: {tradition: mesopotamian, kind: deity}}
+  - {id: gilgamesh, name: "Gilgamesh", extra: {tradition: mesopotamian, kind: hero}}
+  - {id: enkidu, name: "Enkidu", extra: {tradition: mesopotamian, kind: hero}}
+  - {id: lamassu, name: "Lamassu", extra: {tradition: mesopotamian, kind: creature}}
+
+  # Slavic
+  - {id: perun, name: "Perun", extra: {tradition: slavic, kind: deity}}
+  - {id: veles, name: "Veles", extra: {tradition: slavic, kind: deity}}
+  - {id: svarog, name: "Svarog", extra: {tradition: slavic, kind: deity}}
+  - {id: dazhbog, name: "Dazhbog", extra: {tradition: slavic, kind: deity}}
+  - {id: mokosh, name: "Mokosh", extra: {tradition: slavic, kind: deity}}
+  - {id: stribog, name: "Stribog", extra: {tradition: slavic, kind: deity}}
+  - {id: morana, name: "Morana", extra: {tradition: slavic, kind: deity}}
+  - {id: jarilo, name: "Jarilo", extra: {tradition: slavic, kind: deity}}
+  - {id: domovoi, name: "Domovoi", extra: {tradition: slavic, kind: creature}}
+  - {id: leshy, name: "Leshy", extra: {tradition: slavic, kind: creature}}
+  - {id: rusalka, name: "Rusalka", extra: {tradition: slavic, kind: creature}}
+  - {id: firebird, name: "Firebird", extra: {tradition: slavic, kind: creature}}
+  - {id: baba-yaga, name: "Baba Yaga", extra: {tradition: slavic, kind: figure}}
+
+  # Mesoamerican
+  - {id: quetzalcoatl, name: "Quetzalcoatl", extra: {tradition: aztec, kind: deity}}
+  - {id: tezcatlipoca, name: "Tezcatlipoca", extra: {tradition: aztec, kind: deity}}
+  - {id: huitzilopochtli, name: "Huitzilopochtli", extra: {tradition: aztec, kind: deity}}
+  - {id: tlaloc, name: "Tlaloc", extra: {tradition: aztec, kind: deity}}
+  - {id: xolotl, name: "Xolotl", extra: {tradition: aztec, kind: deity}}
+  - {id: kukulkan, name: "Kukulkan", extra: {tradition: maya, kind: deity}}
+  - {id: itzamna, name: "Itzamna", extra: {tradition: maya, kind: deity}}
+  - {id: ixchel, name: "Ixchel", extra: {tradition: maya, kind: deity}}
+  - {id: chaac, name: "Chaac", extra: {tradition: maya, kind: deity}}
+
+  # Chinese
+  - {id: nuwa, name: "Nüwa", extra: {tradition: chinese, kind: deity}}
+  - {id: fuxi, name: "Fuxi", extra: {tradition: chinese, kind: deity}}
+  - {id: pangu, name: "Pangu", extra: {tradition: chinese, kind: deity}}
+  - {id: guanyin, name: "Guanyin", extra: {tradition: chinese, kind: deity}}
+  - {id: shennong, name: "Shennong", extra: {tradition: chinese, kind: deity}}
+  - {id: change, name: "Chang'e", extra: {tradition: chinese, kind: deity}}
+  - {id: hou-yi, name: "Hou Yi", extra: {tradition: chinese, kind: hero}}
+  - {id: sun-wukong, name: "Sun Wukong", extra: {tradition: chinese, kind: hero}}
+  - {id: qilin, name: "Qilin", extra: {tradition: chinese, kind: creature}}
+
+  # Polynesian
+  - {id: maui, name: "Māui", extra: {tradition: polynesian, kind: hero}}
+  - {id: tangaroa, name: "Tangaroa", extra: {tradition: polynesian, kind: deity}}
+  - {id: pele, name: "Pele", extra: {tradition: polynesian, kind: deity}}
+  - {id: tane, name: "Tāne", extra: {tradition: polynesian, kind: deity}}
+  - {id: rangi, name: "Rangi", extra: {tradition: polynesian, kind: deity}}
+
+  # Finnish
+  - {id: ukko, name: "Ukko", extra: {tradition: finnish, kind: deity}}
+  - {id: vainamoinen, name: "Väinämöinen", extra: {tradition: finnish, kind: hero}}
+  - {id: ilmarinen, name: "Ilmarinen", extra: {tradition: finnish, kind: hero}}
+  - {id: louhi, name: "Louhi", extra: {tradition: finnish, kind: figure}}
+  - {id: sampo, name: "Sampo", extra: {tradition: finnish, kind: object}}
+
+  # Turkic
+  - {id: tengri, name: "Tengri", extra: {tradition: turkic, kind: deity}}
+  - {id: umay, name: "Umay", extra: {tradition: turkic, kind: deity}}
+  - {id: erlik, name: "Erlik", extra: {tradition: turkic, kind: deity}}

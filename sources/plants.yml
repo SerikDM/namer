@@ -1,0 +1,246 @@
+meta:
+  theme: plants
+  description: Trees, flowers, herbs and other plants
+  license: CC0-1.0
+  extra_fields:
+    kind: tree, shrub, flower, herb, grass, vine, succulent, fern, moss or carnivorous
+
+items:
+  # Trees
+  - {id: oak, name: "Oak", extra: {kind: tree}}
+  - {id: maple, name: "Maple", extra: {kind: tree}}
+  - {id: birch, name: "Birch", extra: {kind: tree}}
+  - {id: willow, name: "Willow", extra: {kind: tree}}
+  - {id: aspen, name: "Aspen", extra: {kind: tree}}
+  - {id: alder, name: "Alder", extra: {kind: tree}}
+  - {id: ash, name: "Ash", extra: {kind: tree}}
+  - {id: beech, name: "Beech", extra: {kind: tree}}
+  - {id: cedar, name: "Cedar", extra: {kind: tree}}
+  - {id: cypress, name: "Cypress", extra: {kind: tree}}
+  - {id: elm, name: "Elm", extra: {kind: tree}}
+  - {id: fir, name: "Fir", extra: {kind: tree}}
+  - {id: hazel, name: "Hazel", extra: {kind: tree}}
+  - {id: hemlock, name: "Hemlock", extra: {kind: tree}}
+  - {id: hickory, name: "Hickory", extra: {kind: tree}}
+  - {id: holly, name: "Holly", extra: {kind: tree}}
+  - {id: hornbeam, name: "Hornbeam", extra: {kind: tree}}
+  - {id: hawthorn, name: "Hawthorn", extra: {kind: tree}}
+  - {id: juniper, name: "Juniper", extra: {kind: tree}}
+  - {id: larch, name: "Larch", extra: {kind: tree}}
+  - {id: linden, name: "Linden", extra: {kind: tree}}
+  - {id: magnolia, name: "Magnolia", extra: {kind: tree}}
+  - {id: mahogany, name: "Mahogany", extra: {kind: tree}}
+  - {id: olive, name: "Olive", extra: {kind: tree}}
+  - {id: palm, name: "Palm", extra: {kind: tree}}
+  - {id: pine, name: "Pine", extra: {kind: tree}}
+  - {id: poplar, name: "Poplar", extra: {kind: tree}}
+  - {id: redwood, name: "Redwood", extra: {kind: tree}}
+  - {id: rowan, name: "Rowan", extra: {kind: tree}}
+  - {id: sequoia, name: "Sequoia", extra: {kind: tree}}
+  - {id: spruce, name: "Spruce", extra: {kind: tree}}
+  - {id: sycamore, name: "Sycamore", extra: {kind: tree}}
+  - {id: teak, name: "Teak", extra: {kind: tree}}
+  - {id: walnut, name: "Walnut", extra: {kind: tree}}
+  - {id: yew, name: "Yew", extra: {kind: tree}}
+  - {id: acacia, name: "Acacia", extra: {kind: tree}}
+  - {id: baobab, name: "Baobab", extra: {kind: tree}}
+  - {id: banyan, name: "Banyan", extra: {kind: tree}}
+  - {id: eucalyptus, name: "Eucalyptus", extra: {kind: tree}}
+  - {id: ginkgo, name: "Ginkgo", extra: {kind: tree}}
+  - {id: jacaranda, name: "Jacaranda", extra: {kind: tree}}
+  - {id: chestnut, name: "Chestnut", extra: {kind: tree}}
+  - {id: cherry, name: "Cherry", extra: {kind: tree}}
+  - {id: apricot, name: "Apricot", extra: {kind: tree}}
+  - {id: almond, name: "Almond", extra: {kind: tree}}
+  - {id: plum, name: "Plum", extra: {kind: tree}}
+  - {id: pear, name: "Pear", extra: {kind: tree}}
+  - {id: peach, name: "Peach", extra: {kind: tree}}
+  - {id: fig, name: "Fig", extra: {kind: tree}}
+  - {id: lemon, name: "Lemon", extra: {kind: tree}}
+  - {id: lime, name: "Lime", extra: {kind: tree}}
+  - {id: orange, name: "Orange", extra: {kind: tree}}
+  - {id: mango, name: "Mango", extra: {kind: tree}}
+  - {id: avocado, name: "Avocado", extra: {kind: tree}}
+  - {id: persimmon, name: "Persimmon", extra: {kind: tree}}
+  - {id: quince, name: "Quince", extra: {kind: tree}}
+  - {id: mulberry, name: "Mulberry", extra: {kind: tree}}
+  - {id: ebony, name: "Ebony", extra: {kind: tree}}
+  - {id: balsa, name: "Balsa", extra: {kind: tree}}
+  - {id: rosewood, name: "Rosewood", extra: {kind: tree}}
+  - {id: sandalwood, name: "Sandalwood", extra: {kind: tree}}
+  - {id: tamarind, name: "Tamarind", extra: {kind: tree}}
+  - {id: kapok, name: "Kapok", extra: {kind: tree}}
+  - {id: catalpa, name: "Catalpa", extra: {kind: tree}}
+  - {id: dogwood, name: "Dogwood", extra: {kind: tree}}
+  - {id: buckeye, name: "Buckeye", extra: {kind: tree}}
+  - {id: laurel, name: "Laurel", extra: {kind: tree}}
+  - {id: mesquite, name: "Mesquite", extra: {kind: tree}}
+  - {id: cork-oak, name: "Cork Oak", extra: {kind: tree}}
+
+  # Shrubs
+  - {id: lilac, name: "Lilac", extra: {kind: shrub}}
+  - {id: camellia, name: "Camellia", extra: {kind: shrub}}
+  - {id: azalea, name: "Azalea", extra: {kind: shrub}}
+  - {id: hibiscus, name: "Hibiscus", extra: {kind: shrub}}
+  - {id: gardenia, name: "Gardenia", extra: {kind: shrub}}
+  - {id: heather, name: "Heather", extra: {kind: shrub}}
+  - {id: lantana, name: "Lantana", extra: {kind: shrub}}
+  - {id: fuchsia, name: "Fuchsia", extra: {kind: shrub}}
+  - {id: forsythia, name: "Forsythia", extra: {kind: shrub}}
+  - {id: hydrangea, name: "Hydrangea", extra: {kind: shrub}}
+  - {id: oleander, name: "Oleander", extra: {kind: shrub}}
+  - {id: rhododendron, name: "Rhododendron", extra: {kind: shrub}}
+  - {id: gorse, name: "Gorse", extra: {kind: shrub}}
+  - {id: boxwood, name: "Boxwood", extra: {kind: shrub}}
+  - {id: elder, name: "Elder", extra: {kind: shrub}}
+  - {id: blackthorn, name: "Blackthorn", extra: {kind: shrub}}
+  - {id: bramble, name: "Bramble", extra: {kind: shrub}}
+  - {id: myrtle, name: "Myrtle", extra: {kind: shrub}}
+  - {id: sumac, name: "Sumac", extra: {kind: shrub}}
+  - {id: mistletoe, name: "Mistletoe", extra: {kind: shrub}}
+  - {id: blueberry, name: "Blueberry", extra: {kind: shrub}}
+  - {id: raspberry, name: "Raspberry", extra: {kind: shrub}}
+  - {id: cranberry, name: "Cranberry", extra: {kind: shrub}}
+
+  # Flowers
+  - {id: rose, name: "Rose", extra: {kind: flower}}
+  - {id: tulip, name: "Tulip", extra: {kind: flower}}
+  - {id: lily, name: "Lily", extra: {kind: flower}}
+  - {id: daisy, name: "Daisy", extra: {kind: flower}}
+  - {id: orchid, name: "Orchid", extra: {kind: flower}}
+  - {id: iris, name: "Iris", extra: {kind: flower}}
+  - {id: lotus, name: "Lotus", extra: {kind: flower}}
+  - {id: poppy, name: "Poppy", extra: {kind: flower}}
+  - {id: peony, name: "Peony", extra: {kind: flower}}
+  - {id: violet, name: "Violet", extra: {kind: flower}}
+  - {id: aster, name: "Aster", extra: {kind: flower}}
+  - {id: dahlia, name: "Dahlia", extra: {kind: flower}}
+  - {id: marigold, name: "Marigold", extra: {kind: flower}}
+  - {id: zinnia, name: "Zinnia", extra: {kind: flower}}
+  - {id: begonia, name: "Begonia", extra: {kind: flower}}
+  - {id: sunflower, name: "Sunflower", extra: {kind: flower}}
+  - {id: carnation, name: "Carnation", extra: {kind: flower}}
+  - {id: chrysanthemum, name: "Chrysanthemum", extra: {kind: flower}}
+  - {id: daffodil, name: "Daffodil", extra: {kind: flower}}
+  - {id: crocus, name: "Crocus", extra: {kind: flower}}
+  - {id: hyacinth, name: "Hyacinth", extra: {kind: flower}}
+  - {id: snowdrop, name: "Snowdrop", extra: {kind: flower}}
+  - {id: bluebell, name: "Bluebell", extra: {kind: flower}}
+  - {id: foxglove, name: "Foxglove", extra: {kind: flower}}
+  - {id: primrose, name: "Primrose", extra: {kind: flower}}
+  - {id: cosmos, name: "Cosmos", extra: {kind: flower}}
+  - {id: freesia, name: "Freesia", extra: {kind: flower}}
+  - {id: gerbera, name: "Gerbera", extra: {kind: flower}}
+  - {id: gladiolus, name: "Gladiolus", extra: {kind: flower}}
+  - {id: anemone, name: "Anemone", extra: {kind: flower}}
+  - {id: amaryllis, name: "Amaryllis", extra: {kind: flower}}
+  - {id: petunia, name: "Petunia", extra: {kind: flower}}
+  - {id: geranium, name: "Geranium", extra: {kind: flower}}
+  - {id: lupin, name: "Lupin", extra: {kind: flower}}
+  - {id: larkspur, name: "Larkspur", extra: {kind: flower}}
+  - {id: delphinium, name: "Delphinium", extra: {kind: flower}}
+  - {id: edelweiss, name: "Edelweiss", extra: {kind: flower}}
+  - {id: protea, name: "Protea", extra: {kind: flower}}
+  - {id: plumeria, name: "Plumeria", extra: {kind: flower}}
+  - {id: verbena, name: "Verbena", extra: {kind: flower}}
+  - {id: yarrow, name: "Yarrow", extra: {kind: flower}}
+  - {id: clover, name: "Clover", extra: {kind: flower}}
+  - {id: heliotrope, name: "Heliotrope", extra: {kind: flower}}
+  - {id: hollyhock, name: "Hollyhock", extra: {kind: flower}}
+  - {id: nasturtium, name: "Nasturtium", extra: {kind: flower}}
+  - {id: pansy, name: "Pansy", extra: {kind: flower}}
+  - {id: phlox, name: "Phlox", extra: {kind: flower}}
+  - {id: ranunculus, name: "Ranunculus", extra: {kind: flower}}
+  - {id: snapdragon, name: "Snapdragon", extra: {kind: flower}}
+  - {id: tansy, name: "Tansy", extra: {kind: flower}}
+  - {id: thistle, name: "Thistle", extra: {kind: flower}}
+  - {id: trillium, name: "Trillium", extra: {kind: flower}}
+  - {id: buttercup, name: "Buttercup", extra: {kind: flower}}
+  - {id: dandelion, name: "Dandelion", extra: {kind: flower}}
+  - {id: camomile, name: "Camomile", extra: {kind: flower}}
+  - {id: cornflower, name: "Cornflower", extra: {kind: flower}}
+
+  # Herbs and spices
+  - {id: basil, name: "Basil", extra: {kind: herb}}
+  - {id: mint, name: "Mint", extra: {kind: herb}}
+  - {id: sage, name: "Sage", extra: {kind: herb}}
+  - {id: thyme, name: "Thyme", extra: {kind: herb}}
+  - {id: rosemary, name: "Rosemary", extra: {kind: herb}}
+  - {id: oregano, name: "Oregano", extra: {kind: herb}}
+  - {id: parsley, name: "Parsley", extra: {kind: herb}}
+  - {id: dill, name: "Dill", extra: {kind: herb}}
+  - {id: fennel, name: "Fennel", extra: {kind: herb}}
+  - {id: lavender, name: "Lavender", extra: {kind: herb}}
+  - {id: cilantro, name: "Cilantro", extra: {kind: herb}}
+  - {id: chive, name: "Chive", extra: {kind: herb}}
+  - {id: tarragon, name: "Tarragon", extra: {kind: herb}}
+  - {id: marjoram, name: "Marjoram", extra: {kind: herb}}
+  - {id: borage, name: "Borage", extra: {kind: herb}}
+  - {id: chervil, name: "Chervil", extra: {kind: herb}}
+  - {id: sorrel, name: "Sorrel", extra: {kind: herb}}
+  - {id: lovage, name: "Lovage", extra: {kind: herb}}
+  - {id: angelica, name: "Angelica", extra: {kind: herb}}
+  - {id: valerian, name: "Valerian", extra: {kind: herb}}
+  - {id: mugwort, name: "Mugwort", extra: {kind: herb}}
+  - {id: nettle, name: "Nettle", extra: {kind: herb}}
+  - {id: licorice, name: "Licorice", extra: {kind: herb}}
+  - {id: ginger, name: "Ginger", extra: {kind: herb}}
+  - {id: turmeric, name: "Turmeric", extra: {kind: herb}}
+  - {id: saffron, name: "Saffron", extra: {kind: herb}}
+  - {id: cardamom, name: "Cardamom", extra: {kind: herb}}
+  - {id: wasabi, name: "Wasabi", extra: {kind: herb}}
+  - {id: ginseng, name: "Ginseng", extra: {kind: herb}}
+  - {id: catnip, name: "Catnip", extra: {kind: herb}}
+  - {id: hyssop, name: "Hyssop", extra: {kind: herb}}
+  - {id: comfrey, name: "Comfrey", extra: {kind: herb}}
+
+  # Grasses and grains
+  - {id: bamboo, name: "Bamboo", extra: {kind: grass}}
+  - {id: reed, name: "Reed", extra: {kind: grass}}
+  - {id: rye, name: "Rye", extra: {kind: grass}}
+  - {id: wheat, name: "Wheat", extra: {kind: grass}}
+  - {id: barley, name: "Barley", extra: {kind: grass}}
+  - {id: oat, name: "Oat", extra: {kind: grass}}
+  - {id: millet, name: "Millet", extra: {kind: grass}}
+  - {id: sorghum, name: "Sorghum", extra: {kind: grass}}
+  - {id: rice, name: "Rice", extra: {kind: grass}}
+  - {id: maize, name: "Maize", extra: {kind: grass}}
+  - {id: sedge, name: "Sedge", extra: {kind: grass}}
+  - {id: papyrus, name: "Papyrus", extra: {kind: grass}}
+  - {id: pampas, name: "Pampas Grass", extra: {kind: grass}}
+  - {id: lemongrass, name: "Lemongrass", extra: {kind: grass}}
+
+  # Vines
+  - {id: ivy, name: "Ivy", extra: {kind: vine}}
+  - {id: grape, name: "Grape", extra: {kind: vine}}
+  - {id: hop, name: "Hop", extra: {kind: vine}}
+  - {id: wisteria, name: "Wisteria", extra: {kind: vine}}
+  - {id: jasmine, name: "Jasmine", extra: {kind: vine}}
+  - {id: honeysuckle, name: "Honeysuckle", extra: {kind: vine}}
+  - {id: clematis, name: "Clematis", extra: {kind: vine}}
+  - {id: bougainvillea, name: "Bougainvillea", extra: {kind: vine}}
+  - {id: passionflower, name: "Passionflower", extra: {kind: vine}}
+  - {id: morning-glory, name: "Morning Glory", extra: {kind: vine}}
+  - {id: vanilla, name: "Vanilla", extra: {kind: vine}}
+  - {id: kudzu, name: "Kudzu", extra: {kind: vine}}
+
+  # Succulents
+  - {id: aloe, name: "Aloe", extra: {kind: succulent}}
+  - {id: agave, name: "Agave", extra: {kind: succulent}}
+  - {id: cactus, name: "Cactus", extra: {kind: succulent}}
+  - {id: saguaro, name: "Saguaro", extra: {kind: succulent}}
+  - {id: yucca, name: "Yucca", extra: {kind: succulent}}
+  - {id: sedum, name: "Sedum", extra: {kind: succulent}}
+  - {id: echeveria, name: "Echeveria", extra: {kind: succulent}}
+  - {id: jade, name: "Jade Plant", extra: {kind: succulent}}
+  - {id: haworthia, name: "Haworthia", extra: {kind: succulent}}
+  - {id: kalanchoe, name: "Kalanchoe", extra: {kind: succulent}}
+  - {id: opuntia, name: "Opuntia", extra: {kind: succulent}}
+
+  # Ferns, mosses, carnivorous
+  - {id: bracken, name: "Bracken", extra: {kind: fern}}
+  - {id: maidenhair, name: "Maidenhair", extra: {kind: fern}}
+  - {id: staghorn, name: "Staghorn", extra: {kind: fern}}
+  - {id: sphagnum, name: "Sphagnum", extra: {kind: moss}}
+  - {id: flytrap, name: "Venus Flytrap", extra: {kind: carnivorous}}
+  - {id: sundew, name: "Sundew", extra: {kind: carnivorous}}

@@ -1,0 +1,151 @@
+meta:
+  theme: spacecraft
+  description: Spacecraft and space stations from science fiction
+  license: CC0-1.0 (the list; names belong to their respective owners)
+  extra_fields:
+    franchise: Work the craft comes from
+    class: Kind of craft (starship, frigate, freighter, fighter, station, ...)
+
+items:
+  # Star Trek
+  - {id: enterprise, name: "Enterprise", extra: {franchise: Star Trek, class: starship}}
+  - {id: voyager, name: "Voyager", extra: {franchise: Star Trek, class: starship}}
+  - {id: defiant, name: "Defiant", extra: {franchise: Star Trek, class: warship}}
+  - {id: discovery, name: "Discovery", extra: {franchise: Star Trek, class: starship}}
+  - {id: excelsior, name: "Excelsior", extra: {franchise: Star Trek, class: starship}}
+  - {id: reliant, name: "Reliant", extra: {franchise: Star Trek, class: starship}}
+  - {id: stargazer, name: "Stargazer", extra: {franchise: Star Trek, class: starship}}
+  - {id: titan, name: "Titan", extra: {franchise: Star Trek, class: starship}}
+  - {id: cerritos, name: "Cerritos", extra: {franchise: Star Trek, class: support ship}}
+  - {id: kelvin, name: "Kelvin", extra: {franchise: Star Trek, class: starship}}
+  - {id: franklin, name: "Franklin", extra: {franchise: Star Trek, class: starship}}
+  - {id: shenzhou, name: "Shenzhou", extra: {franchise: Star Trek, class: starship}}
+  - {id: protostar, name: "Protostar", extra: {franchise: Star Trek, class: starship}}
+  - {id: bird-of-prey, name: "Bird-of-Prey", extra: {franchise: Star Trek, class: warship}}
+  - {id: borg-cube, name: "Borg Cube", extra: {franchise: Star Trek, class: cube}}
+  - {id: deep-space-nine, name: "Deep Space 9", extra: {franchise: Star Trek, class: station}}
+
+  # Star Wars
+  - {id: millennium-falcon, name: "Millennium Falcon", extra: {franchise: Star Wars, class: freighter}}
+  - {id: x-wing, name: "X-wing", extra: {franchise: Star Wars, class: fighter}}
+  - {id: y-wing, name: "Y-wing", extra: {franchise: Star Wars, class: fighter}}
+  - {id: a-wing, name: "A-wing", extra: {franchise: Star Wars, class: fighter}}
+  - {id: b-wing, name: "B-wing", extra: {franchise: Star Wars, class: fighter}}
+  # kept "fighter": plain "tie" is too ambiguous
+  - {id: tie-fighter, name: "TIE Fighter", extra: {franchise: Star Wars, class: fighter}}
+  - {id: star-destroyer, name: "Star Destroyer", extra: {franchise: Star Wars, class: warship}}
+  - {id: death-star, name: "Death Star", extra: {franchise: Star Wars, class: station}}
+  - {id: executor, name: "Executor", extra: {franchise: Star Wars, class: warship}}
+  - {id: tantive, name: "Tantive IV", extra: {franchise: Star Wars, class: corvette}}
+  - {id: home-one, name: "Home One", extra: {franchise: Star Wars, class: cruiser}}
+  - {id: ghost, name: "Ghost", extra: {franchise: Star Wars, class: freighter}}
+  - {id: razor-crest, name: "Razor Crest", extra: {franchise: Star Wars, class: gunship}}
+  - {id: outrider, name: "Outrider", extra: {franchise: Star Wars, class: freighter}}
+  - {id: ebon-hawk, name: "Ebon Hawk", extra: {franchise: Star Wars, class: freighter}}
+
+  # Mass Effect
+  - {id: normandy, name: "Normandy", extra: {franchise: Mass Effect, class: frigate}}
+  - {id: tempest, name: "Tempest", extra: {franchise: Mass Effect, class: scout ship}}
+  - {id: destiny-ascension, name: "Destiny Ascension", extra: {franchise: Mass Effect, class: dreadnought}}
+  - {id: citadel, name: "Citadel", extra: {franchise: Mass Effect, class: station}}
+  - {id: sovereign, name: "Sovereign", extra: {franchise: Mass Effect, class: reaper}}
+
+  # The Expanse
+  - {id: rocinante, name: "Rocinante", extra: {franchise: The Expanse, class: corvette}}
+  - {id: canterbury, name: "Canterbury", extra: {franchise: The Expanse, class: ice hauler}}
+  - {id: donnager, name: "Donnager", extra: {franchise: The Expanse, class: battleship}}
+  - {id: behemoth, name: "Behemoth", extra: {franchise: The Expanse, class: generation ship}}
+  - {id: razorback, name: "Razorback", extra: {franchise: The Expanse, class: racing pinnace}}
+  - {id: pella, name: "Pella", extra: {franchise: The Expanse, class: frigate}}
+  - {id: tycho, name: "Tycho Station", extra: {franchise: The Expanse, class: station}}
+
+  # Battlestar Galactica
+  - {id: galactica, name: "Galactica", extra: {franchise: Battlestar Galactica, class: battlestar}}
+  - {id: pegasus, name: "Pegasus", extra: {franchise: Battlestar Galactica, class: battlestar}}
+  - {id: viper, name: "Viper", extra: {franchise: Battlestar Galactica, class: fighter}}
+  - {id: colonial-one, name: "Colonial One", extra: {franchise: Battlestar Galactica, class: liner}}
+
+  # Alien
+  - {id: nostromo, name: "Nostromo", extra: {franchise: Alien, class: towing ship}}
+  - {id: sulaco, name: "Sulaco", extra: {franchise: Alien, class: troop carrier}}
+  - {id: prometheus, name: "Prometheus", extra: {franchise: Alien, class: science vessel}}
+  - {id: covenant, name: "Covenant", extra: {franchise: Alien, class: colony ship}}
+  - {id: sevastopol, name: "Sevastopol", extra: {franchise: Alien, class: station}}
+
+  # Stargate
+  - {id: daedalus, name: "Daedalus", extra: {franchise: Stargate, class: battlecruiser}}
+  - {id: odyssey, name: "Odyssey", extra: {franchise: Stargate, class: battlecruiser}}
+  - {id: destiny, name: "Destiny", extra: {franchise: Stargate, class: ancient ship}}
+
+  # Halo
+  - {id: pillar-of-autumn, name: "Pillar of Autumn", extra: {franchise: Halo, class: cruiser}}
+  - {id: forward-unto-dawn, name: "Forward Unto Dawn", extra: {franchise: Halo, class: frigate}}
+  - {id: infinity, name: "Infinity", extra: {franchise: Halo, class: supercarrier}}
+
+  # The Culture (Iain M. Banks)
+  - {id: sleeper-service, name: "Sleeper Service", extra: {franchise: The Culture, class: general systems vehicle}}
+  - {id: grey-area, name: "Grey Area", extra: {franchise: The Culture, class: general contact unit}}
+  - {id: limiting-factor, name: "Limiting Factor", extra: {franchise: The Culture, class: warship}}
+  - {id: killing-time, name: "Killing Time", extra: {franchise: The Culture, class: warship}}
+
+  # Films
+  - {id: discovery-one, name: "Discovery One", extra: {franchise: 2001 A Space Odyssey, class: exploration ship}}
+  - {id: leonov, name: "Leonov", extra: {franchise: 2010 The Year We Make Contact, class: exploration ship}}
+  - {id: endurance, name: "Endurance", extra: {franchise: Interstellar, class: exploration ship}}
+  - {id: ranger, name: "Ranger", extra: {franchise: Interstellar, class: shuttle}}
+  - {id: hermes, name: "Hermes", extra: {franchise: The Martian, class: crew transport}}
+  - {id: event-horizon, name: "Event Horizon", extra: {franchise: Event Horizon, class: exploration ship}}
+  - {id: icarus, name: "Icarus II", extra: {franchise: Sunshine, class: payload ship}}
+  - {id: venture-star, name: "Venture Star", extra: {franchise: Avatar, class: interstellar transport}}
+  - {id: rodger-young, name: "Rodger Young", extra: {franchise: Starship Troopers, class: troop transport}}
+  - {id: valley-forge, name: "Valley Forge", extra: {franchise: Silent Running, class: space freighter}}
+  - {id: dark-star, name: "Dark Star", extra: {franchise: Dark Star, class: scout ship}}
+  - {id: elysium, name: "Elysium", extra: {franchise: Pandorum, class: colony ship}}
+  - {id: avalon, name: "Avalon", extra: {franchise: Passengers, class: colony ship}}
+  - {id: protector, name: "Protector", extra: {franchise: Galaxy Quest, class: starship}}
+  - {id: eagle-5, name: "Eagle 5", extra: {franchise: Spaceballs, class: winnebago}}
+  - {id: milano, name: "Milano", extra: {franchise: Guardians of the Galaxy, class: starship}}
+
+  # Television
+  - {id: serenity, name: "Serenity", extra: {franchise: Firefly, class: transport}}
+  - {id: red-dwarf, name: "Red Dwarf", extra: {franchise: Red Dwarf, class: mining ship}}
+  - {id: starbug, name: "Starbug", extra: {franchise: Red Dwarf, class: shuttle}}
+  - {id: babylon-5, name: "Babylon 5", extra: {franchise: Babylon 5, class: station}}
+  - {id: white-star, name: "White Star", extra: {franchise: Babylon 5, class: warship}}
+  - {id: moya, name: "Moya", extra: {franchise: Farscape, class: living ship}}
+  - {id: talyn, name: "Talyn", extra: {franchise: Farscape, class: living ship}}
+  - {id: liberator, name: "Liberator", extra: {franchise: Blake's 7, class: starship}}
+  - {id: andromeda, name: "Andromeda Ascendant", extra: {franchise: Andromeda, class: warship}}
+  - {id: orville, name: "Orville", extra: {franchise: The Orville, class: exploration ship}}
+  - {id: eagle, name: "Eagle", extra: {franchise: "Space: 1999", class: transporter}}
+  - {id: moonbase-alpha, name: "Moonbase Alpha", extra: {franchise: "Space: 1999", class: station}}
+  - {id: jupiter-2, name: "Jupiter 2", extra: {franchise: Lost in Space, class: colony ship}}
+  - {id: thunderbird-3, name: "Thunderbird 3", extra: {franchise: Thunderbirds, class: rescue rocket}}
+  - {id: tardis, name: "TARDIS", extra: {franchise: Doctor Who, class: time machine}}
+
+  # Books
+  - {id: heart-of-gold, name: "Heart of Gold", extra: {franchise: The Hitchhiker's Guide to the Galaxy, class: starship}}
+  - {id: endeavour, name: "Endeavour", extra: {franchise: Rendezvous with Rama, class: survey ship}}
+
+  # Anime
+  - {id: yamato, name: "Yamato", extra: {franchise: Space Battleship Yamato, class: battleship}}
+  - {id: macross, name: "Macross", extra: {franchise: Macross, class: fortress}}
+  - {id: white-base, name: "White Base", extra: {franchise: Mobile Suit Gundam, class: carrier}}
+  - {id: argama, name: "Argama", extra: {franchise: Mobile Suit Zeta Gundam, class: carrier}}
+  - {id: bebop, name: "Bebop", extra: {franchise: Cowboy Bebop, class: fishing trawler}}
+  - {id: swordfish, name: "Swordfish II", extra: {franchise: Cowboy Bebop, class: fighter}}
+
+  # Games
+  - {id: ishimura, name: "Ishimura", extra: {franchise: Dead Space, class: planet cracker}}
+  - {id: kellion, name: "Kellion", extra: {franchise: Dead Space, class: repair ship}}
+  - {id: von-braun, name: "Von Braun", extra: {franchise: System Shock 2, class: starship}}
+  - {id: tigers-claw, name: "Tiger's Claw", extra: {franchise: Wing Commander, class: carrier}}
+  - {id: hyperion, name: "Hyperion", extra: {franchise: StarCraft, class: battlecruiser}}
+  - {id: pride-of-hiigara, name: "Pride of Hiigara", extra: {franchise: Homeworld 2, class: mothership}}
+  - {id: kestrel, name: "Kestrel", extra: {franchise: FTL, class: cruiser}}
+  - {id: frontier, name: "Frontier", extra: {franchise: Starfield, class: starship}}
+  - {id: arwing, name: "Arwing", extra: {franchise: Star Fox, class: fighter}}
+  - {id: great-fox, name: "Great Fox", extra: {franchise: Star Fox, class: mothership}}
+  - {id: cobra, name: "Cobra Mk III", extra: {franchise: Elite, class: multipurpose ship}}
+  - {id: sidewinder, name: "Sidewinder", extra: {franchise: Elite, class: fighter}}
+  - {id: asp, name: "Asp Explorer", extra: {franchise: Elite, class: explorer}}

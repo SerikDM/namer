@@ -1,0 +1,362 @@
+meta:
+  theme: cities
+  description: Cities of the world, capitals and well-known others
+  license: CC0-1.0
+  extra_fields:
+    country: ISO 3166-1 alpha-2 country code
+
+items:
+  # Europe
+  - {id: lisbon, name: "Lisbon", extra: {country: PT}}
+  - {id: porto, name: "Porto", extra: {country: PT}}
+  - {id: madrid, name: "Madrid", extra: {country: ES}}
+  - {id: barcelona, name: "Barcelona", extra: {country: ES}}
+  - {id: seville, name: "Seville", extra: {country: ES}}
+  - {id: valencia, name: "Valencia", extra: {country: ES}}
+  - {id: bilbao, name: "Bilbao", extra: {country: ES}}
+  - {id: paris, name: "Paris", extra: {country: FR}}
+  - {id: lyon, name: "Lyon", extra: {country: FR}}
+  - {id: marseille, name: "Marseille", extra: {country: FR}}
+  - {id: nice, name: "Nice", extra: {country: FR}}
+  - {id: bordeaux, name: "Bordeaux", extra: {country: FR}}
+  - {id: toulouse, name: "Toulouse", extra: {country: FR}}
+  - {id: london, name: "London", extra: {country: GB}}
+  - {id: edinburgh, name: "Edinburgh", extra: {country: GB}}
+  - {id: glasgow, name: "Glasgow", extra: {country: GB}}
+  - {id: manchester, name: "Manchester", extra: {country: GB}}
+  - {id: liverpool, name: "Liverpool", extra: {country: GB}}
+  - {id: bristol, name: "Bristol", extra: {country: GB}}
+  - {id: dublin, name: "Dublin", extra: {country: IE}}
+  - {id: cork, name: "Cork", extra: {country: IE}}
+  - {id: amsterdam, name: "Amsterdam", extra: {country: NL}}
+  - {id: rotterdam, name: "Rotterdam", extra: {country: NL}}
+  - {id: utrecht, name: "Utrecht", extra: {country: NL}}
+  - {id: brussels, name: "Brussels", extra: {country: BE}}
+  - {id: antwerp, name: "Antwerp", extra: {country: BE}}
+  - {id: ghent, name: "Ghent", extra: {country: BE}}
+  - {id: bruges, name: "Bruges", extra: {country: BE}}
+  - {id: luxembourg, name: "Luxembourg", extra: {country: LU}}
+  - {id: berlin, name: "Berlin", extra: {country: DE}}
+  - {id: hamburg, name: "Hamburg", extra: {country: DE}}
+  - {id: munich, name: "Munich", extra: {country: DE}}
+  - {id: cologne, name: "Cologne", extra: {country: DE}}
+  - {id: frankfurt, name: "Frankfurt", extra: {country: DE}}
+  - {id: dresden, name: "Dresden", extra: {country: DE}}
+  - {id: leipzig, name: "Leipzig", extra: {country: DE}}
+  - {id: bremen, name: "Bremen", extra: {country: DE}}
+  - {id: vienna, name: "Vienna", extra: {country: AT}}
+  - {id: salzburg, name: "Salzburg", extra: {country: AT}}
+  - {id: graz, name: "Graz", extra: {country: AT}}
+  - {id: zurich, name: "Zürich", extra: {country: CH}}
+  - {id: geneva, name: "Geneva", extra: {country: CH}}
+  - {id: bern, name: "Bern", extra: {country: CH}}
+  - {id: basel, name: "Basel", extra: {country: CH}}
+  - {id: lausanne, name: "Lausanne", extra: {country: CH}}
+  - {id: rome, name: "Rome", extra: {country: IT}}
+  - {id: milan, name: "Milan", extra: {country: IT}}
+  - {id: naples, name: "Naples", extra: {country: IT}}
+  - {id: turin, name: "Turin", extra: {country: IT}}
+  - {id: florence, name: "Florence", extra: {country: IT}}
+  - {id: venice, name: "Venice", extra: {country: IT}}
+  - {id: bologna, name: "Bologna", extra: {country: IT}}
+  - {id: genoa, name: "Genoa", extra: {country: IT}}
+  - {id: palermo, name: "Palermo", extra: {country: IT}}
+  - {id: verona, name: "Verona", extra: {country: IT}}
+  - {id: athens, name: "Athens", extra: {country: GR}}
+  - {id: thessaloniki, name: "Thessaloniki", extra: {country: GR}}
+  - {id: sofia, name: "Sofia", extra: {country: BG}}
+  - {id: bucharest, name: "Bucharest", extra: {country: RO}}
+  - {id: belgrade, name: "Belgrade", extra: {country: RS}}
+  - {id: zagreb, name: "Zagreb", extra: {country: HR}}
+  - {id: split, name: "Split", extra: {country: HR}}
+  - {id: ljubljana, name: "Ljubljana", extra: {country: SI}}
+  - {id: sarajevo, name: "Sarajevo", extra: {country: BA}}
+  - {id: skopje, name: "Skopje", extra: {country: MK}}
+  - {id: tirana, name: "Tirana", extra: {country: AL}}
+  - {id: podgorica, name: "Podgorica", extra: {country: ME}}
+  - {id: budapest, name: "Budapest", extra: {country: HU}}
+  - {id: prague, name: "Prague", extra: {country: CZ}}
+  - {id: brno, name: "Brno", extra: {country: CZ}}
+  - {id: bratislava, name: "Bratislava", extra: {country: SK}}
+  - {id: warsaw, name: "Warsaw", extra: {country: PL}}
+  - {id: krakow, name: "Kraków", extra: {country: PL}}
+  - {id: gdansk, name: "Gdańsk", extra: {country: PL}}
+  - {id: wroclaw, name: "Wrocław", extra: {country: PL}}
+  - {id: vilnius, name: "Vilnius", extra: {country: LT}}
+  - {id: riga, name: "Riga", extra: {country: LV}}
+  - {id: tallinn, name: "Tallinn", extra: {country: EE}}
+  - {id: helsinki, name: "Helsinki", extra: {country: FI}}
+  - {id: tampere, name: "Tampere", extra: {country: FI}}
+  - {id: stockholm, name: "Stockholm", extra: {country: SE}}
+  - {id: gothenburg, name: "Gothenburg", extra: {country: SE}}
+  - {id: malmo, name: "Malmö", extra: {country: SE}}
+  - {id: oslo, name: "Oslo", extra: {country: "NO"}}
+  - {id: bergen, name: "Bergen", extra: {country: "NO"}}
+  - {id: copenhagen, name: "Copenhagen", extra: {country: DK}}
+  - {id: aarhus, name: "Aarhus", extra: {country: DK}}
+  - {id: reykjavik, name: "Reykjavík", extra: {country: IS}}
+  - {id: kyiv, name: "Kyiv", extra: {country: UA}}
+  - {id: lviv, name: "Lviv", extra: {country: UA}}
+  - {id: odesa, name: "Odesa", extra: {country: UA}}
+  - {id: chisinau, name: "Chișinău", extra: {country: MD}}
+  - {id: minsk, name: "Minsk", extra: {country: BY}}
+  - {id: valletta, name: "Valletta", extra: {country: MT}}
+  - {id: nicosia, name: "Nicosia", extra: {country: CY}}
+  - {id: monaco, name: "Monaco", extra: {country: MC}}
+  - {id: andorra-la-vella, name: "Andorra la Vella", extra: {country: AD}}
+
+  # Asia
+  - {id: tokyo, name: "Tokyo", extra: {country: JP}}
+  - {id: kyoto, name: "Kyoto", extra: {country: JP}}
+  - {id: osaka, name: "Osaka", extra: {country: JP}}
+  - {id: nagoya, name: "Nagoya", extra: {country: JP}}
+  - {id: sapporo, name: "Sapporo", extra: {country: JP}}
+  - {id: fukuoka, name: "Fukuoka", extra: {country: JP}}
+  - {id: kobe, name: "Kobe", extra: {country: JP}}
+  - {id: yokohama, name: "Yokohama", extra: {country: JP}}
+  - {id: nara, name: "Nara", extra: {country: JP}}
+  - {id: seoul, name: "Seoul", extra: {country: KR}}
+  - {id: busan, name: "Busan", extra: {country: KR}}
+  - {id: beijing, name: "Beijing", extra: {country: CN}}
+  - {id: shanghai, name: "Shanghai", extra: {country: CN}}
+  - {id: shenzhen, name: "Shenzhen", extra: {country: CN}}
+  - {id: chengdu, name: "Chengdu", extra: {country: CN}}
+  - {id: xian, name: "Xi'an", extra: {country: CN}}
+  - {id: hangzhou, name: "Hangzhou", extra: {country: CN}}
+  - {id: wuhan, name: "Wuhan", extra: {country: CN}}
+  - {id: guangzhou, name: "Guangzhou", extra: {country: CN}}
+  - {id: hong-kong, name: "Hong Kong", extra: {country: HK}}
+  - {id: macau, name: "Macau", extra: {country: MO}}
+  - {id: taipei, name: "Taipei", extra: {country: TW}}
+  - {id: kaohsiung, name: "Kaohsiung", extra: {country: TW}}
+  - {id: manila, name: "Manila", extra: {country: PH}}
+  - {id: cebu, name: "Cebu", extra: {country: PH}}
+  - {id: hanoi, name: "Hanoi", extra: {country: VN}}
+  - {id: ho-chi-minh, name: "Ho Chi Minh City", extra: {country: VN}}
+  - {id: da-nang, name: "Da Nang", extra: {country: VN}}
+  - {id: bangkok, name: "Bangkok", extra: {country: TH}}
+  - {id: chiang-mai, name: "Chiang Mai", extra: {country: TH}}
+  - {id: phuket, name: "Phuket", extra: {country: TH}}
+  - {id: vientiane, name: "Vientiane", extra: {country: LA}}
+  - {id: phnom-penh, name: "Phnom Penh", extra: {country: KH}}
+  - {id: yangon, name: "Yangon", extra: {country: MM}}
+  - {id: kuala-lumpur, name: "Kuala Lumpur", extra: {country: MY}}
+  - {id: singapore, name: "Singapore", extra: {country: SG}}
+  - {id: jakarta, name: "Jakarta", extra: {country: ID}}
+  - {id: bandung, name: "Bandung", extra: {country: ID}}
+  - {id: surabaya, name: "Surabaya", extra: {country: ID}}
+  - {id: denpasar, name: "Denpasar", extra: {country: ID}}
+  - {id: delhi, name: "Delhi", extra: {country: IN}}
+  - {id: mumbai, name: "Mumbai", extra: {country: IN}}
+  - {id: bengaluru, name: "Bengaluru", extra: {country: IN}}
+  - {id: chennai, name: "Chennai", extra: {country: IN}}
+  - {id: kolkata, name: "Kolkata", extra: {country: IN}}
+  - {id: hyderabad, name: "Hyderabad", extra: {country: IN}}
+  - {id: jaipur, name: "Jaipur", extra: {country: IN}}
+  - {id: pune, name: "Pune", extra: {country: IN}}
+  - {id: agra, name: "Agra", extra: {country: IN}}
+  - {id: kochi, name: "Kochi", extra: {country: IN}}
+  - {id: kathmandu, name: "Kathmandu", extra: {country: NP}}
+  - {id: thimphu, name: "Thimphu", extra: {country: BT}}
+  - {id: dhaka, name: "Dhaka", extra: {country: BD}}
+  - {id: colombo, name: "Colombo", extra: {country: LK}}
+  - {id: male, name: "Malé", extra: {country: MV}}
+  - {id: karachi, name: "Karachi", extra: {country: PK}}
+  - {id: lahore, name: "Lahore", extra: {country: PK}}
+  - {id: islamabad, name: "Islamabad", extra: {country: PK}}
+  - {id: kabul, name: "Kabul", extra: {country: AF}}
+  - {id: tashkent, name: "Tashkent", extra: {country: UZ}}
+  - {id: samarkand, name: "Samarkand", extra: {country: UZ}}
+  - {id: bukhara, name: "Bukhara", extra: {country: UZ}}
+  - {id: almaty, name: "Almaty", extra: {country: KZ}}
+  - {id: astana, name: "Astana", extra: {country: KZ}}
+  - {id: shymkent, name: "Shymkent", extra: {country: KZ}}
+  - {id: bishkek, name: "Bishkek", extra: {country: KG}}
+  - {id: dushanbe, name: "Dushanbe", extra: {country: TJ}}
+  - {id: ashgabat, name: "Ashgabat", extra: {country: TM}}
+  - {id: ulaanbaatar, name: "Ulaanbaatar", extra: {country: MN}}
+  - {id: tehran, name: "Tehran", extra: {country: IR}}
+  - {id: isfahan, name: "Isfahan", extra: {country: IR}}
+  - {id: shiraz, name: "Shiraz", extra: {country: IR}}
+  - {id: baghdad, name: "Baghdad", extra: {country: IQ}}
+  - {id: damascus, name: "Damascus", extra: {country: SY}}
+  - {id: beirut, name: "Beirut", extra: {country: LB}}
+  - {id: amman, name: "Amman", extra: {country: JO}}
+  - {id: tel-aviv, name: "Tel Aviv", extra: {country: IL}}
+  - {id: haifa, name: "Haifa", extra: {country: IL}}
+  - {id: riyadh, name: "Riyadh", extra: {country: SA}}
+  - {id: jeddah, name: "Jeddah", extra: {country: SA}}
+  - {id: doha, name: "Doha", extra: {country: QA}}
+  - {id: dubai, name: "Dubai", extra: {country: AE}}
+  - {id: abu-dhabi, name: "Abu Dhabi", extra: {country: AE}}
+  - {id: muscat, name: "Muscat", extra: {country: OM}}
+  - {id: kuwait, name: "Kuwait City", extra: {country: KW}}
+  - {id: manama, name: "Manama", extra: {country: BH}}
+  - {id: istanbul, name: "Istanbul", extra: {country: TR}}
+  - {id: ankara, name: "Ankara", extra: {country: TR}}
+  - {id: izmir, name: "İzmir", extra: {country: TR}}
+  - {id: antalya, name: "Antalya", extra: {country: TR}}
+  - {id: tbilisi, name: "Tbilisi", extra: {country: GE}}
+  - {id: batumi, name: "Batumi", extra: {country: GE}}
+  - {id: yerevan, name: "Yerevan", extra: {country: AM}}
+  - {id: baku, name: "Baku", extra: {country: AZ}}
+
+  # Africa
+  - {id: cairo, name: "Cairo", extra: {country: EG}}
+  - {id: alexandria, name: "Alexandria", extra: {country: EG}}
+  - {id: luxor, name: "Luxor", extra: {country: EG}}
+  - {id: casablanca, name: "Casablanca", extra: {country: MA}}
+  - {id: marrakesh, name: "Marrakesh", extra: {country: MA}}
+  - {id: fes, name: "Fes", extra: {country: MA}}
+  - {id: rabat, name: "Rabat", extra: {country: MA}}
+  - {id: tangier, name: "Tangier", extra: {country: MA}}
+  - {id: tunis, name: "Tunis", extra: {country: TN}}
+  - {id: algiers, name: "Algiers", extra: {country: DZ}}
+  - {id: tripoli, name: "Tripoli", extra: {country: LY}}
+  - {id: khartoum, name: "Khartoum", extra: {country: SD}}
+  - {id: addis-ababa, name: "Addis Ababa", extra: {country: ET}}
+  - {id: nairobi, name: "Nairobi", extra: {country: KE}}
+  - {id: mombasa, name: "Mombasa", extra: {country: KE}}
+  - {id: kampala, name: "Kampala", extra: {country: UG}}
+  - {id: kigali, name: "Kigali", extra: {country: RW}}
+  - {id: dar-es-salaam, name: "Dar es Salaam", extra: {country: TZ}}
+  - {id: zanzibar, name: "Zanzibar City", extra: {country: TZ}}
+  - {id: lusaka, name: "Lusaka", extra: {country: ZM}}
+  - {id: harare, name: "Harare", extra: {country: ZW}}
+  - {id: maputo, name: "Maputo", extra: {country: MZ}}
+  - {id: gaborone, name: "Gaborone", extra: {country: BW}}
+  - {id: windhoek, name: "Windhoek", extra: {country: NA}}
+  - {id: johannesburg, name: "Johannesburg", extra: {country: ZA}}
+  - {id: cape-town, name: "Cape Town", extra: {country: ZA}}
+  - {id: durban, name: "Durban", extra: {country: ZA}}
+  - {id: pretoria, name: "Pretoria", extra: {country: ZA}}
+  - {id: antananarivo, name: "Antananarivo", extra: {country: MG}}
+  - {id: lagos, name: "Lagos", extra: {country: NG}}
+  - {id: abuja, name: "Abuja", extra: {country: NG}}
+  - {id: accra, name: "Accra", extra: {country: GH}}
+  - {id: kumasi, name: "Kumasi", extra: {country: GH}}
+  - {id: dakar, name: "Dakar", extra: {country: SN}}
+  - {id: bamako, name: "Bamako", extra: {country: ML}}
+  - {id: timbuktu, name: "Timbuktu", extra: {country: ML}}
+  - {id: ouagadougou, name: "Ouagadougou", extra: {country: BF}}
+  - {id: niamey, name: "Niamey", extra: {country: NE}}
+  - {id: abidjan, name: "Abidjan", extra: {country: CI}}
+  - {id: freetown, name: "Freetown", extra: {country: SL}}
+  - {id: monrovia, name: "Monrovia", extra: {country: LR}}
+  - {id: conakry, name: "Conakry", extra: {country: GN}}
+  - {id: kinshasa, name: "Kinshasa", extra: {country: CD}}
+  - {id: brazzaville, name: "Brazzaville", extra: {country: CG}}
+  - {id: luanda, name: "Luanda", extra: {country: AO}}
+  - {id: douala, name: "Douala", extra: {country: CM}}
+  - {id: yaounde, name: "Yaoundé", extra: {country: CM}}
+  - {id: libreville, name: "Libreville", extra: {country: GA}}
+  - {id: mogadishu, name: "Mogadishu", extra: {country: SO}}
+  - {id: djibouti, name: "Djibouti", extra: {country: DJ}}
+  - {id: asmara, name: "Asmara", extra: {country: ER}}
+  - {id: port-louis, name: "Port Louis", extra: {country: MU}}
+
+  # Americas
+  - {id: new-york, name: "New York", extra: {country: US}}
+  - {id: boston, name: "Boston", extra: {country: US}}
+  - {id: philadelphia, name: "Philadelphia", extra: {country: US}}
+  - {id: baltimore, name: "Baltimore", extra: {country: US}}
+  - {id: pittsburgh, name: "Pittsburgh", extra: {country: US}}
+  - {id: chicago, name: "Chicago", extra: {country: US}}
+  - {id: detroit, name: "Detroit", extra: {country: US}}
+  - {id: minneapolis, name: "Minneapolis", extra: {country: US}}
+  - {id: seattle, name: "Seattle", extra: {country: US}}
+  - {id: portland, name: "Portland", extra: {country: US}}
+  - {id: denver, name: "Denver", extra: {country: US}}
+  - {id: austin, name: "Austin", extra: {country: US}}
+  - {id: houston, name: "Houston", extra: {country: US}}
+  - {id: dallas, name: "Dallas", extra: {country: US}}
+  - {id: miami, name: "Miami", extra: {country: US}}
+  - {id: atlanta, name: "Atlanta", extra: {country: US}}
+  - {id: nashville, name: "Nashville", extra: {country: US}}
+  - {id: memphis, name: "Memphis", extra: {country: US}}
+  - {id: new-orleans, name: "New Orleans", extra: {country: US}}
+  - {id: phoenix, name: "Phoenix", extra: {country: US}}
+  - {id: las-vegas, name: "Las Vegas", extra: {country: US}}
+  - {id: los-angeles, name: "Los Angeles", extra: {country: US}}
+  - {id: san-francisco, name: "San Francisco", extra: {country: US}}
+  - {id: san-diego, name: "San Diego", extra: {country: US}}
+  - {id: honolulu, name: "Honolulu", extra: {country: US}}
+  - {id: anchorage, name: "Anchorage", extra: {country: US}}
+  - {id: toronto, name: "Toronto", extra: {country: CA}}
+  - {id: montreal, name: "Montréal", extra: {country: CA}}
+  - {id: vancouver, name: "Vancouver", extra: {country: CA}}
+  - {id: ottawa, name: "Ottawa", extra: {country: CA}}
+  - {id: calgary, name: "Calgary", extra: {country: CA}}
+  - {id: quebec, name: "Québec City", extra: {country: CA}}
+  - {id: halifax, name: "Halifax", extra: {country: CA}}
+  - {id: winnipeg, name: "Winnipeg", extra: {country: CA}}
+  - {id: mexico-city, name: "Mexico City", extra: {country: MX}}
+  - {id: guadalajara, name: "Guadalajara", extra: {country: MX}}
+  - {id: monterrey, name: "Monterrey", extra: {country: MX}}
+  - {id: oaxaca, name: "Oaxaca", extra: {country: MX}}
+  - {id: cancun, name: "Cancún", extra: {country: MX}}
+  - {id: havana, name: "Havana", extra: {country: CU}}
+  - {id: kingston, name: "Kingston", extra: {country: JM}}
+  - {id: santo-domingo, name: "Santo Domingo", extra: {country: DO}}
+  - {id: san-juan, name: "San Juan", extra: {country: PR}}
+  - {id: nassau, name: "Nassau", extra: {country: BS}}
+  - {id: bridgetown, name: "Bridgetown", extra: {country: BB}}
+  - {id: panama, name: "Panama City", extra: {country: PA}}
+  - {id: san-jose, name: "San José", extra: {country: CR}}
+  - {id: managua, name: "Managua", extra: {country: NI}}
+  - {id: tegucigalpa, name: "Tegucigalpa", extra: {country: HN}}
+  - {id: san-salvador, name: "San Salvador", extra: {country: SV}}
+  - {id: antigua, name: "Antigua Guatemala", extra: {country: GT}}
+  - {id: bogota, name: "Bogotá", extra: {country: CO}}
+  - {id: medellin, name: "Medellín", extra: {country: CO}}
+  - {id: cartagena, name: "Cartagena", extra: {country: CO}}
+  - {id: cali, name: "Cali", extra: {country: CO}}
+  - {id: caracas, name: "Caracas", extra: {country: VE}}
+  - {id: quito, name: "Quito", extra: {country: EC}}
+  - {id: guayaquil, name: "Guayaquil", extra: {country: EC}}
+  - {id: lima, name: "Lima", extra: {country: PE}}
+  - {id: cusco, name: "Cusco", extra: {country: PE}}
+  - {id: arequipa, name: "Arequipa", extra: {country: PE}}
+  - {id: la-paz, name: "La Paz", extra: {country: BO}}
+  - {id: sucre, name: "Sucre", extra: {country: BO}}
+  - {id: santiago, name: "Santiago", extra: {country: CL}}
+  - {id: valparaiso, name: "Valparaíso", extra: {country: CL}}
+  - {id: buenos-aires, name: "Buenos Aires", extra: {country: AR}}
+  - {id: cordoba, name: "Córdoba", extra: {country: AR}}
+  - {id: mendoza, name: "Mendoza", extra: {country: AR}}
+  - {id: rosario, name: "Rosario", extra: {country: AR}}
+  - {id: ushuaia, name: "Ushuaia", extra: {country: AR}}
+  - {id: montevideo, name: "Montevideo", extra: {country: UY}}
+  - {id: asuncion, name: "Asunción", extra: {country: PY}}
+  - {id: sao-paulo, name: "São Paulo", extra: {country: BR}}
+  - {id: rio-de-janeiro, name: "Rio de Janeiro", extra: {country: BR}}
+  - {id: brasilia, name: "Brasília", extra: {country: BR}}
+  - {id: salvador, name: "Salvador", extra: {country: BR}}
+  - {id: recife, name: "Recife", extra: {country: BR}}
+  - {id: fortaleza, name: "Fortaleza", extra: {country: BR}}
+  - {id: manaus, name: "Manaus", extra: {country: BR}}
+  - {id: curitiba, name: "Curitiba", extra: {country: BR}}
+  - {id: belem, name: "Belém", extra: {country: BR}}
+  - {id: florianopolis, name: "Florianópolis", extra: {country: BR}}
+  - {id: paramaribo, name: "Paramaribo", extra: {country: SR}}
+  - {id: georgetown, name: "Georgetown", extra: {country: GY}}
+
+  # Oceania
+  - {id: sydney, name: "Sydney", extra: {country: AU}}
+  - {id: melbourne, name: "Melbourne", extra: {country: AU}}
+  - {id: brisbane, name: "Brisbane", extra: {country: AU}}
+  - {id: perth, name: "Perth", extra: {country: AU}}
+  - {id: adelaide, name: "Adelaide", extra: {country: AU}}
+  - {id: hobart, name: "Hobart", extra: {country: AU}}
+  - {id: darwin, name: "Darwin", extra: {country: AU}}
+  - {id: canberra, name: "Canberra", extra: {country: AU}}
+  - {id: cairns, name: "Cairns", extra: {country: AU}}
+  - {id: auckland, name: "Auckland", extra: {country: NZ}}
+  - {id: wellington, name: "Wellington", extra: {country: NZ}}
+  - {id: christchurch, name: "Christchurch", extra: {country: NZ}}
+  - {id: queenstown, name: "Queenstown", extra: {country: NZ}}
+  - {id: suva, name: "Suva", extra: {country: FJ}}
+  - {id: apia, name: "Apia", extra: {country: WS}}
+  - {id: port-moresby, name: "Port Moresby", extra: {country: PG}}
+  - {id: noumea, name: "Nouméa", extra: {country: NC}}
+  - {id: papeete, name: "Papeete", extra: {country: PF}}
