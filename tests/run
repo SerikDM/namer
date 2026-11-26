@@ -1,23 +1,44 @@
 #!/usr/bin/env bash
-# Tests for scripts/build and bin/namer. Run: tests/run
+# Tests for scripts/build, bin/namer and bin/namer-used. Run: tests/run
+# Behavior is tested on small fixture themes; the real lists only get sanity checks.
 set -uo pipefail
 
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+namer=$repo/bin/namer
+used=$repo/bin/namer-used
 pass=0 fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 ok() { pass=$((pass + 1)); printf '  ok   %s\n' "$1"; }
 ko() { fail=$((fail + 1)); printf '  FAIL %s\n%s\n' "$1" "${2:-}" | sed '2,$s/^/       /'; }
+check() { if eval "$2"; then ok "$1"; else ko "$1" "${3:-}"; fi; }
 
-# expect <description> <expected-exit> <pattern-or-empty> -- command...
+# expect <description> <exit-code> <pattern-or-empty> -- command...
+# The exit code must match and stdout+stderr must match the pattern.
 expect() {
   local desc=$1 code=$2 pattern=$3 out rc
+  [[ ${4:-} == -- ]] || { echo "expect: missing -- in '$desc'" >&2; exit 2; }
   shift 4
   out=$("$@" 2>&1)
   rc=$?
   if [[ $rc != "$code" ]]; then ko "$desc" "exit $rc, wanted $code: $out"
   elif [[ -n $pattern ]] && ! grep -qE -- "$pattern" <<<"$out"; then ko "$desc" "no /$pattern/ in: $out"
+  else ok "$desc"
+  fi
+}
+
+# eq <description> <expected, space separated, sorted> -- command...
+# The command must exit 0 and print exactly these lines, in any order.
+eq() {
+  local desc=$1 want=$2 got rc
+  [[ ${3:-} == -- ]] || { echo "eq: missing -- in '$desc'" >&2; exit 2; }
+  shift 3
+  got=$("$@" 2>/dev/null)
+  rc=$?
+  got=$(sort <<<"$got" | tr '\n' ' ' | sed 's/ *$//')
+  if ((rc != 0)); then ko "$desc" "exit $rc (output '$got')"
+  elif [[ $got != "$want" ]]; then ko "$desc" "got '$got', wanted '$want'"
   else ok "$desc"
   fi
 }
@@ -32,29 +53,68 @@ scratch() {
   printf '%s\n' "$home"
 }
 
-echo "repository"
-expect "build --check passes on committed lists" 0 "ok:" -- "$repo/scripts/build" --check
-for t in adjectives cities plants animals mythology spacecraft; do
-  expect "theme $t is listed" 0 "^$t " -- "$repo/bin/namer" themes
+# Fixture themes. Designed cases: same first letter (b, c, l, x), a pair over 20 chars
+# (longlonglong-longerword), an id in both themes (x), and a pair reachable two ways
+# (x + y-z and x-y + z are both x-y-z).
+cat >"$tmp/left.json" <<'EOF'
+{"meta": {"theme": "left"},
+ "items": [
+  {"id": "brave", "name": "Brave"}, {"id": "bold", "name": "Bold"}, {"id": "calm", "name": "Calm"},
+  {"id": "x", "name": "X"}, {"id": "x-y", "name": "X Y"}, {"id": "longlonglong", "name": "Longlonglong"}]}
+EOF
+cat >"$tmp/right.json" <<'EOF'
+{"meta": {"theme": "right", "extra_fields": {"kind": "what it is", "size": "big or small"}},
+ "items": [
+  {"id": "bear", "name": "Big Bear", "extra": {"kind": "mammal", "size": "big"}},
+  {"id": "cat", "name": "Cat", "extra": {"kind": "mammal", "size": "small"}},
+  {"id": "lark", "name": "Lark", "extra": {"kind": "bird", "size": "small"}},
+  {"id": "longerword", "name": "Longerword"},
+  {"id": "z", "name": "Z"}, {"id": "y-z", "name": "Y Z"}, {"id": "x", "name": "X"}]}
+EOF
+fx=$(scratch fixture "$tmp/left.json" "$tmp/right.json")
+"$fx/scripts/build" >/dev/null
+fn=$fx/bin/namer
+
+echo "real lists"
+expect "build --check passes on committed lists" 0 "^ok:" -- "$repo/scripts/build" --check
+eq "themes lists every theme" "adjectives animals cities mythology plants spacecraft" -- \
+  sh -c "'$namer' themes | cut -d' ' -f1"
+id=$("$namer" pick cities)
+check "pick prints an id from the list" 'grep -qxF -- "$id" "$repo/lists/cities.txt"' "$id"
+for mode in "" --any-letter; do
+  pairs=$("$namer" list adjectives+animals $mode)
+  bad=$(awk -v any="${mode:+1}" '{ split($0, w, "-") }
+    length($0) > 20 || $0 !~ /^[a-z0-9]+(-[a-z0-9]+)*$/ || (!any && substr(w[1], 1, 1) != substr(w[2], 1, 1))' <<<"$pairs")
+  check "adjectives+animals ${mode:-(same letter)}: valid ids, at most 20 chars" '[[ -z $bad ]]' "$bad"
+  check "adjectives+animals ${mode:-(same letter)}: no duplicates" '[[ -z $(sort <<<"$pairs" | uniq -d) ]]'
 done
 
 echo "cli"
-namer="$repo/bin/namer"
-expect "pick prints one known id" 0 "^[a-z0-9-]+$" -- "$namer" pick cities
-out=$("$namer" pick animals -n 5)
-[[ $(sort -u <<<"$out" | wc -l) -eq 5 ]] && ok "pick -n 5 gives 5 distinct names" || ko "pick -n 5 gives 5 distinct names" "$out"
-out=$("$namer" pick cities --where country=PT -n 50)
-[[ $(sort <<<"$out" | tr '\n' ' ') == "lisbon porto " ]] && ok "--where filters by extra field" || ko "--where filters by extra field" "$out"
-expect "--name prints display name" 0 "^São Paulo$" -- "$namer" list cities --where country=BR --name
-expect "--where with = in value and missing key matches nothing" 1 "no names match" -- "$namer" pick cities --where nokey=a=b
-expect "info shows all fields" 0 "country: PT" -- "$namer" info lisbon
-expect "info --theme limits to one theme" 0 "^mythology/prometheus$" -- "$namer" info prometheus --theme mythology
-expect "info unknown id fails" 1 "no name" -- "$namer" info no-such-name
-expect "unknown theme fails" 1 "unknown theme" -- "$namer" pick no-such-theme
-expect "bad -n fails" 1 "positive number" -- "$namer" pick cities -n 0
-expect "no-match fails" 1 "no names match" -- "$namer" pick cities --where country=XX
+expect "no arguments: usage on stderr, exit 1" 1 "^usage" -- "$namer"
+expect "help: exit 0" 0 "^usage" -- "$namer" help
+expect "unknown command" 1 "^usage" -- "$namer" frobnicate
+expect "themes takes no arguments" 1 "usage: namer themes" -- "$namer" themes foo
+expect "unknown theme" 1 "unknown theme" -- "$fn" pick nope
+expect "unknown option" 1 "unknown option '--bogus'" -- "$fn" pick right --bogus
+expect "-n must be a positive number" 1 "positive number" -- "$fn" pick right -n 0
+out=$("$fn" pick right -n 7)
+check "pick -n gives distinct names" '[[ $(sort -u <<<"$out" | wc -l) -eq 7 ]]' "$out"
+eq "list prints every name" "bear cat lark longerword x y-z z" -- "$fn" list right
+eq "--where filters on an extra field" "bear cat" -- "$fn" list right --where kind=mammal
+eq "--where is repeatable (all must match)" "cat" -- "$fn" list right --where kind=mammal --where size=small
+expect "--where needs key=value" 1 "needs key=value" -- "$fn" list right --where kind
+expect "--where on a missing key matches nothing" 1 "no names match" -- "$fn" list right --where nokey=a=b
+eq "--name prints display names" "Big Bear" -- "$fn" list right --where size=big --name
 
-echo "json sources"
+echo "info"
+expect "info shows all fields" 0 "kind: mammal" -- "$fn" info bear
+eq "info shows every theme that has the id" "left/x right/x" -- sh -c "'$fn' info x | grep /"
+eq "info --theme limits to one theme" "right/x" -- sh -c "'$fn' info x --theme right | grep /"
+expect "info unknown id" 1 "no name 'nope'" -- "$fn" info nope
+expect "info rejects extra arguments" 1 "usage: namer info" -- "$fn" info x --bogus
+expect "info rejects combined themes" 1 "single theme" -- "$fn" info x --theme left+right
+
+echo "json and yaml sources"
 cat >"$tmp/colors.json" <<'EOF'
 {"meta": {"theme": "colors", "extra_fields": {"warm": "is it warm"}},
  "items": [
@@ -65,15 +125,17 @@ cat >"$tmp/colors.json" <<'EOF'
 EOF
 home=$(scratch mixed "$tmp/colors.json" "$repo/sources/spacecraft.yml")
 expect "build reads JSON and YAML side by side" 0 "colors +3" -- "$home/scripts/build"
-expect "json theme: plain pick" 0 "^(red|blue|sea-green)$" -- "$home/bin/namer" pick colors
-expect "json theme: --where on a boolean" 0 "^Red$" -- "$home/bin/namer" list colors --where warm=true --name
-expect "json theme: info" 0 "warm: false" -- "$home/bin/namer" info blue
+eq "yaml theme: --where and --name" "Millennium Falcon" -- sh -c \
+  "'$home/bin/namer' list spacecraft --where franchise='Star Wars' --name | grep -x 'Millennium Falcon'"
+eq "--where on a boolean" "Red" -- "$home/bin/namer" list colors --where warm=true --name
 
 echo "validation"
+n=0
 bad() { # bad <description> <pattern> <file-name> <content>
   local home
+  n=$((n + 1))
   printf '%s\n' "$4" >"$tmp/$3"
-  home=$(scratch "bad-$RANDOM" "$tmp/$3")
+  home=$(scratch "bad-$n" "$tmp/$3")
   expect "rejects: $1" 1 "$2" -- "$home/scripts/build"
   rm -f "$tmp/$3"
 }
@@ -81,34 +143,28 @@ bad "uppercase id" "id must be" t.yml $'meta: {theme: t}\nitems: [{id: Foo, name
 bad "double hyphen" "id must be" t.yml $'meta: {theme: t}\nitems: [{id: a--b, name: A}]'
 bad "long id" "longer than 20" t.yml $'meta: {theme: t}\nitems: [{id: abcdefghijklmnopqrstu, name: A}]'
 bad "missing name" "name missing" t.yml $'meta: {theme: t}\nitems: [{id: a}]'
+bad "control character in name" "control character" t.json '{"meta": {"theme": "t"}, "items": [{"id": "a", "name": "A\tB"}]}'
 bad "duplicate id" "a: duplicate id" t.yml $'meta: {theme: t}\nitems: [{id: a, name: A}, {id: a, name: B}]'
 bad "undeclared extra" "extra.colour is not declared" t.yml $'meta: {theme: t, extra_fields: {color: x}}\nitems: [{id: a, name: A, extra: {colour: red}}]'
 bad "theme/file mismatch" "meta.theme must be" t.yml $'meta: {theme: other}\nitems: [{id: a, name: A}]'
+bad "invalid theme name" "theme name must be" a+b.json '{"meta": {"theme": "a+b"}, "items": [{"id": "a", "name": "A"}]}'
 bad "empty items" "non-empty list" t.json '{"meta": {"theme": "t"}, "items": []}'
 bad "broken json" "cannot parse" t.json '{"meta": '
-home=$(scratch dup "$repo/sources/spacecraft.yml")
-printf '{"meta":{"theme":"spacecraft"},"items":[{"id":"a","name":"A"}]}\n' >"$home/sources/spacecraft.json"
-expect "rejects: theme with both yml and json" 1 "more than one source" -- "$home/scripts/build"
+home=$(scratch dup "$tmp/colors.json")
+cp "$tmp/colors.json" "$home/sources/colors.yml"
+expect "rejects: theme with two sources" 1 "more than one source" -- "$home/scripts/build"
 
 echo "check mode"
-home=$(scratch stale "$repo/sources/spacecraft.yml")
+home=$(scratch stale "$tmp/colors.json")
 "$home/scripts/build" >/dev/null
-expect "check passes after build" 0 "ok:" -- "$home/scripts/build" --check
-echo extra-line >>"$home/lists/spacecraft.txt"
-expect "check fails on stale list" 1 "out of date" -- "$home/scripts/build" --check
+expect "check passes after build" 0 "^ok:" -- "$home/scripts/build" --check
+echo extra-line >>"$home/lists/colors.txt"
+expect "check fails on a stale list" 1 "out of date" -- "$home/scripts/build" --check
 touch "$home/lists/ghost.txt"
 "$home/scripts/build" >/dev/null
-[[ ! -e $home/lists/ghost.txt ]] && ok "build removes lists without a source" || ko "build removes lists without a source"
+check "build removes lists without a source" '[[ ! -e $home/lists/ghost.txt ]]'
 
 echo "namer-used"
-used="$repo/bin/namer-used"
-# eq <description> <expected-space-separated> -- command...
-eq() {
-  local desc=$1 want=$2 got
-  shift 3
-  got=$("$@" 2>/dev/null | tr '\n' ' ' | sed 's/ $//')
-  [[ $got == "$want" ]] && ok "$desc" || ko "$desc" "got '$got', wanted '$want'"
-}
 work="$tmp/used"
 mkdir -p "$work/wt/lisbon" "$work/wt/porto" "$work/home/names"
 touch "$work/wt/tokyo.yaml" "$work/wt/Kyoto"
@@ -117,6 +173,7 @@ printf 'oslo\n' >"$work/home/names/list"
 
 expect "no arguments prints usage" 1 "usage" -- "$used"
 eq "literal names, commas and spaces, lowercased" "lisbon porto rome" -- "$used" "Lisbon, porto" rome
+eq "duplicates are printed once" "a" -- "$used" a A a,a
 eq "stdin with -" "a b" -- sh -c "printf 'b a' | '$used' -"
 eq "file: comments, commas, newlines" "lisbon porto tokyo" -- "$used" "$work/used.txt"
 eq "directory: subdirs and files without extension" "kyoto lisbon porto tokyo" -- "$used" "$work/wt"
@@ -137,43 +194,54 @@ eq "git repo: branches (full + last segment) and worktrees" \
   "claude/kyoto feature/osaka kyoto main osaka repo" -- "$used" "$git_repo"
 
 echo "namer --unused"
-grep -vx lisbon "$repo/lists/cities.txt" >"$work/all-but-lisbon"
-eq "skips every used name" "lisbon" -- "$namer" pick cities --unused "$work/all-but-lisbon"
-eq "combines with --where" "porto" -- "$namer" list cities --where country=PT --unused lisbon
-eq "combines with --name (filters by id)" "Lisbon" -- "$namer" list cities --where country=PT --unused porto --name
-eq "repeatable" "yokohama nara" -- "$namer" list cities --where country=JP \
-  --unused tokyo,kyoto,osaka --unused nagoya,sapporo --unused "fukuoka kobe"
-expect "all names used is an error" 1 "already used" -- "$namer" pick cities --where country=PT --unused lisbon,porto
-expect "namer-used errors are passed through" 1 "no such file" -- "$namer" pick cities --unused ./nope
-expect "--unused needs an argument" 1 "needs an argument" -- "$namer" pick cities --unused
+eq "skips used names" "lark longerword x y-z z" -- "$fn" list right --unused bear,cat
+eq "is repeatable" "x y-z" -- "$fn" list right --unused bear --unused cat,lark --unused "longerword z"
+eq "reads stdin with -" "cat" -- sh -c "echo bear | '$fn' list right --where kind=mammal --unused -"
+eq "filters by id with --name" "Cat" -- "$fn" list right --where kind=mammal --unused bear --name
+eq "pick's default -n does not swallow options" "x" -- "$fn" pick right --unused bear,cat,lark,longerword,z,y-z
+expect "all names used is an error" 1 "already used" -- "$fn" pick right --where kind=mammal --unused bear,cat
+expect "namer-used errors are passed through" 1 "no such file" -- "$fn" pick right --unused ./nope
+expect "--unused needs an argument" 1 "needs an argument" -- "$fn" pick right --unused
 
 echo "pair themes"
-pairs=$("$namer" list adjectives+animals)
-bad=$(awk -F- '{ a = $1; b = substr($0, length(a) + 2) }
-  substr(a, 1, 1) != substr(b, 1, 1) || length($0) > 20 || a == b || $0 !~ /^[a-z0-9]+(-[a-z0-9]+)*$/' <<<"$pairs")
-[[ -z $bad ]] && ok "every pair alliterates, is a valid id, at most 20 chars" || ko "every pair alliterates" "$bad"
-[[ $(wc -l <<<"$pairs") -gt 3000 ]] && ok "adjectives+animals has over 3000 pairs" || ko "pair count" "$(wc -l <<<"$pairs")"
-[[ $(sort <<<"$pairs" | uniq -d) == "" ]] && ok "no duplicate pairs" || ko "no duplicate pairs"
-grep -qx whimsical-hummingbird <<<"$pairs" && ko "21-char pair is dropped" || ok "21-char pair is dropped"
-out=$("$namer" pick adjectives+animals -n 20)
-[[ $(sort -u <<<"$out" | wc -l) -eq 20 ]] && ok "-n 20 gives 20 distinct pairs" || ko "-n 20 distinct" "$out"
-expect "--name joins display names" 0 "^Hearty Hong Kong$" -- "$namer" list adjectives+cities --name
-grep -vx jolly-jaguar <<<"$pairs" >"$work/all-but-one-pair"
-eq "--unused applies to the whole pair" "jolly-jaguar" -- "$namer" pick adjectives+animals --unused "$work/all-but-one-pair"
-eq "a used pair does not block its words" "jolly-jaguar" -- sh -c "'$namer' list adjectives+animals --unused jolly-jellyfish,jaguar | grep -x jolly-jaguar"
-expect "--where is rejected" 1 "not supported for combined" -- "$namer" pick adjectives+animals --where class=bird
-expect "three themes are rejected" 1 "exactly two themes" -- "$namer" pick adjectives+animals+plants
-expect "unknown part is rejected" 1 "unknown theme 'nope'" -- "$namer" pick adjectives+nope
-expect "empty part is rejected" 1 "exactly two themes" -- "$namer" pick adjectives+
-expect "any two themes combine" 0 "^p[a-z0-9-]*-p" -- sh -c "'$namer' list cities+animals | grep -m1 '^p'"
-any=$("$namer" list adjectives+animals --any-letter)
-grep -qx brave-zebra <<<"$any" && ok "--any-letter allows mixed first letters" || ko "--any-letter mixed"
-[[ $(wc -l <<<"$any") -gt 70000 ]] && ok "--any-letter has every combination" || ko "--any-letter count" "$(wc -l <<<"$any")"
-bad=$(awk 'length($0) > 20 || $0 !~ /^[a-z0-9]+(-[a-z0-9]+)*$/' <<<"$any")
-[[ -z $bad ]] && ok "--any-letter ids are valid, at most 20 chars" || ko "--any-letter ids" "$bad"
-[[ $(sort <<<"$any" | uniq -d) == "" ]] && ok "--any-letter: no duplicate pairs" || ko "--any-letter duplicates"
-expect "--any-letter with --name" 0 "^Brave Zebra$" -- sh -c "'$namer' list adjectives+animals --any-letter --name | grep -x 'Brave Zebra'"
-expect "--any-letter on a single theme is rejected" 1 "only applies to combined" -- "$namer" pick cities --any-letter
+eq "pairs alliterate, skip same word, drop over 20 chars" "bold-bear brave-bear calm-cat longlonglong-lark x-y-x" -- \
+  "$fn" list left+right
+eq "a theme pairs with itself, never a word with itself" "bold-brave brave-bold x-x-y x-y-x" -- "$fn" list left+left
+any=$("$fn" list left+right --any-letter)
+# 6 x 7 combinations, minus x-x (same word), one of the two x-y-z, longlonglong-longerword
+check "--any-letter: every combination" '[[ $(wc -l <<<"$any") -eq 39 ]]' "$(wc -l <<<"$any")"
+check "--any-letter: a pair reachable two ways is printed once" '[[ $(grep -cx x-y-z <<<"$any") -eq 1 ]]'
+eq "--name joins display names" "Brave Big Bear" -- \
+  "$fn" list left+right --name --unused bold-bear,calm-cat,longlonglong-lark,x-y-x
+eq "--unused applies to the whole pair" "bold-bear calm-cat longlonglong-lark x-y-x" -- "$fn" list left+right --unused brave-bear
+eq "a used word does not block its pairs" "bold-bear brave-bear calm-cat longlonglong-lark x-y-x" -- \
+  "$fn" list left+right --unused bear,brave
+expect "--where is rejected" 1 "not supported for combined" -- "$fn" pick left+right --where kind=mammal
+expect "--any-letter needs a combined theme" 1 "only applies to combined" -- "$fn" pick right --any-letter
+expect "three themes are rejected" 1 "exactly two themes" -- "$fn" pick left+right+left
+expect "unknown part is rejected" 1 "unknown theme 'nope'" -- "$fn" pick left+nope
+expect "empty part is rejected" 1 "exactly two themes" -- "$fn" pick left+
+
+echo "install and environment"
+mkdir -p "$tmp/install"
+ln -s "$repo/bin/namer" "$tmp/install/namer"
+expect "runs through a symlink, finds namer-used next to the real file" 0 "^[a-z0-9-]+$" -- \
+  "$tmp/install/namer" pick cities --unused lisbon
+home=$(scratch onpath "$tmp/right.json")
+"$home/scripts/build" >/dev/null
+rm "$home/bin/namer-used"
+eq "finds namer-used on PATH" "x" -- env PATH="$repo/bin:$PATH" "$home/bin/namer" list right --unused bear,cat,lark,longerword,z,y-z
+expect "namer-used missing" 1 "namer-used not found" -- env PATH=/usr/bin:/bin "$home/bin/namer" list right --unused bear
+noshuf="$tmp/noshuf"
+mkdir -p "$noshuf"
+for c in bash awk sort cut cat readlink dirname tr; do ln -s "$(command -v "$c")" "$noshuf/$c"; done
+# busybox awk seeds srand() from the clock in seconds: the case the $RANDOM seed fixes
+command -v busybox >/dev/null && ln -sf "$(command -v busybox)" "$noshuf/awk"
+out=$(PATH=$noshuf "$namer" pick adjectives+animals --any-letter -n 3)
+rc=$?
+check "without shuf: picks from a large list, exit 0" '((rc == 0)) && [[ $(sort -u <<<"$out" | wc -l) -eq 3 ]]' "exit $rc: $out"
+picks=$(for _ in 1 2 3; do PATH=$noshuf "$namer" pick cities; done | sort -u | wc -l)
+check "without shuf: picks in the same second differ" '((picks > 1))' "$picks distinct of 3"
 
 echo
 echo "$pass passed, $fail failed"
