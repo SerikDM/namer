@@ -19,6 +19,11 @@ options for pick and list:
   -n <count>        how many names to pick (default 1, no repeats)
   --where key=val   only items whose extra.key equals val (repeatable)
   --name            print display names ("São Paulo") instead of ids ("sao-paulo")
+  --unused ARG      skip names already in use (repeatable); ARG goes to namer-used:
+                      -          names from stdin
+                      ./x, ~/x   a file of names, or a directory (its entries, git
+                                 branches and worktrees); anything with "/" is a path
+                      a,b c      the names themselves
 
 pick/list without --where or --name need only bash and coreutils.
 --where, --name and info need jq (and yq when the theme's source is YAML).
@@ -40,7 +45,16 @@ sample() {
   fi
 }
 
-# Print ids (or names) of a theme, filtered by --where pairs. Args: theme field pairs...
+# namer-used next to this script, else on PATH (like git finds git-foo).
+used_tool() {
+  local tool="$NAMER_HOME/bin/namer-used"
+  if [[ -x $tool ]]; then printf '%s\n' "$tool"
+  else command -v namer-used || die "namer-used not found (needed for --unused)"
+  fi
+}
+
+# Print ids of a theme, or "id<TAB>name" lines when field is name, filtered by
+# --where pairs. Args: theme field pairs...
 select_items() {
   local theme=$1 field=$2 src
   shift 2
@@ -54,31 +68,40 @@ select_items() {
     ($ARGS.positional | map(index("=") as $i | {k: .[:$i], v: .[$i + 1:]})) as $where
     | .items[]
     | select(. as $it | all($where[]; ($it.extra[.k] // "" | tostring) == .v))
-    | .[$field]' --args "$@"
+    | if $field == "name" then "\(.id)\t\(.name)" else .id end' --args "$@"
 }
 
 cmd_list() {
-  local theme=${1:-} field=id count= where=()
+  local theme=${1:-} field=id count= where=() unused=()
   check_theme "$theme"
   shift
   while (($#)); do
     case $1 in
       -n) [[ ${2:-} =~ ^[1-9][0-9]*$ ]] || die "-n needs a positive number"; count=$2; shift 2 ;;
       --where) [[ ${2:-} == *=* ]] || die "--where needs key=value"; where+=("$2"); shift 2 ;;
+      --unused) [[ -n ${2:-} ]] || die "--unused needs an argument"; unused+=("$2"); shift 2 ;;
       --name) field=name; shift ;;
       *) die "unknown option '$1'" ;;
     esac
   done
-  local names
+  local names used tool
   names=$(select_items "$theme" "$field" ${where[@]+"${where[@]}"})
   [[ -n $names ]] || die "no names match"
+  if ((${#unused[@]})); then
+    tool=$(used_tool)
+    used=$("$tool" "${unused[@]}")
+    names=$(awk -F'\t' 'NR == FNR { used[$0]; next } !($1 in used)' <(printf '%s\n' "$used") - <<<"$names")
+    [[ -n $names ]] || die "every matching name in '$theme' is already used"
+  fi
+  [[ $field == name ]] && names=$(cut -f2 <<<"$names")
   if [[ -n $count ]]; then sample "$count" <<<"$names"; else printf '%s\n' "$names"; fi
 }
 
 cmd_pick() {
-  local args=("$@")
-  [[ " ${args[*]} " == *" -n "* ]] || args+=(-n 1)
-  cmd_list "${args[@]}"
+  # default -n 1 goes first so a later -n overrides it
+  local theme=${1:-}
+  (($#)) && shift
+  cmd_list "$theme" -n 1 "$@"
 }
 
 cmd_themes() {

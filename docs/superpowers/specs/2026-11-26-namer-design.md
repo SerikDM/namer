@@ -13,7 +13,7 @@ Conductor's 295-city pool shows a curated list is the valuable part.
 - A simple CLI wrapper.
 
 ## Non-goals (this iteration)
-- `--unused <dir>` (skip names already used as dirs/branches) — next iteration.
+- ~~`--unused`~~ done in iteration 2: separate `bin/namer-used`; an ARG is a path only if it contains `/` (or is `.`, `..`, starts with `~`), otherwise a list of names.
 - Combining words (adjective-noun), mixing themes, package-manager installs.
 
 ## Anti-goals

@@ -100,6 +100,53 @@ touch "$home/lists/ghost.txt"
 "$home/scripts/build" >/dev/null
 [[ ! -e $home/lists/ghost.txt ]] && ok "build removes lists without a source" || ko "build removes lists without a source"
 
+echo "namer-used"
+used="$repo/bin/namer-used"
+# eq <description> <expected-space-separated> -- command...
+eq() {
+  local desc=$1 want=$2 got
+  shift 3
+  got=$("$@" 2>/dev/null | tr '\n' ' ' | sed 's/ $//')
+  [[ $got == "$want" ]] && ok "$desc" || ko "$desc" "got '$got', wanted '$want'"
+}
+work="$tmp/used"
+mkdir -p "$work/wt/lisbon" "$work/wt/porto" "$work/home/names"
+touch "$work/wt/tokyo.yaml" "$work/wt/Kyoto"
+printf 'lisbon # first\nporto,Tokyo\n# all done\n' >"$work/used.txt"
+printf 'oslo\n' >"$work/home/names/list"
+
+expect "no arguments prints usage" 1 "usage" -- "$used"
+eq "literal names, commas and spaces, lowercased" "lisbon porto rome" -- "$used" "Lisbon, porto" rome
+eq "stdin with -" "a b" -- sh -c "printf 'b a' | '$used' -"
+eq "file: comments, commas, newlines" "lisbon porto tokyo" -- "$used" "$work/used.txt"
+eq "directory: subdirs and files without extension" "kyoto lisbon porto tokyo" -- "$used" "$work/wt"
+eq "~ is expanded to HOME" "oslo" -- env HOME="$work/home" "$used" "~/names/list"
+expect "missing path is an error" 1 "no such file" -- "$used" "$work/nope"
+expect "invalid name is an error" 1 "not a valid name" -- "$used" "a_b"
+expect "bare file name suggests ./" 1 "did you mean ./used.txt" -- sh -c "cd '$work' && '$used' used.txt"
+expect "bare word naming a path: hint" 0 "hint: 'wt' is read as a name" -- sh -c "cd '$work' && '$used' wt"
+eq "bare word naming a path: still a name" "wt" -- sh -c "cd '$work' && '$used' wt"
+eq ". is a path" "kyoto lisbon porto tokyo" -- sh -c "cd '$work/wt' && '$used' ."
+
+git_repo="$work/repo"
+git init -q -b main "$git_repo"
+git -C "$git_repo" -c user.name=t -c user.email=t@t commit -q --allow-empty -m init
+git -C "$git_repo" branch claude/kyoto
+git -C "$git_repo" worktree add -q "$work/osaka" -b feature/osaka
+eq "git repo: branches (full + last segment) and worktrees" \
+  "claude/kyoto feature/osaka kyoto main osaka repo" -- "$used" "$git_repo"
+
+echo "namer --unused"
+grep -vx lisbon "$repo/lists/cities.txt" >"$work/all-but-lisbon"
+eq "skips every used name" "lisbon" -- "$namer" pick cities --unused "$work/all-but-lisbon"
+eq "combines with --where" "porto" -- "$namer" list cities --where country=PT --unused lisbon
+eq "combines with --name (filters by id)" "Lisbon" -- "$namer" list cities --where country=PT --unused porto --name
+eq "repeatable" "yokohama nara" -- "$namer" list cities --where country=JP \
+  --unused tokyo,kyoto,osaka --unused nagoya,sapporo --unused "fukuoka kobe"
+expect "all names used is an error" 1 "already used" -- "$namer" pick cities --where country=PT --unused lisbon,porto
+expect "namer-used errors are passed through" 1 "no such file" -- "$namer" pick cities --unused ./nope
+expect "--unused needs an argument" 1 "needs an argument" -- "$namer" pick cities --unused
+
 echo
 echo "$pass passed, $fail failed"
 ((fail == 0))

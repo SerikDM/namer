@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# namer-used: print names that are already in use, one per line (lowercase, sorted, unique).
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+usage: namer-used ARG...
+
+Each ARG is one of:
+  -                 read names from stdin
+  a path            anything containing "/", or ".", "..", or starting with "~"
+                      file:      names in it (split on spaces, commas, newlines; # starts a comment)
+                      directory: subdirectory names, file names without extension,
+                                 and, in a git repo, local branches (full name and last
+                                 segment: claude/lisbon -> claude/lisbon, lisbon) and worktrees
+  anything else     the names themselves, split on spaces and commas: lisbon,porto
+
+A bare word is always a name, never a path: use ./worktrees for the directory.
+EOF
+}
+
+die() { printf 'namer-used: %s\n' "$*" >&2; exit 1; }
+
+# Split stdin into one name per line: commas/whitespace separate, # starts a comment.
+split_names() { sed 's/#.*//' | tr ',[:space:]' '\n' | sed '/^$/d'; }
+
+from_dir() {
+  local dir=$1 entry base
+  for entry in "$dir"/*; do
+    [[ -e $entry ]] || continue
+    base=${entry##*/}
+    if [[ -d $entry ]]; then printf '%s\n' "$base"; else printf '%s\n' "${base%.*}"; fi
+  done
+  if command -v git >/dev/null && git -C "$dir" rev-parse --git-dir >/dev/null 2>&1; then
+    git -C "$dir" for-each-ref --format='%(refname:short)' refs/heads | while IFS= read -r branch; do
+      printf '%s\n' "$branch"
+      [[ $branch == */* ]] && printf '%s\n' "${branch##*/}"
+    done
+    git -C "$dir" worktree list --porcelain | sed -n 's|^worktree .*/||p'
+  fi
+}
+
+from_arg() {
+  local arg=$1 path token
+  if [[ $arg == - ]]; then
+    split_names
+  elif [[ $arg == */* || $arg == . || $arg == .. || $arg == "~"* ]]; then
+    path=$arg
+    [[ $path == "~" || $path == "~/"* ]] && path=$HOME${path#\~}
+    if [[ -d $path ]]; then from_dir "$path"
+    elif [[ -f $path ]]; then split_names <"$path"
+    else die "no such file or directory: $arg"
+    fi
+  else
+    [[ -e $arg ]] && printf "namer-used: hint: '%s' is read as a name; use ./%s for the path\n" "$arg" "$arg" >&2
+    while IFS= read -r token; do
+      if [[ ! $token =~ ^[A-Za-z0-9-]+$ ]]; then
+        [[ -e $token ]] && die "not a valid name: '$token' (did you mean ./$token?)"
+        die "not a valid name: '$token' (names are letters, digits and hyphens)"
+      fi
+      printf '%s\n' "$token"
+    done < <(split_names <<<"$arg")
+  fi
+}
+
+case ${1:-} in
+  "") usage >&2; exit 1 ;;
+  -h | --help) usage; exit 0 ;;
+esac
+
+out=$(for arg in "$@"; do from_arg "$arg"; done)
+[[ -n $out ]] && tr '[:upper:]' '[:lower:]' <<<"$out" | sort -u
+exit 0

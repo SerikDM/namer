@@ -42,11 +42,33 @@ namer info prometheus                        # every theme that has it, with all
 source files and need `jq`, plus `yq` for YAML sources — either
 [mikefarah/yq](https://github.com/mikefarah/yq) or [kislyuk/yq](https://github.com/kislyuk/yq).
 
-Example — a new worktree with a random name:
+### Skipping names already in use
+
+`--unused ARG` (repeatable) skips names that are taken. Finding them is the job of a
+separate tool, `bin/namer-used`, which prints used names one per line and works on its own:
+
+| ARG | read as |
+|---|---|
+| `-` | names from stdin |
+| contains `/`, is `.` or `..`, or starts with `~` | a **path**; error if it does not exist |
+| &nbsp;&nbsp;→ file | names in it, split on spaces, commas, newlines; `#` starts a comment |
+| &nbsp;&nbsp;→ directory | subdirectory names, file names without extension, and in a git repo its local branches (`claude/lisbon` counts as `claude/lisbon` and `lisbon`) and worktrees |
+| anything else | the names themselves: `lisbon`, `lisbon,porto`, `"lisbon porto"` |
+
+A bare word is always a name, never a path (`--unused worktrees` means the name
+"worktrees"; you get a hint on stderr if `./worktrees` exists). Matching ignores case
+and compares whole names. If every name is taken, namer exits with an error.
 
 ```bash
-name=$(namer pick plants) && git worktree add "../$name" -b "$name"
+# a new worktree with a name not used by any existing worktree or branch
+name=$(namer pick plants --unused .) && git worktree add "../$name" -b "$name"
+
+namer pick cities --unused ~/worktrees --unused lisbon,porto
+kubectl get ns -o name | cut -d/ -f2 | namer pick cities --unused -
+namer-used ~/worktrees                       # just list what's taken
 ```
+
+`namer` runs the `namer-used` next to it, or the one on PATH (like `git` finds `git-foo`).
 
 ## Data format
 
