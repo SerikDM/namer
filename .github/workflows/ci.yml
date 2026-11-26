@@ -2,6 +2,13 @@ name: ci
 on: [push, pull_request]
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # shellcheck is preinstalled on ubuntu-latest
+      - run: shellcheck -x bin/namer bin/namer-used lib/common.sh scripts/build tests/run
+
   test:
     runs-on: ubuntu-latest
     strategy:

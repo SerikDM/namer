@@ -5,6 +5,7 @@
 set -euo pipefail
 
 NAMER_HOME=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+# shellcheck source=lib/common.sh
 . "$NAMER_HOME/lib/common.sh"
 need jq "to validate sources"
 

@@ -1,4 +1,5 @@
 # Shared helpers for bin/namer and scripts/build. Source, don't execute.
+# shellcheck shell=bash
 
 die() { printf 'namer: %s\n' "$*" >&2; exit 1; }
 
