@@ -10,7 +10,7 @@ plus a tiny CLI to pick from them.
 | animals    | mammals, birds, reptiles, fish, insects, sea life   | `class`               |
 | mythology  | gods, heroes, creatures and places                  | `tradition`, `kind`   |
 | spacecraft | ships and stations from science fiction             | `franchise`, `class`  |
-| adjectives | positive or neutral adjectives, every letter a-z  | —                     |
+| adjectives | positive or neutral adjectives, every letter a-z    | —                     |
 
 Run `namer themes` for current counts.
 
@@ -56,24 +56,11 @@ namer pick cities+animals                  # bristol-badger
 namer pick adjectives+animals --any-letter # breezy-pangolin
 ```
 
-By default both words start with the same letter, so this is not every combination;
-with `--any-letter` it is (about 81,000 for `adjectives+animals`). Either way pairs
-longer than 20 characters and pairs of the same word are dropped. Every pair is
-equally likely, which means letters with many words show up more (about 16% of
-`adjectives+animals` pairs start with s).
-
-| pair theme | alliterative pairs |
-|---|---|
-| adjectives+animals | 3618 |
-| adjectives+cities | 3807 |
-| adjectives+mythology | 3217 |
-| adjectives+plants | 2520 |
-| adjectives+spacecraft | 1150 |
+Pairs longer than 20 characters and pairs of the same word are dropped. Every pair is
+equally likely, so letters with many words show up more often.
 
 `--unused` checks the whole pair: an existing `jolly-jaguar` blocks only `jolly-jaguar`,
-not `jaguar` or `jolly-jellyfish`. `--where` is not supported for pairs. Single words stay
-the shorter, default choice: with `--unused`, one word out of a few hundred is plenty for
-worktrees.
+not `jaguar` or `jolly-jellyfish`. `--where` is not supported for pairs.
 
 ### Skipping names already in use
 

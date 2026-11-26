@@ -3,7 +3,7 @@
 set -euo pipefail
 
 self=$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")
-NAMER_HOME=${NAMER_HOME:-$(cd "$(dirname "$self")/.." && pwd)}
+NAMER_HOME=$(cd "$(dirname "$self")/.." && pwd)
 . "$NAMER_HOME/lib/common.sh"
 
 usage() {
@@ -24,11 +24,8 @@ options for pick and list:
   --where key=val   only items whose extra.key equals val (repeatable)
   --name            print display names ("São Paulo") instead of ids ("sao-paulo")
   --any-letter      for A+B themes: do not require both words to share a first letter
-  --unused ARG      skip names already in use (repeatable); ARG goes to namer-used:
-                      -          names from stdin
-                      ./x, ~/x   a file of names, or a directory (its entries, git
-                                 branches and worktrees); anything with "/" is a path
-                      a,b c      the names themselves
+  --unused ARG      skip names already in use (repeatable): "-" for stdin, a path, or
+                    the names themselves; see namer-used --help
 
 pick/list without --where or --name need only bash and coreutils.
 --where, --name and info need jq (and yq when the theme's source is YAML).
@@ -49,13 +46,12 @@ check_theme() {
   [[ -f $(theme_list "$1") ]] || die "unknown theme '$1' (see: namer themes)"
 }
 
-# Two-word pairs. $2: file of left items, stdin: right items; both "id" or
+# Two-word pairs. $1: field, $2: file of left items, stdin: right items; both "id" or
 # "id<TAB>name" lines. Prints "left-right" ids (or "id<TAB>Left Right"), skipping
 # pairs of the same word and ids longer than 20 characters. Both words share a
-# first letter unless $pair_letters is "any".
-pair_letters=same
+# first letter unless $3 is "any".
 pair_items() {
-  awk -F'\t' -v named="$([[ $1 == name ]] && echo 1 || echo 0)" -v any="$([[ $pair_letters == any ]] && echo 1 || echo 0)" '
+  awk -F'\t' -v named="$([[ $1 == name ]] && echo 1 || echo 0)" -v any="$([[ $3 == any ]] && echo 1 || echo 0)" '
     function key(id) { return any ? "" : substr(id, 1, 1) }
     NR == FNR { l = key($1); n[l]++; ids[l, n[l]] = $1; names[l, n[l]] = $2; next }
     {
@@ -88,14 +84,14 @@ used_tool() {
 }
 
 # Print ids of a theme, or "id<TAB>name" lines when field is name, filtered by
-# --where pairs. Args: theme field pairs...
+# --where pairs. Args: theme field letters(same|any) pairs...
 select_items() {
-  local theme=$1 field=$2 src left
-  shift 2
+  local theme=$1 field=$2 letters=$3 src left
+  shift 3
   if [[ $theme == *+* ]]; then
     (($# == 0)) || die "--where is not supported for combined themes"
-    left=$(select_items "${theme%%+*}" "$field")
-    select_items "${theme#*+}" "$field" | pair_items "$field" <(printf '%s\n' "$left")
+    left=$(select_items "${theme%%+*}" "$field" "$letters")
+    select_items "${theme#*+}" "$field" "$letters" | pair_items "$field" <(printf '%s\n' "$left") "$letters"
     return
   fi
   if [[ $field == id && $# -eq 0 ]]; then
@@ -112,7 +108,7 @@ select_items() {
 }
 
 cmd_list() {
-  local theme=${1:-} field=id count= where=() unused=()
+  local theme=${1:-} field=id letters=same count= where=() unused=()
   check_theme "$theme"
   shift
   while (($#)); do
@@ -122,12 +118,12 @@ cmd_list() {
       --unused) [[ -n ${2:-} ]] || die "--unused needs an argument"; unused+=("$2"); shift 2 ;;
       --name) field=name; shift ;;
       --any-letter) [[ $theme == *+* ]] || die "--any-letter only applies to combined themes (A+B)"
-        pair_letters=any; shift ;;
+        letters=any; shift ;;
       *) die "unknown option '$1'" ;;
     esac
   done
   local names used tool
-  names=$(select_items "$theme" "$field" ${where[@]+"${where[@]}"})
+  names=$(select_items "$theme" "$field" "$letters" ${where[@]+"${where[@]}"})
   [[ -n $names ]] || die "no names match"
   if ((${#unused[@]})); then
     tool=$(used_tool)
@@ -184,6 +180,6 @@ case ${1:-} in
   pick) shift; cmd_pick "$@" ;;
   list) shift; cmd_list "$@" ;;
   info) shift; cmd_info "$@" ;;
-  -h | --help | help | "") usage ;;
+  -h | --help | help) usage ;;
   *) usage >&2; exit 1 ;;
 esac

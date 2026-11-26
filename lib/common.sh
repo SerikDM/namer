@@ -2,7 +2,7 @@
 
 die() { printf 'namer: %s\n' "$*" >&2; exit 1; }
 
-need() { command -v "$1" >/dev/null 2>&1 || die "$1 is required for this command (${2:-})"; }
+need() { command -v "$1" >/dev/null 2>&1 || die "$1 is required for this command ($2)"; }
 
 # Print a source file as JSON. YAML goes through yq, which is used only for this
 # conversion so that either yq works:
@@ -20,7 +20,6 @@ to_json() {
         yq '.' "$src"
       fi
       ;;
-    *) die "unsupported source format: $src" ;;
   esac
 }
 
