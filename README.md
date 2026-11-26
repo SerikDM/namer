@@ -24,7 +24,7 @@ fields), one row per name, tab-separated, an empty cell where a field is missing
 
 ```bash
 shuf -n1 lists/cities.txt
-curl -s https://raw.githubusercontent.com/SerikDM/namer/main/lists/plants.txt | shuf -n1
+curl -s https://raw.githubusercontent.com/SerikDM/namer/master/lists/plants.txt | shuf -n1
 ```
 
 ## CLI
