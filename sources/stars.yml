@@ -1,0 +1,244 @@
+meta:
+  theme: stars
+  description: IAU-approved star names and the 88 constellations
+  license: CC0-1.0
+  extra_fields:
+    kind: star or constellation
+
+items:
+  # Stars
+  - {id: achernar, name: "Achernar", extra: {kind: star}}
+  - {id: acrux, name: "Acrux", extra: {kind: star}}
+  - {id: adhara, name: "Adhara", extra: {kind: star}}
+  - {id: albireo, name: "Albireo", extra: {kind: star}}
+  - {id: alcor, name: "Alcor", extra: {kind: star}}
+  - {id: alcyone, name: "Alcyone", extra: {kind: star}}
+  - {id: aldebaran, name: "Aldebaran", extra: {kind: star}}
+  - {id: alderamin, name: "Alderamin", extra: {kind: star}}
+  - {id: algieba, name: "Algieba", extra: {kind: star}}
+  - {id: algol, name: "Algol", extra: {kind: star}}
+  - {id: algorab, name: "Algorab", extra: {kind: star}}
+  - {id: alhena, name: "Alhena", extra: {kind: star}}
+  - {id: alioth, name: "Alioth", extra: {kind: star}}
+  - {id: alkaid, name: "Alkaid", extra: {kind: star}}
+  - {id: almach, name: "Almach", extra: {kind: star}}
+  - {id: alnair, name: "Alnair", extra: {kind: star}}
+  - {id: alnilam, name: "Alnilam", extra: {kind: star}}
+  - {id: alnitak, name: "Alnitak", extra: {kind: star}}
+  - {id: alphard, name: "Alphard", extra: {kind: star}}
+  - {id: alphecca, name: "Alphecca", extra: {kind: star}}
+  - {id: alpheratz, name: "Alpheratz", extra: {kind: star}}
+  - {id: alrescha, name: "Alrescha", extra: {kind: star}}
+  - {id: alshain, name: "Alshain", extra: {kind: star}}
+  - {id: altair, name: "Altair", extra: {kind: star}}
+  - {id: aludra, name: "Aludra", extra: {kind: star}}
+  - {id: ankaa, name: "Ankaa", extra: {kind: star}}
+  - {id: antares, name: "Antares", extra: {kind: star}}
+  - {id: arcturus, name: "Arcturus", extra: {kind: star}}
+  - {id: arneb, name: "Arneb", extra: {kind: star}}
+  - {id: ascella, name: "Ascella", extra: {kind: star}}
+  - {id: aspidiske, name: "Aspidiske", extra: {kind: star}}
+  - {id: asterope, name: "Asterope", extra: {kind: star}}
+  - {id: atik, name: "Atik", extra: {kind: star}}
+  - {id: atria, name: "Atria", extra: {kind: star}}
+  - {id: avior, name: "Avior", extra: {kind: star}}
+  - {id: baten-kaitos, name: "Baten Kaitos", extra: {kind: star}}
+  - {id: bellatrix, name: "Bellatrix", extra: {kind: star}}
+  - {id: betelgeuse, name: "Betelgeuse", extra: {kind: star}}
+  - {id: canopus, name: "Canopus", extra: {kind: star}}
+  - {id: capella, name: "Capella", extra: {kind: star}}
+  - {id: caph, name: "Caph", extra: {kind: star}}
+  - {id: castor, name: "Castor", extra: {kind: star}}
+  - {id: celaeno, name: "Celaeno", extra: {kind: star}}
+  - {id: chara, name: "Chara", extra: {kind: star}}
+  - {id: cor-caroli, name: "Cor Caroli", extra: {kind: star}}
+  - {id: cursa, name: "Cursa", extra: {kind: star}}
+  - {id: dabih, name: "Dabih", extra: {kind: star}}
+  - {id: deneb, name: "Deneb", extra: {kind: star}}
+  - {id: deneb-algedi, name: "Deneb Algedi", extra: {kind: star}}
+  - {id: denebola, name: "Denebola", extra: {kind: star}}
+  - {id: diphda, name: "Diphda", extra: {kind: star}}
+  - {id: dschubba, name: "Dschubba", extra: {kind: star}}
+  - {id: dubhe, name: "Dubhe", extra: {kind: star}}
+  - {id: electra, name: "Electra", extra: {kind: star}}
+  - {id: elnath, name: "Elnath", extra: {kind: star}}
+  - {id: eltanin, name: "Eltanin", extra: {kind: star}}
+  - {id: enif, name: "Enif", extra: {kind: star}}
+  - {id: errai, name: "Errai", extra: {kind: star}}
+  - {id: fomalhaut, name: "Fomalhaut", extra: {kind: star}}
+  - {id: furud, name: "Furud", extra: {kind: star}}
+  - {id: gacrux, name: "Gacrux", extra: {kind: star}}
+  - {id: gienah, name: "Gienah", extra: {kind: star}}
+  - {id: gomeisa, name: "Gomeisa", extra: {kind: star}}
+  - {id: hadar, name: "Hadar", extra: {kind: star}}
+  - {id: hamal, name: "Hamal", extra: {kind: star}}
+  - {id: heze, name: "Heze", extra: {kind: star}}
+  - {id: izar, name: "Izar", extra: {kind: star}}
+  - {id: kaus-australis, name: "Kaus Australis", extra: {kind: star}}
+  - {id: kaus-borealis, name: "Kaus Borealis", extra: {kind: star}}
+  - {id: kaus-media, name: "Kaus Media", extra: {kind: star}}
+  - {id: kochab, name: "Kochab", extra: {kind: star}}
+  - {id: kraz, name: "Kraz", extra: {kind: star}}
+  - {id: maia, name: "Maia", extra: {kind: star}}
+  - {id: markab, name: "Markab", extra: {kind: star}}
+  - {id: matar, name: "Matar", extra: {kind: star}}
+  - {id: mebsuta, name: "Mebsuta", extra: {kind: star}}
+  - {id: megrez, name: "Megrez", extra: {kind: star}}
+  - {id: meissa, name: "Meissa", extra: {kind: star}}
+  - {id: menkalinan, name: "Menkalinan", extra: {kind: star}}
+  - {id: menkar, name: "Menkar", extra: {kind: star}}
+  - {id: menkent, name: "Menkent", extra: {kind: star}}
+  - {id: merak, name: "Merak", extra: {kind: star}}
+  - {id: merope, name: "Merope", extra: {kind: star}}
+  - {id: mesarthim, name: "Mesarthim", extra: {kind: star}}
+  - {id: miaplacidus, name: "Miaplacidus", extra: {kind: star}}
+  - {id: mimosa, name: "Mimosa", extra: {kind: star}}
+  - {id: mintaka, name: "Mintaka", extra: {kind: star}}
+  - {id: mira, name: "Mira", extra: {kind: star}}
+  - {id: mirach, name: "Mirach", extra: {kind: star}}
+  - {id: mirfak, name: "Mirfak", extra: {kind: star}}
+  - {id: mirzam, name: "Mirzam", extra: {kind: star}}
+  - {id: mizar, name: "Mizar", extra: {kind: star}}
+  - {id: muphrid, name: "Muphrid", extra: {kind: star}}
+  - {id: naos, name: "Naos", extra: {kind: star}}
+  - {id: nashira, name: "Nashira", extra: {kind: star}}
+  - {id: nekkar, name: "Nekkar", extra: {kind: star}}
+  - {id: nihal, name: "Nihal", extra: {kind: star}}
+  - {id: nunki, name: "Nunki", extra: {kind: star}}
+  - {id: peacock, name: "Peacock", extra: {kind: star}}
+  - {id: phecda, name: "Phecda", extra: {kind: star}}
+  - {id: pleione, name: "Pleione", extra: {kind: star}}
+  - {id: polaris, name: "Polaris", extra: {kind: star}}
+  - {id: pollux, name: "Pollux", extra: {kind: star}}
+  - {id: porrima, name: "Porrima", extra: {kind: star}}
+  - {id: procyon, name: "Procyon", extra: {kind: star}}
+  - {id: propus, name: "Propus", extra: {kind: star}}
+  - {id: rasalhague, name: "Rasalhague", extra: {kind: star}}
+  - {id: regulus, name: "Regulus", extra: {kind: star}}
+  - {id: rigel, name: "Rigel", extra: {kind: star}}
+  - {id: rotanev, name: "Rotanev", extra: {kind: star}}
+  - {id: ruchbah, name: "Ruchbah", extra: {kind: star}}
+  - {id: rukbat, name: "Rukbat", extra: {kind: star}}
+  - {id: sabik, name: "Sabik", extra: {kind: star}}
+  - {id: sadalmelik, name: "Sadalmelik", extra: {kind: star}}
+  - {id: sadalsuud, name: "Sadalsuud", extra: {kind: star}}
+  - {id: sadr, name: "Sadr", extra: {kind: star}}
+  - {id: saiph, name: "Saiph", extra: {kind: star}}
+  - {id: sargas, name: "Sargas", extra: {kind: star}}
+  - {id: scheat, name: "Scheat", extra: {kind: star}}
+  - {id: schedar, name: "Schedar", extra: {kind: star}}
+  - {id: segin, name: "Segin", extra: {kind: star}}
+  - {id: seginus, name: "Seginus", extra: {kind: star}}
+  - {id: shaula, name: "Shaula", extra: {kind: star}}
+  - {id: sheratan, name: "Sheratan", extra: {kind: star}}
+  - {id: sirius, name: "Sirius", extra: {kind: star}}
+  - {id: skat, name: "Skat", extra: {kind: star}}
+  - {id: spica, name: "Spica", extra: {kind: star}}
+  - {id: sualocin, name: "Sualocin", extra: {kind: star}}
+  - {id: suhail, name: "Suhail", extra: {kind: star}}
+  - {id: syrma, name: "Syrma", extra: {kind: star}}
+  - {id: talitha, name: "Talitha", extra: {kind: star}}
+  - {id: tarazed, name: "Tarazed", extra: {kind: star}}
+  - {id: taygeta, name: "Taygeta", extra: {kind: star}}
+  - {id: tejat, name: "Tejat", extra: {kind: star}}
+  - {id: thuban, name: "Thuban", extra: {kind: star}}
+  - {id: unukalhai, name: "Unukalhai", extra: {kind: star}}
+  - {id: vega, name: "Vega", extra: {kind: star}}
+  - {id: vindemiatrix, name: "Vindemiatrix", extra: {kind: star}}
+  - {id: wasat, name: "Wasat", extra: {kind: star}}
+  - {id: wezen, name: "Wezen", extra: {kind: star}}
+  - {id: yildun, name: "Yildun", extra: {kind: star}}
+  - {id: zaniah, name: "Zaniah", extra: {kind: star}}
+  - {id: zaurak, name: "Zaurak", extra: {kind: star}}
+  - {id: zosma, name: "Zosma", extra: {kind: star}}
+  - {id: zubenelgenubi, name: "Zubenelgenubi", extra: {kind: star}}
+  - {id: zubeneschamali, name: "Zubeneschamali", extra: {kind: star}}
+  # Constellations
+  - {id: andromeda, name: "Andromeda", extra: {kind: constellation}}
+  - {id: antlia, name: "Antlia", extra: {kind: constellation}}
+  - {id: apus, name: "Apus", extra: {kind: constellation}}
+  - {id: aquarius, name: "Aquarius", extra: {kind: constellation}}
+  - {id: aquila, name: "Aquila", extra: {kind: constellation}}
+  - {id: ara, name: "Ara", extra: {kind: constellation}}
+  - {id: aries, name: "Aries", extra: {kind: constellation}}
+  - {id: auriga, name: "Auriga", extra: {kind: constellation}}
+  - {id: bootes, name: "Boötes", extra: {kind: constellation}}
+  - {id: caelum, name: "Caelum", extra: {kind: constellation}}
+  - {id: camelopardalis, name: "Camelopardalis", extra: {kind: constellation}}
+  - {id: cancer, name: "Cancer", extra: {kind: constellation}}
+  - {id: canes-venatici, name: "Canes Venatici", extra: {kind: constellation}}
+  - {id: canis-major, name: "Canis Major", extra: {kind: constellation}}
+  - {id: canis-minor, name: "Canis Minor", extra: {kind: constellation}}
+  - {id: capricornus, name: "Capricornus", extra: {kind: constellation}}
+  - {id: carina, name: "Carina", extra: {kind: constellation}}
+  - {id: cassiopeia, name: "Cassiopeia", extra: {kind: constellation}}
+  - {id: centaurus, name: "Centaurus", extra: {kind: constellation}}
+  - {id: cepheus, name: "Cepheus", extra: {kind: constellation}}
+  - {id: cetus, name: "Cetus", extra: {kind: constellation}}
+  - {id: chamaeleon, name: "Chamaeleon", extra: {kind: constellation}}
+  - {id: circinus, name: "Circinus", extra: {kind: constellation}}
+  - {id: columba, name: "Columba", extra: {kind: constellation}}
+  - {id: coma-berenices, name: "Coma Berenices", extra: {kind: constellation}}
+  - {id: corona-australis, name: "Corona Australis", extra: {kind: constellation}}
+  - {id: corona-borealis, name: "Corona Borealis", extra: {kind: constellation}}
+  - {id: corvus, name: "Corvus", extra: {kind: constellation}}
+  - {id: crater, name: "Crater", extra: {kind: constellation}}
+  - {id: crux, name: "Crux", extra: {kind: constellation}}
+  - {id: cygnus, name: "Cygnus", extra: {kind: constellation}}
+  - {id: delphinus, name: "Delphinus", extra: {kind: constellation}}
+  - {id: dorado, name: "Dorado", extra: {kind: constellation}}
+  - {id: draco, name: "Draco", extra: {kind: constellation}}
+  - {id: equuleus, name: "Equuleus", extra: {kind: constellation}}
+  - {id: eridanus, name: "Eridanus", extra: {kind: constellation}}
+  - {id: fornax, name: "Fornax", extra: {kind: constellation}}
+  - {id: gemini, name: "Gemini", extra: {kind: constellation}}
+  - {id: grus, name: "Grus", extra: {kind: constellation}}
+  - {id: hercules, name: "Hercules", extra: {kind: constellation}}
+  - {id: horologium, name: "Horologium", extra: {kind: constellation}}
+  - {id: hydra, name: "Hydra", extra: {kind: constellation}}
+  - {id: hydrus, name: "Hydrus", extra: {kind: constellation}}
+  - {id: indus, name: "Indus", extra: {kind: constellation}}
+  - {id: lacerta, name: "Lacerta", extra: {kind: constellation}}
+  - {id: leo, name: "Leo", extra: {kind: constellation}}
+  - {id: leo-minor, name: "Leo Minor", extra: {kind: constellation}}
+  - {id: lepus, name: "Lepus", extra: {kind: constellation}}
+  - {id: libra, name: "Libra", extra: {kind: constellation}}
+  - {id: lupus, name: "Lupus", extra: {kind: constellation}}
+  - {id: lynx, name: "Lynx", extra: {kind: constellation}}
+  - {id: lyra, name: "Lyra", extra: {kind: constellation}}
+  - {id: mensa, name: "Mensa", extra: {kind: constellation}}
+  - {id: microscopium, name: "Microscopium", extra: {kind: constellation}}
+  - {id: monoceros, name: "Monoceros", extra: {kind: constellation}}
+  - {id: musca, name: "Musca", extra: {kind: constellation}}
+  - {id: norma, name: "Norma", extra: {kind: constellation}}
+  - {id: octans, name: "Octans", extra: {kind: constellation}}
+  - {id: ophiuchus, name: "Ophiuchus", extra: {kind: constellation}}
+  - {id: orion, name: "Orion", extra: {kind: constellation}}
+  - {id: pavo, name: "Pavo", extra: {kind: constellation}}
+  - {id: pegasus, name: "Pegasus", extra: {kind: constellation}}
+  - {id: perseus, name: "Perseus", extra: {kind: constellation}}
+  - {id: phoenix, name: "Phoenix", extra: {kind: constellation}}
+  - {id: pictor, name: "Pictor", extra: {kind: constellation}}
+  - {id: pisces, name: "Pisces", extra: {kind: constellation}}
+  - {id: piscis-austrinus, name: "Piscis Austrinus", extra: {kind: constellation}}
+  - {id: puppis, name: "Puppis", extra: {kind: constellation}}
+  - {id: pyxis, name: "Pyxis", extra: {kind: constellation}}
+  - {id: reticulum, name: "Reticulum", extra: {kind: constellation}}
+  - {id: sagitta, name: "Sagitta", extra: {kind: constellation}}
+  - {id: sagittarius, name: "Sagittarius", extra: {kind: constellation}}
+  - {id: scorpius, name: "Scorpius", extra: {kind: constellation}}
+  - {id: sculptor, name: "Sculptor", extra: {kind: constellation}}
+  - {id: scutum, name: "Scutum", extra: {kind: constellation}}
+  - {id: serpens, name: "Serpens", extra: {kind: constellation}}
+  - {id: sextans, name: "Sextans", extra: {kind: constellation}}
+  - {id: taurus, name: "Taurus", extra: {kind: constellation}}
+  - {id: telescopium, name: "Telescopium", extra: {kind: constellation}}
+  - {id: triangulum, name: "Triangulum", extra: {kind: constellation}}
+  - {id: triangulum-australe, name: "Triangulum Australe", extra: {kind: constellation}}
+  - {id: tucana, name: "Tucana", extra: {kind: constellation}}
+  - {id: ursa-major, name: "Ursa Major", extra: {kind: constellation}}
+  - {id: ursa-minor, name: "Ursa Minor", extra: {kind: constellation}}
+  - {id: vela, name: "Vela", extra: {kind: constellation}}
+  - {id: virgo, name: "Virgo", extra: {kind: constellation}}
+  - {id: volans, name: "Volans", extra: {kind: constellation}}
+  - {id: vulpecula, name: "Vulpecula", extra: {kind: constellation}}

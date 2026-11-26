@@ -1,0 +1,194 @@
+id	name	field
+euclid	Euclid	mathematics
+pythagoras	Pythagoras	mathematics
+hypatia	Hypatia	mathematics
+al-khwarizmi	Al-Khwarizmi	mathematics
+fibonacci	Leonardo Fibonacci	mathematics
+napier	John Napier	mathematics
+fermat	Pierre de Fermat	mathematics
+pascal	Blaise Pascal	mathematics
+descartes	René Descartes	mathematics
+leibniz	Gottfried Leibniz	mathematics
+bernoulli	Daniel Bernoulli	mathematics
+euler	Leonhard Euler	mathematics
+lagrange	Joseph-Louis Lagrange	mathematics
+laplace	Pierre-Simon Laplace	mathematics
+legendre	Adrien-Marie Legendre	mathematics
+fourier	Joseph Fourier	mathematics
+gauss	Carl Friedrich Gauss	mathematics
+poisson	Siméon Denis Poisson	mathematics
+cauchy	Augustin-Louis Cauchy	mathematics
+abel	Niels Henrik Abel	mathematics
+galois	Évariste Galois	mathematics
+lobachevsky	Nikolai Lobachevsky	mathematics
+chebyshev	Pafnuty Chebyshev	mathematics
+riemann	Bernhard Riemann	mathematics
+cayley	Arthur Cayley	mathematics
+boole	George Boole	mathematics
+cantor	Georg Cantor	mathematics
+kovalevskaya	Sofya Kovalevskaya	mathematics
+poincare	Henri Poincaré	mathematics
+hilbert	David Hilbert	mathematics
+markov	Andrey Markov	mathematics
+lyapunov	Aleksandr Lyapunov	mathematics
+noether	Emmy Noether	mathematics
+ramanujan	Srinivasa Ramanujan	mathematics
+kolmogorov	Andrey Kolmogorov	mathematics
+godel	Kurt Gödel	mathematics
+nash	John Nash	mathematics
+wiener	Norbert Wiener	mathematics
+von-neumann	John von Neumann	mathematics
+green	George Green	mathematics
+hamilton	William Rowan Hamilton	mathematics
+babbage	Charles Babbage	computing
+lovelace	Ada Lovelace	computing
+turing	Alan Turing	computing
+hopper	Grace Hopper	computing
+shannon	Claude Shannon	computing
+hamming	Richard Hamming	computing
+backus	John Backus	computing
+mccarthy	John McCarthy	computing
+minsky	Marvin Minsky	computing
+dijkstra	Edsger Dijkstra	computing
+ritchie	Dennis Ritchie	computing
+zuse	Konrad Zuse	computing
+cray	Seymour Cray	computing
+archimedes	Archimedes	physics
+galileo	Galileo Galilei	physics
+huygens	Christiaan Huygens	physics
+hooke	Robert Hooke	physics
+newton	Isaac Newton	physics
+volta	Alessandro Volta	physics
+coulomb	Charles-Augustin de Coulomb	physics
+ampere	André-Marie Ampère	physics
+ohm	Georg Ohm	physics
+faraday	Michael Faraday	physics
+fresnel	Augustin-Jean Fresnel	physics
+carnot	Sadi Carnot	physics
+joule	James Prescott Joule	physics
+doppler	Christian Doppler	physics
+foucault	Léon Foucault	physics
+clausius	Rudolf Clausius	physics
+kelvin	Lord Kelvin	physics
+maxwell	James Clerk Maxwell	physics
+boltzmann	Ludwig Boltzmann	physics
+mach	Ernst Mach	physics
+hertz	Heinrich Hertz	physics
+heaviside	Oliver Heaviside	physics
+rayleigh	Lord Rayleigh	physics
+rontgen	Wilhelm Röntgen	physics
+becquerel	Henri Becquerel	physics
+lorentz	Hendrik Lorentz	physics
+zeeman	Pieter Zeeman	physics
+thomson	J. J. Thomson	physics
+planck	Max Planck	physics
+curie	Marie Curie	physics
+rutherford	Ernest Rutherford	physics
+meitner	Lise Meitner	physics
+einstein	Albert Einstein	physics
+bohr	Niels Bohr	physics
+de-broglie	Louis de Broglie	physics
+schrodinger	Erwin Schrödinger	physics
+pauli	Wolfgang Pauli	physics
+heisenberg	Werner Heisenberg	physics
+dirac	Paul Dirac	physics
+fermi	Enrico Fermi	physics
+bose	Satyendra Nath Bose	physics
+raman	C. V. Raman	physics
+saha	Meghnad Saha	physics
+chadwick	James Chadwick	physics
+millikan	Robert Millikan	physics
+landau	Lev Landau	physics
+kapitsa	Pyotr Kapitsa	physics
+yukawa	Hideki Yukawa	physics
+bethe	Hans Bethe	physics
+feynman	Richard Feynman	physics
+wu	Chien-Shiung Wu	physics
+sakharov	Andrei Sakharov	physics
+tesla	Nikola Tesla	physics
+marconi	Guglielmo Marconi	physics
+oppenheimer	J. Robert Oppenheimer	physics
+hawking	Stephen Hawking	physics
+eratosthenes	Eratosthenes	astronomy
+ptolemy	Claudius Ptolemy	astronomy
+copernicus	Nicolaus Copernicus	astronomy
+brahe	Tycho Brahe	astronomy
+kepler	Johannes Kepler	astronomy
+cassini	Giovanni Cassini	astronomy
+halley	Edmond Halley	astronomy
+messier	Charles Messier	astronomy
+herschel	William Herschel	astronomy
+leavitt	Henrietta Swan Leavitt	astronomy
+cannon	Annie Jump Cannon	astronomy
+hubble	Edwin Hubble	astronomy
+lemaitre	Georges Lemaître	astronomy
+payne	Cecilia Payne	astronomy
+chandrasekhar	Subrahmanyan Chandrasekhar	astronomy
+kuiper	Gerard Kuiper	astronomy
+oort	Jan Oort	astronomy
+tombaugh	Clyde Tombaugh	astronomy
+rubin	Vera Rubin	astronomy
+sagan	Carl Sagan	astronomy
+tsiolkovsky	Konstantin Tsiolkovsky	astronomy
+korolev	Sergei Korolev	astronomy
+goddard	Robert Goddard	astronomy
+boyle	Robert Boyle	chemistry
+cavendish	Henry Cavendish	chemistry
+priestley	Joseph Priestley	chemistry
+lavoisier	Antoine Lavoisier	chemistry
+dalton	John Dalton	chemistry
+avogadro	Amedeo Avogadro	chemistry
+davy	Humphry Davy	chemistry
+gay-lussac	Joseph Louis Gay-Lussac	chemistry
+berzelius	Jöns Jacob Berzelius	chemistry
+wohler	Friedrich Wöhler	chemistry
+liebig	Justus von Liebig	chemistry
+bunsen	Robert Bunsen	chemistry
+kirchhoff	Gustav Kirchhoff	chemistry
+kekule	August Kekulé	chemistry
+mendeleev	Dmitri Mendeleev	chemistry
+nobel	Alfred Nobel	chemistry
+arrhenius	Svante Arrhenius	chemistry
+ramsay	William Ramsay	chemistry
+ostwald	Wilhelm Ostwald	chemistry
+nernst	Walther Nernst	chemistry
+soddy	Frederick Soddy	chemistry
+moseley	Henry Moseley	chemistry
+debye	Peter Debye	chemistry
+pauling	Linus Pauling	chemistry
+hodgkin	Dorothy Hodgkin	chemistry
+lomonosov	Mikhail Lomonosov	chemistry
+aristotle	Aristotle	biology
+leeuwenhoek	Antonie van Leeuwenhoek	biology
+linnaeus	Carl Linnaeus	biology
+cuvier	Georges Cuvier	biology
+lamarck	Jean-Baptiste Lamarck	biology
+humboldt	Alexander von Humboldt	biology
+darwin	Charles Darwin	biology
+wallace	Alfred Russel Wallace	biology
+mendel	Gregor Mendel	biology
+pasteur	Louis Pasteur	biology
+koch	Robert Koch	biology
+pavlov	Ivan Pavlov	biology
+mechnikov	Ilya Mechnikov	biology
+mcclintock	Barbara McClintock	biology
+franklin	Rosalind Franklin	biology
+crick	Francis Crick	biology
+carson	Rachel Carson	biology
+vernadsky	Vladimir Vernadsky	biology
+hippocrates	Hippocrates	medicine
+galen	Galen	medicine
+avicenna	Avicenna	medicine
+vesalius	Andreas Vesalius	medicine
+harvey	William Harvey	medicine
+jenner	Edward Jenner	medicine
+semmelweis	Ignaz Semmelweis	medicine
+lister	Joseph Lister	medicine
+nightingale	Florence Nightingale	medicine
+banting	Frederick Banting	medicine
+fleming	Alexander Fleming	medicine
+salk	Jonas Salk	medicine
+hutton	James Hutton	geology
+lyell	Charles Lyell	geology
+agassiz	Louis Agassiz	geology
+wegener	Alfred Wegener	geology

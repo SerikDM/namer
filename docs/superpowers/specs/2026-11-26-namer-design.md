@@ -7,7 +7,8 @@ JSON shape per file; generators (petname, haikunator) don't do themes.
 Conductor's 295-city pool shows a curated list is the valuable part.
 
 ## Goals
-- Themed lists: cities, plants, animals, mythology, sci-fi spacecraft, adjectives (for pairs).
+- Themed lists: cities, plants, animals, mythology, sci-fi spacecraft, stars, minerals,
+  scientists; adjectives and colors (for pairs).
 - Every theme in one uniform format: `id` (slug), `name` (display), `extra` (theme facts).
 - A plain `lists/<theme>.txt` of ids, usable with `shuf` alone, and `lists/<theme>.tsv`
   (id, name, fields) so the CLI never reads sources.

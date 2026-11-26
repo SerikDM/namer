@@ -10,7 +10,11 @@ plus a tiny CLI to pick from them.
 | animals    | mammals, birds, reptiles, fish, insects, sea life   | `class`               |
 | mythology  | gods, heroes, creatures and places                  | `tradition`, `kind`   |
 | spacecraft | ships and stations from science fiction             | `franchise`, `class`  |
+| stars      | named stars and the 88 constellations               | `kind`                |
+| minerals   | minerals, gems and rocks                            | —                     |
+| scientists | historic scientists, mathematicians, inventors      | `field`               |
 | adjectives | positive or neutral adjectives, every letter a-z    | —                     |
+| colors     | color names, good for pairs (`cobalt-crane`)        | —                     |
 
 Run `namer themes` for current counts.
 

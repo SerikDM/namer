@@ -1,0 +1,209 @@
+meta:
+  theme: scientists
+  description: Historic scientists, mathematicians and inventors (all deceased)
+  license: CC0-1.0
+  extra_fields:
+    field: mathematics, computing, physics, astronomy, chemistry, biology, medicine or geology
+
+items:
+  # Mathematics
+  - {id: euclid, name: "Euclid", extra: {field: mathematics}}
+  - {id: pythagoras, name: "Pythagoras", extra: {field: mathematics}}
+  - {id: hypatia, name: "Hypatia", extra: {field: mathematics}}
+  - {id: al-khwarizmi, name: "Al-Khwarizmi", extra: {field: mathematics}}
+  - {id: fibonacci, name: "Leonardo Fibonacci", extra: {field: mathematics}}
+  - {id: napier, name: "John Napier", extra: {field: mathematics}}
+  - {id: fermat, name: "Pierre de Fermat", extra: {field: mathematics}}
+  - {id: pascal, name: "Blaise Pascal", extra: {field: mathematics}}
+  - {id: descartes, name: "René Descartes", extra: {field: mathematics}}
+  - {id: leibniz, name: "Gottfried Leibniz", extra: {field: mathematics}}
+  - {id: bernoulli, name: "Daniel Bernoulli", extra: {field: mathematics}}
+  - {id: euler, name: "Leonhard Euler", extra: {field: mathematics}}
+  - {id: lagrange, name: "Joseph-Louis Lagrange", extra: {field: mathematics}}
+  - {id: laplace, name: "Pierre-Simon Laplace", extra: {field: mathematics}}
+  - {id: legendre, name: "Adrien-Marie Legendre", extra: {field: mathematics}}
+  - {id: fourier, name: "Joseph Fourier", extra: {field: mathematics}}
+  - {id: gauss, name: "Carl Friedrich Gauss", extra: {field: mathematics}}
+  - {id: poisson, name: "Siméon Denis Poisson", extra: {field: mathematics}}
+  - {id: cauchy, name: "Augustin-Louis Cauchy", extra: {field: mathematics}}
+  - {id: abel, name: "Niels Henrik Abel", extra: {field: mathematics}}
+  - {id: galois, name: "Évariste Galois", extra: {field: mathematics}}
+  - {id: lobachevsky, name: "Nikolai Lobachevsky", extra: {field: mathematics}}
+  - {id: chebyshev, name: "Pafnuty Chebyshev", extra: {field: mathematics}}
+  - {id: riemann, name: "Bernhard Riemann", extra: {field: mathematics}}
+  - {id: cayley, name: "Arthur Cayley", extra: {field: mathematics}}
+  - {id: boole, name: "George Boole", extra: {field: mathematics}}
+  - {id: cantor, name: "Georg Cantor", extra: {field: mathematics}}
+  - {id: kovalevskaya, name: "Sofya Kovalevskaya", extra: {field: mathematics}}
+  - {id: poincare, name: "Henri Poincaré", extra: {field: mathematics}}
+  - {id: hilbert, name: "David Hilbert", extra: {field: mathematics}}
+  - {id: markov, name: "Andrey Markov", extra: {field: mathematics}}
+  - {id: lyapunov, name: "Aleksandr Lyapunov", extra: {field: mathematics}}
+  - {id: noether, name: "Emmy Noether", extra: {field: mathematics}}
+  - {id: ramanujan, name: "Srinivasa Ramanujan", extra: {field: mathematics}}
+  - {id: kolmogorov, name: "Andrey Kolmogorov", extra: {field: mathematics}}
+  - {id: godel, name: "Kurt Gödel", extra: {field: mathematics}}
+  - {id: nash, name: "John Nash", extra: {field: mathematics}}
+  - {id: wiener, name: "Norbert Wiener", extra: {field: mathematics}}
+  - {id: von-neumann, name: "John von Neumann", extra: {field: mathematics}}
+  - {id: green, name: "George Green", extra: {field: mathematics}}
+  - {id: hamilton, name: "William Rowan Hamilton", extra: {field: mathematics}}
+  # Computing
+  - {id: babbage, name: "Charles Babbage", extra: {field: computing}}
+  - {id: lovelace, name: "Ada Lovelace", extra: {field: computing}}
+  - {id: turing, name: "Alan Turing", extra: {field: computing}}
+  - {id: hopper, name: "Grace Hopper", extra: {field: computing}}
+  - {id: shannon, name: "Claude Shannon", extra: {field: computing}}
+  - {id: hamming, name: "Richard Hamming", extra: {field: computing}}
+  - {id: backus, name: "John Backus", extra: {field: computing}}
+  - {id: mccarthy, name: "John McCarthy", extra: {field: computing}}
+  - {id: minsky, name: "Marvin Minsky", extra: {field: computing}}
+  - {id: dijkstra, name: "Edsger Dijkstra", extra: {field: computing}}
+  - {id: ritchie, name: "Dennis Ritchie", extra: {field: computing}}
+  - {id: zuse, name: "Konrad Zuse", extra: {field: computing}}
+  - {id: cray, name: "Seymour Cray", extra: {field: computing}}
+  # Physics
+  - {id: archimedes, name: "Archimedes", extra: {field: physics}}
+  - {id: galileo, name: "Galileo Galilei", extra: {field: physics}}
+  - {id: huygens, name: "Christiaan Huygens", extra: {field: physics}}
+  - {id: hooke, name: "Robert Hooke", extra: {field: physics}}
+  - {id: newton, name: "Isaac Newton", extra: {field: physics}}
+  - {id: volta, name: "Alessandro Volta", extra: {field: physics}}
+  - {id: coulomb, name: "Charles-Augustin de Coulomb", extra: {field: physics}}
+  - {id: ampere, name: "André-Marie Ampère", extra: {field: physics}}
+  - {id: ohm, name: "Georg Ohm", extra: {field: physics}}
+  - {id: faraday, name: "Michael Faraday", extra: {field: physics}}
+  - {id: fresnel, name: "Augustin-Jean Fresnel", extra: {field: physics}}
+  - {id: carnot, name: "Sadi Carnot", extra: {field: physics}}
+  - {id: joule, name: "James Prescott Joule", extra: {field: physics}}
+  - {id: doppler, name: "Christian Doppler", extra: {field: physics}}
+  - {id: foucault, name: "Léon Foucault", extra: {field: physics}}
+  - {id: clausius, name: "Rudolf Clausius", extra: {field: physics}}
+  - {id: kelvin, name: "Lord Kelvin", extra: {field: physics}}
+  - {id: maxwell, name: "James Clerk Maxwell", extra: {field: physics}}
+  - {id: boltzmann, name: "Ludwig Boltzmann", extra: {field: physics}}
+  - {id: mach, name: "Ernst Mach", extra: {field: physics}}
+  - {id: hertz, name: "Heinrich Hertz", extra: {field: physics}}
+  - {id: heaviside, name: "Oliver Heaviside", extra: {field: physics}}
+  - {id: rayleigh, name: "Lord Rayleigh", extra: {field: physics}}
+  - {id: rontgen, name: "Wilhelm Röntgen", extra: {field: physics}}
+  - {id: becquerel, name: "Henri Becquerel", extra: {field: physics}}
+  - {id: lorentz, name: "Hendrik Lorentz", extra: {field: physics}}
+  - {id: zeeman, name: "Pieter Zeeman", extra: {field: physics}}
+  - {id: thomson, name: "J. J. Thomson", extra: {field: physics}}
+  - {id: planck, name: "Max Planck", extra: {field: physics}}
+  - {id: curie, name: "Marie Curie", extra: {field: physics}}
+  - {id: rutherford, name: "Ernest Rutherford", extra: {field: physics}}
+  - {id: meitner, name: "Lise Meitner", extra: {field: physics}}
+  - {id: einstein, name: "Albert Einstein", extra: {field: physics}}
+  - {id: bohr, name: "Niels Bohr", extra: {field: physics}}
+  - {id: de-broglie, name: "Louis de Broglie", extra: {field: physics}}
+  - {id: schrodinger, name: "Erwin Schrödinger", extra: {field: physics}}
+  - {id: pauli, name: "Wolfgang Pauli", extra: {field: physics}}
+  - {id: heisenberg, name: "Werner Heisenberg", extra: {field: physics}}
+  - {id: dirac, name: "Paul Dirac", extra: {field: physics}}
+  - {id: fermi, name: "Enrico Fermi", extra: {field: physics}}
+  - {id: bose, name: "Satyendra Nath Bose", extra: {field: physics}}
+  - {id: raman, name: "C. V. Raman", extra: {field: physics}}
+  - {id: saha, name: "Meghnad Saha", extra: {field: physics}}
+  - {id: chadwick, name: "James Chadwick", extra: {field: physics}}
+  - {id: millikan, name: "Robert Millikan", extra: {field: physics}}
+  - {id: landau, name: "Lev Landau", extra: {field: physics}}
+  - {id: kapitsa, name: "Pyotr Kapitsa", extra: {field: physics}}
+  - {id: yukawa, name: "Hideki Yukawa", extra: {field: physics}}
+  - {id: bethe, name: "Hans Bethe", extra: {field: physics}}
+  - {id: feynman, name: "Richard Feynman", extra: {field: physics}}
+  - {id: wu, name: "Chien-Shiung Wu", extra: {field: physics}}
+  - {id: sakharov, name: "Andrei Sakharov", extra: {field: physics}}
+  - {id: tesla, name: "Nikola Tesla", extra: {field: physics}}
+  - {id: marconi, name: "Guglielmo Marconi", extra: {field: physics}}
+  - {id: oppenheimer, name: "J. Robert Oppenheimer", extra: {field: physics}}
+  - {id: hawking, name: "Stephen Hawking", extra: {field: physics}}
+  # Astronomy
+  - {id: eratosthenes, name: "Eratosthenes", extra: {field: astronomy}}
+  - {id: ptolemy, name: "Claudius Ptolemy", extra: {field: astronomy}}
+  - {id: copernicus, name: "Nicolaus Copernicus", extra: {field: astronomy}}
+  - {id: brahe, name: "Tycho Brahe", extra: {field: astronomy}}
+  - {id: kepler, name: "Johannes Kepler", extra: {field: astronomy}}
+  - {id: cassini, name: "Giovanni Cassini", extra: {field: astronomy}}
+  - {id: halley, name: "Edmond Halley", extra: {field: astronomy}}
+  - {id: messier, name: "Charles Messier", extra: {field: astronomy}}
+  - {id: herschel, name: "William Herschel", extra: {field: astronomy}}
+  - {id: leavitt, name: "Henrietta Swan Leavitt", extra: {field: astronomy}}
+  - {id: cannon, name: "Annie Jump Cannon", extra: {field: astronomy}}
+  - {id: hubble, name: "Edwin Hubble", extra: {field: astronomy}}
+  - {id: lemaitre, name: "Georges Lemaître", extra: {field: astronomy}}
+  - {id: payne, name: "Cecilia Payne", extra: {field: astronomy}}
+  - {id: chandrasekhar, name: "Subrahmanyan Chandrasekhar", extra: {field: astronomy}}
+  - {id: kuiper, name: "Gerard Kuiper", extra: {field: astronomy}}
+  - {id: oort, name: "Jan Oort", extra: {field: astronomy}}
+  - {id: tombaugh, name: "Clyde Tombaugh", extra: {field: astronomy}}
+  - {id: rubin, name: "Vera Rubin", extra: {field: astronomy}}
+  - {id: sagan, name: "Carl Sagan", extra: {field: astronomy}}
+  - {id: tsiolkovsky, name: "Konstantin Tsiolkovsky", extra: {field: astronomy}}
+  - {id: korolev, name: "Sergei Korolev", extra: {field: astronomy}}
+  - {id: goddard, name: "Robert Goddard", extra: {field: astronomy}}
+  # Chemistry
+  - {id: boyle, name: "Robert Boyle", extra: {field: chemistry}}
+  - {id: cavendish, name: "Henry Cavendish", extra: {field: chemistry}}
+  - {id: priestley, name: "Joseph Priestley", extra: {field: chemistry}}
+  - {id: lavoisier, name: "Antoine Lavoisier", extra: {field: chemistry}}
+  - {id: dalton, name: "John Dalton", extra: {field: chemistry}}
+  - {id: avogadro, name: "Amedeo Avogadro", extra: {field: chemistry}}
+  - {id: davy, name: "Humphry Davy", extra: {field: chemistry}}
+  - {id: gay-lussac, name: "Joseph Louis Gay-Lussac", extra: {field: chemistry}}
+  - {id: berzelius, name: "Jöns Jacob Berzelius", extra: {field: chemistry}}
+  - {id: wohler, name: "Friedrich Wöhler", extra: {field: chemistry}}
+  - {id: liebig, name: "Justus von Liebig", extra: {field: chemistry}}
+  - {id: bunsen, name: "Robert Bunsen", extra: {field: chemistry}}
+  - {id: kirchhoff, name: "Gustav Kirchhoff", extra: {field: chemistry}}
+  - {id: kekule, name: "August Kekulé", extra: {field: chemistry}}
+  - {id: mendeleev, name: "Dmitri Mendeleev", extra: {field: chemistry}}
+  - {id: nobel, name: "Alfred Nobel", extra: {field: chemistry}}
+  - {id: arrhenius, name: "Svante Arrhenius", extra: {field: chemistry}}
+  - {id: ramsay, name: "William Ramsay", extra: {field: chemistry}}
+  - {id: ostwald, name: "Wilhelm Ostwald", extra: {field: chemistry}}
+  - {id: nernst, name: "Walther Nernst", extra: {field: chemistry}}
+  - {id: soddy, name: "Frederick Soddy", extra: {field: chemistry}}
+  - {id: moseley, name: "Henry Moseley", extra: {field: chemistry}}
+  - {id: debye, name: "Peter Debye", extra: {field: chemistry}}
+  - {id: pauling, name: "Linus Pauling", extra: {field: chemistry}}
+  - {id: hodgkin, name: "Dorothy Hodgkin", extra: {field: chemistry}}
+  - {id: lomonosov, name: "Mikhail Lomonosov", extra: {field: chemistry}}
+  # Biology
+  - {id: aristotle, name: "Aristotle", extra: {field: biology}}
+  - {id: leeuwenhoek, name: "Antonie van Leeuwenhoek", extra: {field: biology}}
+  - {id: linnaeus, name: "Carl Linnaeus", extra: {field: biology}}
+  - {id: cuvier, name: "Georges Cuvier", extra: {field: biology}}
+  - {id: lamarck, name: "Jean-Baptiste Lamarck", extra: {field: biology}}
+  - {id: humboldt, name: "Alexander von Humboldt", extra: {field: biology}}
+  - {id: darwin, name: "Charles Darwin", extra: {field: biology}}
+  - {id: wallace, name: "Alfred Russel Wallace", extra: {field: biology}}
+  - {id: mendel, name: "Gregor Mendel", extra: {field: biology}}
+  - {id: pasteur, name: "Louis Pasteur", extra: {field: biology}}
+  - {id: koch, name: "Robert Koch", extra: {field: biology}}
+  - {id: pavlov, name: "Ivan Pavlov", extra: {field: biology}}
+  - {id: mechnikov, name: "Ilya Mechnikov", extra: {field: biology}}
+  - {id: mcclintock, name: "Barbara McClintock", extra: {field: biology}}
+  - {id: franklin, name: "Rosalind Franklin", extra: {field: biology}}
+  - {id: crick, name: "Francis Crick", extra: {field: biology}}
+  - {id: carson, name: "Rachel Carson", extra: {field: biology}}
+  - {id: vernadsky, name: "Vladimir Vernadsky", extra: {field: biology}}
+  # Medicine
+  - {id: hippocrates, name: "Hippocrates", extra: {field: medicine}}
+  - {id: galen, name: "Galen", extra: {field: medicine}}
+  - {id: avicenna, name: "Avicenna", extra: {field: medicine}}
+  - {id: vesalius, name: "Andreas Vesalius", extra: {field: medicine}}
+  - {id: harvey, name: "William Harvey", extra: {field: medicine}}
+  - {id: jenner, name: "Edward Jenner", extra: {field: medicine}}
+  - {id: semmelweis, name: "Ignaz Semmelweis", extra: {field: medicine}}
+  - {id: lister, name: "Joseph Lister", extra: {field: medicine}}
+  - {id: nightingale, name: "Florence Nightingale", extra: {field: medicine}}
+  - {id: banting, name: "Frederick Banting", extra: {field: medicine}}
+  - {id: fleming, name: "Alexander Fleming", extra: {field: medicine}}
+  - {id: salk, name: "Jonas Salk", extra: {field: medicine}}
+  # Geology
+  - {id: hutton, name: "James Hutton", extra: {field: geology}}
+  - {id: lyell, name: "Charles Lyell", extra: {field: geology}}
+  - {id: agassiz, name: "Louis Agassiz", extra: {field: geology}}
+  - {id: wegener, name: "Alfred Wegener", extra: {field: geology}}
