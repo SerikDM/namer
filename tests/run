@@ -177,6 +177,7 @@ eq "duplicates are printed once" "a" -- "$used" a A a,a
 eq "stdin with -" "a b" -- sh -c "printf 'b a' | '$used' -"
 eq "file: comments, commas, newlines" "lisbon porto tokyo" -- "$used" "$work/used.txt"
 eq "directory: subdirs and files without extension" "kyoto lisbon porto tokyo" -- "$used" "$work/wt"
+# shellcheck disable=SC2088 # namer-used expands the literal ~ itself
 eq "~ is expanded to HOME" "oslo" -- env HOME="$work/home" "$used" "~/names/list"
 expect "missing path is an error" 1 "no such file" -- "$used" "$work/nope"
 expect "invalid name is an error" 1 "not a valid name" -- "$used" "a_b"

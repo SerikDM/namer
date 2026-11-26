@@ -109,7 +109,7 @@ select_items() {
 }
 
 cmd_list() {
-  local theme=${1:-} field=id letters=same count= where=() unused=()
+  local theme=${1:-} field=id letters=same count="" where=() unused=()
   check_theme "$theme"
   shift
   while (($#)); do
@@ -152,7 +152,7 @@ cmd_themes() {
 }
 
 cmd_info() {
-  local id=${1:-} only= f theme src found=0 usage="usage: namer info <id> [--theme <theme>]"
+  local id=${1:-} only="" f theme src found=0 usage="usage: namer info <id> [--theme <theme>]"
   [[ -n $id && $id != -* ]] || die "$usage"
   shift
   if (($#)); then

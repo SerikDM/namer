@@ -26,10 +26,10 @@ to_json() {
 
 # Path of the source file for a theme; fails unless exactly one exists.
 find_source() {
-  local home=$1 theme=$2 f found=()
+  local home=$1 theme=$2 f matches=()
   for f in "$home/sources/$theme".{yml,yaml,json}; do
-    [[ -f $f ]] && found+=("$f")
+    [[ -f $f ]] && matches+=("$f")
   done
-  ((${#found[@]} == 1)) || return 1
-  printf '%s\n' "${found[0]}"
+  ((${#matches[@]} == 1)) || return 1
+  printf '%s\n' "${matches[0]}"
 }

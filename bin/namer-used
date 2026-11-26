@@ -46,6 +46,7 @@ from_arg() {
     split_names
   elif [[ $arg == */* || $arg == . || $arg == .. || $arg == "~"* ]]; then
     path=$arg
+    # shellcheck disable=SC2088 # a literal ~ from the user, expanded here
     [[ $path == "~" || $path == "~/"* ]] && path=$HOME${path#\~}
     if [[ -d $path ]]; then from_dir "$path"
     elif [[ -f $path ]]; then split_names <"$path"
