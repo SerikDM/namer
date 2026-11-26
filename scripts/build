@@ -7,7 +7,7 @@
 #   scripts/build --check   fail if sources are invalid or lists/ is out of date (CI)
 set -euo pipefail
 
-NAMER_HOME=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
 die() { printf 'build: %s\n' "$*" >&2; exit 1; }
 
@@ -30,16 +30,6 @@ to_json() {
       fi
       ;;
   esac
-}
-
-# Path of the source file for a theme; fails unless exactly one exists.
-find_source() {
-  local home=$1 theme=$2 f matches=()
-  for f in "$home/sources/$theme".{yml,yaml,json}; do
-    [[ -f $f ]] && matches+=("$f")
-  done
-  ((${#matches[@]} == 1)) || return 1
-  printf '%s\n' "${matches[0]}"
 }
 
 need jq "to validate sources"
@@ -94,21 +84,26 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 fail=0
 
-while IFS= read -r theme; do
+seen=" "
+for src in "$root"/sources/*.{yml,yaml,json}; do
+  [[ -f $src ]] || continue
+  file=${src##*/}
+  theme=${file%.*}
   if [[ ! $theme =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
-    echo "sources/$theme.*: theme name must be lowercase a-z/0-9 words joined by single hyphens" >&2
+    echo "$file: theme name must be lowercase a-z/0-9 words joined by single hyphens" >&2
     fail=1
     continue
   fi
-  if ! src=$(find_source "$NAMER_HOME" "$theme"); then
+  if [[ $seen == *" $theme "* ]]; then
     echo "theme '$theme' has more than one source file; keep only one" >&2
     fail=1
     continue
   fi
-  file=${src##*/}
+  seen+="$theme "
 
   # to_json's own errors (yq missing, parse errors) go straight to stderr
-  if ! json=$(to_json "$src") || ! jq -e . >/dev/null 2>&1 <<<"$json"; then
+  # an empty file gives no JSON at all, which jq accepts
+  if ! json=$(to_json "$src" | jq .) || [[ -z $json ]]; then
     echo "$file: cannot parse" >&2
     fail=1
     continue
@@ -126,20 +121,16 @@ while IFS= read -r theme; do
     | (["id", "name"] + $fields | join("\t")),
       (.items[] | .extra as $e | [.id, .name] + [$fields[] | $e[.] | if . == null then "" else tostring end] | join("\t"))' \
     <<<"$json" >"$out/$theme.tsv"
-done < <(for src in "$NAMER_HOME"/sources/*.{yml,yaml,json}; do
-  [[ -f $src ]] && { src=${src##*/}; printf '%s\n' "${src%.*}"; }
-done | sort -u)
+done
 
 ((fail == 0)) || die "sources are invalid, lists/ not updated"
 
 if ((check)); then
-  diff -r "$out" "$NAMER_HOME/lists" >&2 || die "lists/ is out of date; run scripts/build"
+  diff -r "$out" "$root/lists" >&2 || die "lists/ is out of date; run scripts/build"
   echo "ok: sources valid, lists/ up to date"
 else
-  mkdir -p "$NAMER_HOME/lists"
-  find "$NAMER_HOME/lists" -maxdepth 1 \( -name '*.txt' -o -name '*.tsv' \) -delete
-  cp "$out"/* "$NAMER_HOME/lists/"
-  for f in "$NAMER_HOME"/lists/*.txt; do
-    [[ -f $f ]] && printf '%-12s %4d\n' "$(basename "$f" .txt)" "$(wc -l <"$f")"
-  done
+  mkdir -p "$root/lists"
+  rm -f "$root"/lists/*.txt "$root"/lists/*.tsv
+  cp "$out"/* "$root/lists/"
+  "$root/bin/namer" themes
 fi

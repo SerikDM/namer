@@ -144,7 +144,7 @@ another entry in the same theme, and not offensive.
 
 ## License
 
-- Code (`bin/`, `lib/`, `scripts/`, `tests/`): MIT, see [LICENSE](LICENSE).
+- Code (`bin/`, `scripts/`, `tests/`): MIT, see [LICENSE](LICENSE).
 - Lists (`sources/`, `lists/`): CC0 1.0, see [LICENSE-DATA](LICENSE-DATA).
 
 Names of fictional spacecraft are used for identification only and belong to their

@@ -36,10 +36,8 @@ from_dir() {
     if [[ -d $entry ]]; then printf '%s\n' "$base"; else printf '%s\n' "${base%.*}"; fi
   done
   if command -v git >/dev/null && git -C "$dir" rev-parse --git-dir >/dev/null 2>&1; then
-    git -C "$dir" for-each-ref --format='%(refname:short)' refs/heads | while IFS= read -r branch; do
-      printf '%s\n' "$branch"
-      [[ $branch == */* ]] && printf '%s\n' "${branch##*/}"
-    done
+    # each branch, and for claude/lisbon also its last segment
+    git -C "$dir" for-each-ref --format='%(refname:short)' refs/heads | sed -n 'p; s|.*/||p'
     git -C "$dir" worktree list --porcelain | sed -n 's|^worktree .*/||p'
   fi
 }
@@ -57,12 +55,12 @@ from_arg() {
     else die "no such file or directory: $arg"
     fi
   else
-    [[ -e $arg ]] && printf "namer-used: hint: '%s' is read as a name; use ./%s for the path\n" "$arg" "$arg" >&2
     while IFS= read -r token; do
       if [[ ! $token =~ ^[A-Za-z0-9][A-Za-z0-9-]*$ ]]; then
         [[ -e $token ]] && usage_error "not a valid name: '$token' (did you mean ./$token?)"
         usage_error "not a valid name: '$token' (names are letters, digits and hyphens)"
       fi
+      [[ -e $token ]] && printf "namer-used: hint: '%s' is read as a name; use ./%s for the path\n" "$token" "$token" >&2
       printf '%s\n' "$token"
     done < <(split_names <<<"$arg")
   fi
@@ -75,5 +73,4 @@ esac
 (($#)) || { usage >&2; exit 2; }
 
 out=$(for arg in "$@"; do from_arg "$arg"; done)
-[[ -n $out ]] && tr '[:upper:]' '[:lower:]' <<<"$out" | sort -u
-exit 0
+[[ -z $out ]] || tr '[:upper:]' '[:lower:]' <<<"$out" | sort -u

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 self=$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")
-home=$(cd "$(dirname "$self")/.." && pwd)
+root=$(cd "${self%/*}/.." && pwd)
 
 # Exit 1: the command is fine but has no result. Exit 2: the command is wrong.
 die() { printf 'namer: %s\n' "$*" >&2; exit 1; }
@@ -14,22 +14,21 @@ usage() {
 usage: namer <command> [args]
 
   themes                         list themes and how many names each has
-  pick <theme> [options]         print random name(s)
+  pick <theme> [options]         print a random name (or -n of them)
   list <theme> [options]         print all names
   info <id> [--theme <theme>]    show everything known about a name
 
-<theme> can also be any two themes joined by "+", e.g. adjectives+animals: two-word
-names (jolly-jaguar), ids of at most 20 characters. By default both words start with
-the same letter; --any-letter allows every combination. --where is not supported.
+<theme> may be A+B for two-word names (jolly-jaguar): both words share a first
+letter unless --any-letter.
 
 options for pick and list:
-  -n <count>        how many names to pick (default 1, no repeats)
-  --where key=val   only items whose field equals val; repeatable, all must match;
-                    key=  matches items without the field
-  --name            print display names ("São Paulo") instead of ids ("sao-paulo")
-  --any-letter      for A+B themes: do not require both words to share a first letter
-  --unused ARG      skip names already in use (repeatable): "-" for stdin, a path, or
-                    the names themselves; see namer-used --help
+  -n <count>          how many random names, no repeats (pick: default 1)
+  --where <key=val>   only names whose field equals val; repeatable, all must match;
+                      <key>= matches names without the field; not for A+B
+  --name              print display names ("São Paulo") instead of ids ("sao-paulo")
+  --any-letter        A+B only: allow words with different first letters
+  --unused <arg>      skip names already in use (repeatable): - for stdin, a path,
+                      or the names themselves; see namer-used --help
 
 -h or --help after any command prints this help.
 
@@ -44,7 +43,7 @@ EOF
 }
 
 # lists/<theme>.<ext>: txt has one id per line, tsv has a header and id, name, fields.
-theme_file() { printf '%s/lists/%s.%s' "$home" "$1" "$2"; }
+theme_file() { printf '%s/lists/%s.%s' "$root" "$1" "$2"; }
 
 check_theme() {
   [[ -n ${1:-} ]] || usage_error "missing theme (see: namer themes)"
@@ -58,50 +57,36 @@ check_theme() {
   [[ $1 =~ ^[a-z0-9]+(-[a-z0-9]+)*$ && -f $(theme_file "$1" tsv) ]] || usage_error "unknown theme '$1' (see: namer themes)"
 }
 
-# Two-word pairs. $1: field, $2: file of left items, stdin: right items; both "id" or
-# "id<TAB>name" lines. Prints "left-right" ids (or "id<TAB>Left Right"), skipping
-# pairs of the same word and ids longer than 20 characters. Both words share a
-# first letter unless $3 is "any".
+# Two-word pairs: left items in file $2, right items on stdin, "id<TAB>name" lines.
+# Skips a word paired with itself and ids over 20 characters; both words share a
+# first letter unless $1 is "any".
 pair_items() {
-  awk -F'\t' -v named="$([[ $1 == name ]] && echo 1 || echo 0)" -v any="$([[ $3 == any ]] && echo 1 || echo 0)" '
-    function key(id) { return any ? "" : substr(id, 1, 1) }
-    NR == FNR { l = key($1); n[l]++; ids[l, n[l]] = $1; names[l, n[l]] = $2; next }
+  awk -F'\t' -v letters="$1" '
+    function key(id) { return letters == "any" ? "" : substr(id, 1, 1) }
+    NR == FNR { k = key($1); ids[k, ++n[k]] = $1; names[k, n[k]] = $2; next }
     {
-      l = key($1)
-      for (i = 1; i <= n[l]; i++) {
-        if (ids[l, i] == $1) continue
-        id = ids[l, i] "-" $1
-        if (length(id) > 20 || seen[id]++) continue
-        if (named) print id "\t" names[l, i] " " $2; else print id
+      k = key($1)
+      for (i = 1; i <= n[k]; i++) {
+        id = ids[k, i] "-" $1
+        if (ids[k, i] != $1 && length(id) <= 20 && !seen[id]++) print id "\t" names[k, i] " " $2
       }
     }' "$2" -
 }
 
 # namer-used next to this script, else on PATH (like git finds git-foo).
 used_tool() {
-  local tool="$home/bin/namer-used"
+  local tool="$root/bin/namer-used"
   if [[ -x $tool ]]; then printf '%s\n' "$tool"
   else command -v namer-used || die "namer-used not found (needed for --unused)"
   fi
 }
 
-# Print ids of a theme, or "id<TAB>name" lines when field is name, filtered by
-# --where pairs. Args: theme field letters(same|any) pairs...
+# Print "id<TAB>name" for items of a single theme matching all key=value args.
 select_items() {
-  local theme=$1 field=$2 letters=$3 left
-  shift 3
-  if [[ $theme == *+* ]]; then
-    (($# == 0)) || usage_error "--where is not supported for combined themes"
-    left=$(select_items "${theme%%+*}" "$field" "$letters")
-    select_items "${theme#*+}" "$field" "$letters" | pair_items "$field" <(printf '%s\n' "$left") "$letters"
-    return
-  fi
-  if [[ $field == id && $# -eq 0 ]]; then
-    cat "$(theme_file "$theme" txt)"
-    return
-  fi
+  local theme=$1
+  shift
   # key=value pairs go through the environment: awk -v would expand backslashes
-  WHERE=$(printf '%s\n' "$@") awk -F'\t' -v field="$field" -v theme="$theme" '
+  WHERE=$(printf '%s\n' "$@") awk -F'\t' -v theme="$theme" '
     BEGIN {
       n = split(ENVIRON["WHERE"], w, "\n")
       for (i = 1; i <= n; i++) { j = index(w[i], "="); k[i] = substr(w[i], 1, j - 1); v[i] = substr(w[i], j + 1) }
@@ -116,27 +101,32 @@ select_items() {
     }
     {
       for (i = 1; i <= n; i++) if ($col[k[i]] != v[i]) next
-      print (field == "name" ? $1 "\t" $2 : $1)
+      print $1 "\t" $2
     }' "$(theme_file "$theme" tsv)"
 }
 
 cmd_list() {
-  local theme=${1:-} field=id letters=same count="" where=() unused=()
+  local theme=${1:-} col=1 letters=same count="" where=() unused=()
   check_theme "$theme"
   shift
   while (($#)); do
     case $1 in
       -n) [[ ${2:-} =~ ^[1-9][0-9]*$ ]] || usage_error "-n needs a positive number"; count=$2; shift 2 ;;
-      --where) [[ ${2:-} == *=* ]] || usage_error "--where needs key=value"; where+=("$2"); shift 2 ;;
+      --where) [[ $theme != *+* ]] || usage_error "--where is not supported for combined themes"
+        [[ ${2:-} == *=* ]] || usage_error "--where needs key=value"; where+=("$2"); shift 2 ;;
       --unused) [[ -n ${2:-} ]] || usage_error "--unused needs an argument"; unused+=("$2"); shift 2 ;;
-      --name) field=name; shift ;;
+      --name) col=2; shift ;;
       --any-letter) [[ $theme == *+* ]] || usage_error "--any-letter only applies to combined themes (A+B)"
         letters=any; shift ;;
       *) usage_error "unknown option '$1'" ;;
     esac
   done
   local names used tool
-  names=$(select_items "$theme" "$field" "$letters" ${where[@]+"${where[@]}"})
+  if [[ $theme == *+* ]]; then
+    names=$(select_items "${theme#*+}" | pair_items "$letters" <(select_items "${theme%%+*}"))
+  else
+    names=$(select_items "$theme" ${where[@]+"${where[@]}"})
+  fi
   [[ -n $names ]] || die "no names match"
   if ((${#unused[@]})); then
     tool=$(used_tool)
@@ -144,53 +134,50 @@ cmd_list() {
     names=$(awk -F'\t' 'NR == FNR { used[$0]; next } !($1 in used)' <(printf '%s\n' "$used") - <<<"$names")
     [[ -n $names ]] || die "every matching name in '$theme' is already used"
   fi
-  [[ $field == name ]] && names=$(cut -f2 <<<"$names")
+  names=$(cut -f"$col" <<<"$names")
   [[ -z $count ]] && { printf '%s\n' "$names"; return; }
-  local available
+  local available s=s
   available=$(wc -l <<<"$names")
-  ((count <= available)) || die "only $available names available, asked for $count"
+  ((available == 1)) && s=
+  ((count <= available)) || die "only $available name$s available, asked for $count"
   shuf -n "$count" <<<"$names"
 }
 
-cmd_pick() {
-  # default -n 1 goes first so a later -n overrides it
-  local theme=${1:-}
-  (($#)) && shift
-  cmd_list "$theme" -n 1 "$@"
-}
+# the default -n 1 goes first so a later -n overrides it
+cmd_pick() { cmd_list "${1:-}" -n 1 "${@:2}"; }
 
 cmd_themes() {
-  local f
+  local f name
   (($# == 0)) || usage_error "usage: namer themes"
-  for f in "$home"/lists/*.txt; do
-    if [[ -f $f ]]; then printf '%-12s %4d\n' "$(basename "$f" .txt)" "$(wc -l <"$f")"; fi
+  for f in "$root"/lists/*.txt; do
+    [[ -f $f ]] || continue
+    name=${f##*/}
+    printf '%-12s %4d\n' "${name%.txt}" "$(wc -l <"$f")"
   done
 }
 
 cmd_info() {
-  local id=${1:-} only="" f theme found=0 usage="usage: namer info <id> [--theme <theme>]"
+  local id=${1:-} usage="usage: namer info <id> [--theme <theme>]" files=("$root"/lists/*.tsv)
   [[ -n $id && $id != -* ]] || usage_error "$usage"
   shift
   if (($#)); then
     [[ $# -eq 2 && $1 == --theme ]] || usage_error "$usage"
     [[ $2 != *+* ]] || usage_error "info takes a single theme, not '$2'"
     check_theme "$2"
-    only=$2
+    files=("$(theme_file "$2" tsv)")
   fi
-  for f in "$home"/lists/*.txt; do
-    theme=$(basename "$f" .txt)
-    [[ -z $only || $theme == "$only" ]] || continue
-    grep -qxF -- "$id" "$f" || continue
-    ((found++)) && echo
-    ID=$id awk -F'\t' -v theme="$theme" '
-      NR == 1 { for (c = 1; c <= NF; c++) h[c] = $c; next }
-      $1 == ENVIRON["ID"] {
-        print theme "/" $1
-        for (c = 2; c <= NF; c++) if ($c != "") print "  " h[c] ": " $c
-        exit
-      }' "$(theme_file "$theme" tsv)"
-  done
-  ((found)) || die "no name '$id' in any theme"
+  ID=$id awk -F'\t' '
+    FNR == 1 {
+      for (c = 1; c <= NF; c++) h[c] = $c
+      theme = FILENAME; sub(/.*\//, "", theme); sub(/\.tsv$/, "", theme)
+      next
+    }
+    $1 == ENVIRON["ID"] {
+      if (found++) print ""
+      print theme "/" $1
+      for (c = 2; c <= NF; c++) if ($c != "") print "  " h[c] ": " $c
+    }
+    END { exit !found }' "${files[@]}" || die "no name '$id' in any theme"
 }
 
 case ${2:-} in -h | --help) usage; exit 0 ;; esac
