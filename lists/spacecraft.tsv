@@ -1,0 +1,115 @@
+id	name	franchise	class
+enterprise	Enterprise	Star Trek	starship
+voyager	Voyager	Star Trek	starship
+defiant	Defiant	Star Trek	warship
+discovery	Discovery	Star Trek	starship
+excelsior	Excelsior	Star Trek	starship
+reliant	Reliant	Star Trek	starship
+stargazer	Stargazer	Star Trek	starship
+titan	Titan	Star Trek	starship
+cerritos	Cerritos	Star Trek	support ship
+kelvin	Kelvin	Star Trek	starship
+franklin	Franklin	Star Trek	starship
+shenzhou	Shenzhou	Star Trek	starship
+protostar	Protostar	Star Trek	starship
+bird-of-prey	Bird-of-Prey	Star Trek	warship
+borg-cube	Borg Cube	Star Trek	cube
+deep-space-nine	Deep Space 9	Star Trek	station
+millennium-falcon	Millennium Falcon	Star Wars	freighter
+x-wing	X-wing	Star Wars	fighter
+y-wing	Y-wing	Star Wars	fighter
+a-wing	A-wing	Star Wars	fighter
+b-wing	B-wing	Star Wars	fighter
+tie-fighter	TIE Fighter	Star Wars	fighter
+star-destroyer	Star Destroyer	Star Wars	warship
+death-star	Death Star	Star Wars	station
+executor	Executor	Star Wars	warship
+tantive	Tantive IV	Star Wars	corvette
+home-one	Home One	Star Wars	cruiser
+ghost	Ghost	Star Wars	freighter
+razor-crest	Razor Crest	Star Wars	gunship
+outrider	Outrider	Star Wars	freighter
+ebon-hawk	Ebon Hawk	Star Wars	freighter
+normandy	Normandy	Mass Effect	frigate
+tempest	Tempest	Mass Effect	scout ship
+destiny-ascension	Destiny Ascension	Mass Effect	dreadnought
+citadel	Citadel	Mass Effect	station
+sovereign	Sovereign	Mass Effect	reaper
+rocinante	Rocinante	The Expanse	corvette
+canterbury	Canterbury	The Expanse	ice hauler
+donnager	Donnager	The Expanse	battleship
+behemoth	Behemoth	The Expanse	generation ship
+razorback	Razorback	The Expanse	racing pinnace
+pella	Pella	The Expanse	frigate
+tycho	Tycho Station	The Expanse	station
+galactica	Galactica	Battlestar Galactica	battlestar
+pegasus	Pegasus	Battlestar Galactica	battlestar
+viper	Viper	Battlestar Galactica	fighter
+colonial-one	Colonial One	Battlestar Galactica	liner
+nostromo	Nostromo	Alien	towing ship
+sulaco	Sulaco	Alien	troop carrier
+prometheus	Prometheus	Alien	science vessel
+covenant	Covenant	Alien	colony ship
+sevastopol	Sevastopol	Alien	station
+daedalus	Daedalus	Stargate	battlecruiser
+odyssey	Odyssey	Stargate	battlecruiser
+destiny	Destiny	Stargate	ancient ship
+pillar-of-autumn	Pillar of Autumn	Halo	cruiser
+forward-unto-dawn	Forward Unto Dawn	Halo	frigate
+infinity	Infinity	Halo	supercarrier
+sleeper-service	Sleeper Service	The Culture	general systems vehicle
+grey-area	Grey Area	The Culture	general contact unit
+limiting-factor	Limiting Factor	The Culture	warship
+killing-time	Killing Time	The Culture	warship
+discovery-one	Discovery One	2001 A Space Odyssey	exploration ship
+leonov	Leonov	2010 The Year We Make Contact	exploration ship
+endurance	Endurance	Interstellar	exploration ship
+ranger	Ranger	Interstellar	shuttle
+hermes	Hermes	The Martian	crew transport
+event-horizon	Event Horizon	Event Horizon	exploration ship
+icarus	Icarus II	Sunshine	payload ship
+venture-star	Venture Star	Avatar	interstellar transport
+rodger-young	Rodger Young	Starship Troopers	troop transport
+valley-forge	Valley Forge	Silent Running	space freighter
+dark-star	Dark Star	Dark Star	scout ship
+elysium	Elysium	Pandorum	colony ship
+avalon	Avalon	Passengers	colony ship
+protector	Protector	Galaxy Quest	starship
+eagle-5	Eagle 5	Spaceballs	winnebago
+milano	Milano	Guardians of the Galaxy	starship
+serenity	Serenity	Firefly	transport
+red-dwarf	Red Dwarf	Red Dwarf	mining ship
+starbug	Starbug	Red Dwarf	shuttle
+babylon-5	Babylon 5	Babylon 5	station
+white-star	White Star	Babylon 5	warship
+moya	Moya	Farscape	living ship
+talyn	Talyn	Farscape	living ship
+liberator	Liberator	Blake's 7	starship
+andromeda	Andromeda Ascendant	Andromeda	warship
+orville	Orville	The Orville	exploration ship
+eagle	Eagle	Space: 1999	transporter
+moonbase-alpha	Moonbase Alpha	Space: 1999	station
+jupiter-2	Jupiter 2	Lost in Space	colony ship
+thunderbird-3	Thunderbird 3	Thunderbirds	rescue rocket
+tardis	TARDIS	Doctor Who	time machine
+heart-of-gold	Heart of Gold	The Hitchhiker's Guide to the Galaxy	starship
+endeavour	Endeavour	Rendezvous with Rama	survey ship
+yamato	Yamato	Space Battleship Yamato	battleship
+macross	Macross	Macross	fortress
+white-base	White Base	Mobile Suit Gundam	carrier
+argama	Argama	Mobile Suit Zeta Gundam	carrier
+bebop	Bebop	Cowboy Bebop	fishing trawler
+swordfish	Swordfish II	Cowboy Bebop	fighter
+ishimura	Ishimura	Dead Space	planet cracker
+kellion	Kellion	Dead Space	repair ship
+von-braun	Von Braun	System Shock 2	starship
+tigers-claw	Tiger's Claw	Wing Commander	carrier
+hyperion	Hyperion	StarCraft	battlecruiser
+pride-of-hiigara	Pride of Hiigara	Homeworld 2	mothership
+kestrel	Kestrel	FTL	cruiser
+frontier	Frontier	Starfield	starship
+arwing	Arwing	Star Fox	fighter
+great-fox	Great Fox	Star Fox	mothership
+cobra	Cobra Mk III	Elite	multipurpose ship
+sidewinder	Sidewinder	Elite	fighter
+asp	Asp Explorer	Elite	explorer

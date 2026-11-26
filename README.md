@@ -19,6 +19,9 @@ Run `namer themes` for current counts.
 `lists/<theme>.txt` has one id per line: lowercase, `a-z0-9` and single hyphens,
 at most 20 characters. Safe for directory and branch names.
 
+`lists/<theme>.tsv` has everything else: a header line (`id`, `name`, then the theme's
+fields), one row per name, tab-separated, an empty cell where a field is missing.
+
 ```bash
 shuf -n1 lists/cities.txt
 curl -s https://raw.githubusercontent.com/SerikDM/namer/main/lists/plants.txt | shuf -n1
@@ -38,10 +41,8 @@ namer list mythology --where tradition=norse
 namer info prometheus                        # every theme that has it, with all fields
 ```
 
-`pick` and `list` without `--where`/`--name` need only bash and coreutils
-(`shuf`, falling back to `gshuf` or `awk`). `--where`, `--name` and `info` read the
-source files and need `jq`, plus `yq` for YAML sources — either
-[mikefarah/yq](https://github.com/mikefarah/yq) or [kislyuk/yq](https://github.com/kislyuk/yq).
+The CLI needs bash, coreutils (`shuf`) and awk, and reads only `lists/`: copying `bin/`
+and `lists/` is a full install.
 
 ### Two-word names
 
@@ -109,14 +110,17 @@ items:
 - `name` — display name, any characters
 - `extra` — optional, theme-specific facts
 
-YAML is converted to JSON first (that is all `yq` is used for); everything else is `jq`.
+Values are one line, never containing tabs. `scripts/build` checks all of this and
+writes `lists/`; it needs `jq`, plus `yq` for YAML sources (either
+[mikefarah/yq](https://github.com/mikefarah/yq) or [kislyuk/yq](https://github.com/kislyuk/yq),
+used only to convert YAML to JSON).
 
 ## Changing a list
 
 1. Edit `sources/<theme>.yml` (or add a new theme file).
 2. `scripts/build` — validates and regenerates `lists/`.
 3. `tests/run`
-4. Commit both the source and the generated list. CI runs `scripts/build --check`.
+4. Commit the source and the generated `lists/` files. CI runs `scripts/build --check`.
 
 What makes a good entry: short, easy to say and type, not easily confused with
 another entry in the same theme, and not offensive.

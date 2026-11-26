@@ -48,7 +48,7 @@ scratch() {
   local home="$tmp/$1"
   shift
   mkdir -p "$home/sources" "$home/lists"
-  cp -r "$repo/bin" "$repo/lib" "$repo/scripts" "$home/"
+  cp -r "$repo/bin" "$repo/scripts" "$home/"
   for f in "$@"; do cp "$f" "$home/sources/"; done
   printf '%s\n' "$home"
 }
@@ -106,7 +106,9 @@ eq "list prints every name" "bear cat lark longerword x y-z z" -- "$fn" list rig
 eq "--where filters on an extra field" "bear cat" -- "$fn" list right --where kind=mammal
 eq "--where is repeatable (all must match)" "cat" -- "$fn" list right --where kind=mammal --where size=small
 expect "--where needs key=value" 1 "needs key=value" -- "$fn" list right --where kind
-expect "--where on a missing key matches nothing" 1 "no names match" -- "$fn" list right --where nokey=a=b
+expect "--where on an unknown field names the fields" 1 "unknown field 'nokey' in theme 'right' \(fields: kind, size\)" -- \
+  "$fn" list right --where nokey=a=b
+eq "--where key= matches items without the field" "longerword x y-z z" -- "$fn" list right --where kind=
 eq "--name prints display names" "Big Bear" -- "$fn" list right --where size=big --name
 
 echo "info"
@@ -131,6 +133,9 @@ expect "build reads JSON and YAML side by side" 0 "colors +3" -- "$home/scripts/
 eq "yaml theme: --where and --name" "Millennium Falcon" -- sh -c \
   "'$home/bin/namer' list spacecraft --where franchise='Star Wars' --name | grep -x 'Millennium Falcon'"
 eq "--where on a boolean" "Red" -- "$home/bin/namer" list colors --where warm=true --name
+eq "--where on false" "Blue" -- "$home/bin/namer" list colors --where warm=false --name
+eq "tsv: header, then id, name and fields; missing is empty" "id	name	warm|red	Red	true|blue	Blue	false|sea-green	Sea Green	" -- \
+  sh -c "tr '\n' '|' <'$home/lists/colors.tsv' | sed 's/|$//'"
 
 echo "validation"
 n=0
@@ -154,6 +159,7 @@ bad "extra value has a newline" "extra.k must be one line" t.json '{"meta": {"th
 bad "extra value is empty" "extra.k must be one line" t.json '{"meta": {"theme": "t", "extra_fields": {"k": "x"}}, "items": [{"id": "a", "name": "A", "extra": {"k": ""}}]}'
 bad "duplicate id" "a: duplicate id" t.yml $'meta: {theme: t}\nitems: [{id: a, name: A}, {id: a, name: B}]'
 bad "undeclared extra" "extra.colour is not declared" t.yml $'meta: {theme: t, extra_fields: {color: x}}\nitems: [{id: a, name: A, extra: {colour: red}}]'
+bad "extra field named name" "extra_fields.name: field names" t.yml $'meta: {theme: t, extra_fields: {name: x}}\nitems: [{id: a, name: A}]'
 bad "theme/file mismatch" "meta.theme must be" t.yml $'meta: {theme: other}\nitems: [{id: a, name: A}]'
 bad "invalid theme name" "theme name must be" a+b.json '{"meta": {"theme": "a+b"}, "items": [{"id": "a", "name": "A"}]}'
 bad "empty items" "non-empty list" t.json '{"meta": {"theme": "t"}, "items": []}'
@@ -244,16 +250,13 @@ home=$(scratch onpath "$tmp/right.json")
 rm "$home/bin/namer-used"
 eq "finds namer-used on PATH" "x" -- env PATH="$repo/bin:$PATH" "$home/bin/namer" list right --unused bear,cat,lark,longerword,z,y-z
 expect "namer-used missing" 1 "namer-used not found" -- env PATH=/usr/bin:/bin "$home/bin/namer" list right --unused bear
-noshuf="$tmp/noshuf"
-mkdir -p "$noshuf"
-for c in bash awk sort cut cat readlink dirname tr wc; do ln -s "$(command -v "$c")" "$noshuf/$c"; done
-# busybox awk seeds srand() from the clock in seconds: the case the $RANDOM seed fixes
-command -v busybox >/dev/null && ln -sf "$(command -v busybox)" "$noshuf/awk"
-out=$(PATH=$noshuf "$namer" pick adjectives+animals --any-letter -n 3)
-rc=$?
-check "without shuf: picks from a large list, exit 0" '((rc == 0)) && [[ $(sort -u <<<"$out" | wc -l) -eq 3 ]]' "exit $rc: $out"
-picks=$(for _ in 1 2 3; do PATH=$noshuf "$namer" pick cities; done | sort -u | wc -l)
-check "without shuf: picks in the same second differ" '((picks > 1))' "$picks distinct of 3"
+bare="$tmp/bare"
+mkdir -p "$bare/path"
+cp -r "$repo/bin" "$fx/lists" "$bare/"
+for c in bash awk basename cat cut dirname grep readlink shuf sort tr wc; do ln -s "$(command -v "$c")" "$bare/path/$c"; done
+eq "needs only bin/, lists/, bash, coreutils and awk" "Cat" -- \
+  env PATH="$bare/path" "$bare/bin/namer" pick right --where size=small --where kind=mammal --name --unused bear
+expect "info, without jq or yq" 0 "kind: mammal" -- env PATH="$bare/path" "$bare/bin/namer" info cat
 
 echo
 echo "$pass passed, $fail failed"

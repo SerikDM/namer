@@ -1,0 +1,346 @@
+id	name	country
+lisbon	Lisbon	PT
+porto	Porto	PT
+madrid	Madrid	ES
+barcelona	Barcelona	ES
+seville	Seville	ES
+valencia	Valencia	ES
+bilbao	Bilbao	ES
+paris	Paris	FR
+lyon	Lyon	FR
+marseille	Marseille	FR
+nice	Nice	FR
+bordeaux	Bordeaux	FR
+toulouse	Toulouse	FR
+london	London	GB
+edinburgh	Edinburgh	GB
+glasgow	Glasgow	GB
+manchester	Manchester	GB
+liverpool	Liverpool	GB
+bristol	Bristol	GB
+dublin	Dublin	IE
+cork	Cork	IE
+amsterdam	Amsterdam	NL
+rotterdam	Rotterdam	NL
+utrecht	Utrecht	NL
+brussels	Brussels	BE
+antwerp	Antwerp	BE
+ghent	Ghent	BE
+bruges	Bruges	BE
+luxembourg	Luxembourg	LU
+berlin	Berlin	DE
+hamburg	Hamburg	DE
+munich	Munich	DE
+cologne	Cologne	DE
+frankfurt	Frankfurt	DE
+dresden	Dresden	DE
+leipzig	Leipzig	DE
+bremen	Bremen	DE
+vienna	Vienna	AT
+salzburg	Salzburg	AT
+graz	Graz	AT
+zurich	Zürich	CH
+geneva	Geneva	CH
+bern	Bern	CH
+basel	Basel	CH
+lausanne	Lausanne	CH
+rome	Rome	IT
+milan	Milan	IT
+naples	Naples	IT
+turin	Turin	IT
+florence	Florence	IT
+venice	Venice	IT
+bologna	Bologna	IT
+genoa	Genoa	IT
+palermo	Palermo	IT
+verona	Verona	IT
+athens	Athens	GR
+thessaloniki	Thessaloniki	GR
+sofia	Sofia	BG
+bucharest	Bucharest	RO
+belgrade	Belgrade	RS
+zagreb	Zagreb	HR
+split	Split	HR
+ljubljana	Ljubljana	SI
+sarajevo	Sarajevo	BA
+skopje	Skopje	MK
+tirana	Tirana	AL
+podgorica	Podgorica	ME
+budapest	Budapest	HU
+prague	Prague	CZ
+brno	Brno	CZ
+bratislava	Bratislava	SK
+warsaw	Warsaw	PL
+krakow	Kraków	PL
+gdansk	Gdańsk	PL
+wroclaw	Wrocław	PL
+vilnius	Vilnius	LT
+riga	Riga	LV
+tallinn	Tallinn	EE
+helsinki	Helsinki	FI
+tampere	Tampere	FI
+stockholm	Stockholm	SE
+gothenburg	Gothenburg	SE
+malmo	Malmö	SE
+oslo	Oslo	NO
+bergen	Bergen	NO
+copenhagen	Copenhagen	DK
+aarhus	Aarhus	DK
+reykjavik	Reykjavík	IS
+kyiv	Kyiv	UA
+lviv	Lviv	UA
+odesa	Odesa	UA
+chisinau	Chișinău	MD
+minsk	Minsk	BY
+valletta	Valletta	MT
+nicosia	Nicosia	CY
+monaco	Monaco	MC
+andorra-la-vella	Andorra la Vella	AD
+tokyo	Tokyo	JP
+kyoto	Kyoto	JP
+osaka	Osaka	JP
+nagoya	Nagoya	JP
+sapporo	Sapporo	JP
+fukuoka	Fukuoka	JP
+kobe	Kobe	JP
+yokohama	Yokohama	JP
+nara	Nara	JP
+seoul	Seoul	KR
+busan	Busan	KR
+beijing	Beijing	CN
+shanghai	Shanghai	CN
+shenzhen	Shenzhen	CN
+chengdu	Chengdu	CN
+xian	Xi'an	CN
+hangzhou	Hangzhou	CN
+wuhan	Wuhan	CN
+guangzhou	Guangzhou	CN
+hong-kong	Hong Kong	HK
+macau	Macau	MO
+taipei	Taipei	TW
+kaohsiung	Kaohsiung	TW
+manila	Manila	PH
+cebu	Cebu	PH
+hanoi	Hanoi	VN
+ho-chi-minh	Ho Chi Minh City	VN
+da-nang	Da Nang	VN
+bangkok	Bangkok	TH
+chiang-mai	Chiang Mai	TH
+phuket	Phuket	TH
+vientiane	Vientiane	LA
+phnom-penh	Phnom Penh	KH
+yangon	Yangon	MM
+kuala-lumpur	Kuala Lumpur	MY
+singapore	Singapore	SG
+jakarta	Jakarta	ID
+bandung	Bandung	ID
+surabaya	Surabaya	ID
+denpasar	Denpasar	ID
+delhi	Delhi	IN
+mumbai	Mumbai	IN
+bengaluru	Bengaluru	IN
+chennai	Chennai	IN
+kolkata	Kolkata	IN
+hyderabad	Hyderabad	IN
+jaipur	Jaipur	IN
+pune	Pune	IN
+agra	Agra	IN
+kochi	Kochi	IN
+kathmandu	Kathmandu	NP
+thimphu	Thimphu	BT
+dhaka	Dhaka	BD
+colombo	Colombo	LK
+male	Malé	MV
+karachi	Karachi	PK
+lahore	Lahore	PK
+islamabad	Islamabad	PK
+kabul	Kabul	AF
+tashkent	Tashkent	UZ
+samarkand	Samarkand	UZ
+bukhara	Bukhara	UZ
+almaty	Almaty	KZ
+astana	Astana	KZ
+shymkent	Shymkent	KZ
+bishkek	Bishkek	KG
+dushanbe	Dushanbe	TJ
+ashgabat	Ashgabat	TM
+ulaanbaatar	Ulaanbaatar	MN
+tehran	Tehran	IR
+isfahan	Isfahan	IR
+shiraz	Shiraz	IR
+baghdad	Baghdad	IQ
+damascus	Damascus	SY
+beirut	Beirut	LB
+amman	Amman	JO
+tel-aviv	Tel Aviv	IL
+haifa	Haifa	IL
+riyadh	Riyadh	SA
+jeddah	Jeddah	SA
+doha	Doha	QA
+dubai	Dubai	AE
+abu-dhabi	Abu Dhabi	AE
+muscat	Muscat	OM
+kuwait	Kuwait City	KW
+manama	Manama	BH
+istanbul	Istanbul	TR
+ankara	Ankara	TR
+izmir	İzmir	TR
+antalya	Antalya	TR
+tbilisi	Tbilisi	GE
+batumi	Batumi	GE
+yerevan	Yerevan	AM
+baku	Baku	AZ
+cairo	Cairo	EG
+alexandria	Alexandria	EG
+luxor	Luxor	EG
+casablanca	Casablanca	MA
+marrakesh	Marrakesh	MA
+fes	Fes	MA
+rabat	Rabat	MA
+tangier	Tangier	MA
+tunis	Tunis	TN
+algiers	Algiers	DZ
+tripoli	Tripoli	LY
+khartoum	Khartoum	SD
+addis-ababa	Addis Ababa	ET
+nairobi	Nairobi	KE
+mombasa	Mombasa	KE
+kampala	Kampala	UG
+kigali	Kigali	RW
+dar-es-salaam	Dar es Salaam	TZ
+zanzibar	Zanzibar City	TZ
+lusaka	Lusaka	ZM
+harare	Harare	ZW
+maputo	Maputo	MZ
+gaborone	Gaborone	BW
+windhoek	Windhoek	NA
+johannesburg	Johannesburg	ZA
+cape-town	Cape Town	ZA
+durban	Durban	ZA
+pretoria	Pretoria	ZA
+antananarivo	Antananarivo	MG
+lagos	Lagos	NG
+abuja	Abuja	NG
+accra	Accra	GH
+kumasi	Kumasi	GH
+dakar	Dakar	SN
+bamako	Bamako	ML
+timbuktu	Timbuktu	ML
+ouagadougou	Ouagadougou	BF
+niamey	Niamey	NE
+abidjan	Abidjan	CI
+freetown	Freetown	SL
+monrovia	Monrovia	LR
+conakry	Conakry	GN
+kinshasa	Kinshasa	CD
+brazzaville	Brazzaville	CG
+luanda	Luanda	AO
+douala	Douala	CM
+yaounde	Yaoundé	CM
+libreville	Libreville	GA
+mogadishu	Mogadishu	SO
+djibouti	Djibouti	DJ
+asmara	Asmara	ER
+port-louis	Port Louis	MU
+new-york	New York	US
+boston	Boston	US
+philadelphia	Philadelphia	US
+baltimore	Baltimore	US
+pittsburgh	Pittsburgh	US
+chicago	Chicago	US
+detroit	Detroit	US
+minneapolis	Minneapolis	US
+seattle	Seattle	US
+portland	Portland	US
+denver	Denver	US
+austin	Austin	US
+houston	Houston	US
+dallas	Dallas	US
+miami	Miami	US
+atlanta	Atlanta	US
+nashville	Nashville	US
+memphis	Memphis	US
+new-orleans	New Orleans	US
+phoenix	Phoenix	US
+las-vegas	Las Vegas	US
+los-angeles	Los Angeles	US
+san-francisco	San Francisco	US
+san-diego	San Diego	US
+honolulu	Honolulu	US
+anchorage	Anchorage	US
+toronto	Toronto	CA
+montreal	Montréal	CA
+vancouver	Vancouver	CA
+ottawa	Ottawa	CA
+calgary	Calgary	CA
+quebec	Québec City	CA
+halifax	Halifax	CA
+winnipeg	Winnipeg	CA
+mexico-city	Mexico City	MX
+guadalajara	Guadalajara	MX
+monterrey	Monterrey	MX
+oaxaca	Oaxaca	MX
+cancun	Cancún	MX
+havana	Havana	CU
+kingston	Kingston	JM
+santo-domingo	Santo Domingo	DO
+san-juan	San Juan	PR
+nassau	Nassau	BS
+bridgetown	Bridgetown	BB
+panama	Panama City	PA
+san-jose	San José	CR
+managua	Managua	NI
+tegucigalpa	Tegucigalpa	HN
+san-salvador	San Salvador	SV
+antigua	Antigua Guatemala	GT
+bogota	Bogotá	CO
+medellin	Medellín	CO
+cartagena	Cartagena	CO
+cali	Cali	CO
+caracas	Caracas	VE
+quito	Quito	EC
+guayaquil	Guayaquil	EC
+lima	Lima	PE
+cusco	Cusco	PE
+arequipa	Arequipa	PE
+la-paz	La Paz	BO
+sucre	Sucre	BO
+santiago	Santiago	CL
+valparaiso	Valparaíso	CL
+buenos-aires	Buenos Aires	AR
+cordoba	Córdoba	AR
+mendoza	Mendoza	AR
+rosario	Rosario	AR
+ushuaia	Ushuaia	AR
+montevideo	Montevideo	UY
+asuncion	Asunción	PY
+sao-paulo	São Paulo	BR
+rio-de-janeiro	Rio de Janeiro	BR
+brasilia	Brasília	BR
+salvador	Salvador	BR
+recife	Recife	BR
+fortaleza	Fortaleza	BR
+manaus	Manaus	BR
+curitiba	Curitiba	BR
+belem	Belém	BR
+florianopolis	Florianópolis	BR
+paramaribo	Paramaribo	SR
+georgetown	Georgetown	GY
+sydney	Sydney	AU
+melbourne	Melbourne	AU
+brisbane	Brisbane	AU
+perth	Perth	AU
+adelaide	Adelaide	AU
+hobart	Hobart	AU
+darwin	Darwin	AU
+canberra	Canberra	AU
+cairns	Cairns	AU
+auckland	Auckland	NZ
+wellington	Wellington	NZ
+christchurch	Christchurch	NZ
+queenstown	Queenstown	NZ
+suva	Suva	FJ
+apia	Apia	WS
+port-moresby	Port Moresby	PG
+noumea	Nouméa	NC
+papeete	Papeete	PF

@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       # shellcheck is preinstalled on ubuntu-latest
-      - run: shellcheck -x -S warning bin/namer bin/namer-used lib/common.sh scripts/build tests/run
+      - run: shellcheck -x -S warning bin/namer bin/namer-used scripts/build tests/run
 
   test:
     runs-on: ubuntu-latest
