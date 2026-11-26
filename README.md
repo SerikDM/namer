@@ -44,6 +44,11 @@ namer info prometheus                        # every theme that has it, with all
 The CLI needs bash, coreutils (`shuf`) and awk, and reads only `lists/`: copying `bin/`
 and `lists/` is a full install.
 
+Names go to stdout, one per line; errors go to stderr. Exit status is 0 on success,
+1 when there is no result (nothing matches, every name is used, fewer names than `-n`
+asks for), 2 when the command itself is wrong (unknown theme, option or field).
+`info` output is meant for people; scripts should use `list --name` or the `.tsv` files.
+
 ### Two-word names
 
 Join any two themes with `+`. By default the pairs are **alliterative**, Ubuntu style;
@@ -90,6 +95,18 @@ namer-used ~/worktrees                       # just list what's taken
 ```
 
 `namer` runs the `namer-used` next to it, or the one on PATH (like `git` finds `git-foo`).
+
+## Stability
+
+For anyone reading `lists/` directly, by raw URL or as a copy:
+
+- `lists/<theme>.txt` and `lists/<theme>.tsv` keep their paths and formats: one entry
+  per line, LF line endings, a trailing newline. Line order is not guaranteed.
+- New columns may be added to a `.tsv`; existing columns keep their names. Read
+  columns by header name, not position (`id` and `name` stay first).
+- Themes are not renamed.
+- An id always means the same thing: it is never reused for something else.
+- Names are added freely. Removing one is rare and is called out in the commit message.
 
 ## Data format
 

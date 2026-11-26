@@ -16,10 +16,14 @@ Each ARG is one of:
   anything else     the names themselves, split on spaces and commas: lisbon,porto
 
 A bare word is always a name, never a path: use ./worktrees for the directory.
+
+Exit status: 0 ok; 1 a path does not exist; 2 no arguments or an invalid name.
 EOF
 }
 
+# Exit 1: a path does not exist. Exit 2: an argument is not a valid name.
 die() { printf 'namer-used: %s\n' "$*" >&2; exit 1; }
+usage_error() { printf 'namer-used: %s\n' "$*" >&2; exit 2; }
 
 # Split stdin into one name per line: commas/whitespace separate, # starts a comment.
 split_names() { sed 's/#.*//' | tr ',[:space:]' '\n' | sed '/^$/d'; }
@@ -56,8 +60,8 @@ from_arg() {
     [[ -e $arg ]] && printf "namer-used: hint: '%s' is read as a name; use ./%s for the path\n" "$arg" "$arg" >&2
     while IFS= read -r token; do
       if [[ ! $token =~ ^[A-Za-z0-9][A-Za-z0-9-]*$ ]]; then
-        [[ -e $token ]] && die "not a valid name: '$token' (did you mean ./$token?)"
-        die "not a valid name: '$token' (names are letters, digits and hyphens)"
+        [[ -e $token ]] && usage_error "not a valid name: '$token' (did you mean ./$token?)"
+        usage_error "not a valid name: '$token' (names are letters, digits and hyphens)"
       fi
       printf '%s\n' "$token"
     done < <(split_names <<<"$arg")
@@ -68,7 +72,7 @@ case ${1:-} in
   -h | --help) usage; exit 0 ;;
   --) shift ;; # namer passes its --unused values after --, so "-h" there is a name
 esac
-(($#)) || { usage >&2; exit 1; }
+(($#)) || { usage >&2; exit 2; }
 
 out=$(for arg in "$@"; do from_arg "$arg"; done)
 [[ -n $out ]] && tr '[:upper:]' '[:lower:]' <<<"$out" | sort -u

@@ -90,23 +90,25 @@ for mode in "" --any-letter; do
 done
 
 echo "cli"
-expect "no arguments: usage on stderr, exit 1" 1 "^usage" -- "$namer"
+expect "no arguments: usage, exit 2" 2 "^usage" -- "$namer"
 expect "help: exit 0" 0 "^usage" -- "$namer" help
-expect "unknown command" 1 "^usage" -- "$namer" frobnicate
-expect "themes takes no arguments" 1 "usage: namer themes" -- "$namer" themes foo
-expect "unknown theme" 1 "unknown theme" -- "$fn" pick nope
-expect "unknown option" 1 "unknown option '--bogus'" -- "$fn" pick right --bogus
-expect "-n must be a positive number" 1 "positive number" -- "$fn" pick right -n 0
+expect "--help after a command: exit 0" 0 "^usage" -- "$namer" pick --help
+check "no result exits 1" '"$fn" pick right --where kind=fish 2>/dev/null; [[ $? == 1 ]]'
+expect "unknown command" 2 "^usage" -- "$namer" frobnicate
+expect "themes takes no arguments" 2 "usage: namer themes" -- "$namer" themes foo
+expect "unknown theme" 2 "unknown theme" -- "$fn" pick nope
+expect "unknown option" 2 "unknown option '--bogus'" -- "$fn" pick right --bogus
+expect "-n must be a positive number" 2 "positive number" -- "$fn" pick right -n 0
 expect "-n larger than the pool is an error" 1 "only 7 names available, asked for 8" -- "$fn" pick right -n 8
-expect "theme must be a plain name, not a path" 1 "unknown theme" -- "$fn" pick ../lists/right
+expect "theme must be a plain name, not a path" 2 "unknown theme" -- "$fn" pick ../lists/right
 check "errors print nothing on stdout" '[[ -z $("$fn" pick nope 2>/dev/null) ]]'
 out=$("$fn" pick right -n 7)
 check "pick -n gives distinct names" '[[ $(sort -u <<<"$out" | wc -l) -eq 7 ]]' "$out"
 eq "list prints every name" "bear cat lark longerword x y-z z" -- "$fn" list right
 eq "--where filters on an extra field" "bear cat" -- "$fn" list right --where kind=mammal
 eq "--where is repeatable (all must match)" "cat" -- "$fn" list right --where kind=mammal --where size=small
-expect "--where needs key=value" 1 "needs key=value" -- "$fn" list right --where kind
-expect "--where on an unknown field names the fields" 1 "unknown field 'nokey' in theme 'right' \(fields: kind, size\)" -- \
+expect "--where needs key=value" 2 "needs key=value" -- "$fn" list right --where kind
+expect "--where on an unknown field names the fields" 2 "unknown field 'nokey' in theme 'right' \(fields: kind, size\)" -- \
   "$fn" list right --where nokey=a=b
 eq "--where key= matches items without the field" "longerword x y-z z" -- "$fn" list right --where kind=
 eq "--name prints display names" "Big Bear" -- "$fn" list right --where size=big --name
@@ -115,9 +117,11 @@ echo "info"
 expect "info shows all fields" 0 "kind: mammal" -- "$fn" info bear
 eq "info shows every theme that has the id" "left/x right/x" -- sh -c "'$fn' info x | grep /"
 eq "info --theme limits to one theme" "right/x" -- sh -c "'$fn' info x --theme right | grep /"
+out=$("$fn" info x --theme right)
+check "info skips fields the item does not have" '[[ $out == $'"'"'right/x\n  name: X'"'"' ]]' "$out"
 expect "info unknown id" 1 "no name 'nope'" -- "$fn" info nope
-expect "info rejects extra arguments" 1 "usage: namer info" -- "$fn" info x --bogus
-expect "info rejects combined themes" 1 "single theme" -- "$fn" info x --theme left+right
+expect "info rejects extra arguments" 2 "usage: namer info" -- "$fn" info x --bogus
+expect "info rejects combined themes" 2 "single theme" -- "$fn" info x --theme left+right
 
 echo "json and yaml sources"
 cat >"$tmp/colors.json" <<'EOF'
@@ -185,7 +189,7 @@ touch "$work/wt/tokyo.yaml" "$work/wt/Kyoto"
 printf 'lisbon # first\nporto,Tokyo\n# all done\n' >"$work/used.txt"
 printf 'oslo\n' >"$work/home/names/list"
 
-expect "no arguments prints usage" 1 "usage" -- "$used"
+expect "no arguments prints usage" 2 "usage" -- "$used"
 eq "literal names, commas and spaces, lowercased" "lisbon porto rome" -- "$used" "Lisbon, porto" rome
 eq "duplicates are printed once" "a" -- "$used" a A a,a
 eq "stdin with -" "a b" -- sh -c "printf 'b a' | '$used' -"
@@ -194,10 +198,10 @@ eq "directory: subdirs and files without extension" "kyoto lisbon porto tokyo" -
 # shellcheck disable=SC2088 # namer-used expands the literal ~ itself
 eq "~ is expanded to HOME" "oslo" -- env HOME="$work/home" "$used" "~/names/list"
 expect "missing path is an error" 1 "no such file" -- "$used" "$work/nope"
-expect "invalid name is an error" 1 "not a valid name" -- "$used" "a_b"
-expect "an option-like word is not a name" 1 "not a valid name: '-x'" -- "$used" a -x
-expect "after --, -h is a name, not help" 1 "not a valid name: '-h'" -- "$used" -- -h
-expect "bare file name suggests ./" 1 "did you mean ./used.txt" -- sh -c "cd '$work' && '$used' used.txt"
+expect "invalid name is an error" 2 "not a valid name" -- "$used" "a_b"
+expect "an option-like word is not a name" 2 "not a valid name: '-x'" -- "$used" a -x
+expect "after --, -h is a name, not help" 2 "not a valid name: '-h'" -- "$used" -- -h
+expect "bare file name suggests ./" 2 "did you mean ./used.txt" -- sh -c "cd '$work' && '$used' used.txt"
 expect "bare word naming a path: hint" 0 "hint: 'wt' is read as a name" -- sh -c "cd '$work' && '$used' wt"
 eq "bare word naming a path: still a name" "wt" -- sh -c "cd '$work' && '$used' wt"
 eq ". is a path" "kyoto lisbon porto tokyo" -- sh -c "cd '$work/wt' && '$used' ."
@@ -218,8 +222,8 @@ eq "filters by id with --name" "Cat" -- "$fn" list right --where kind=mammal --u
 eq "pick's default -n does not swallow options" "x" -- "$fn" pick right --unused bear,cat,lark,longerword,z,y-z
 expect "all names used is an error" 1 "already used" -- "$fn" pick right --where kind=mammal --unused bear,cat
 expect "namer-used errors are passed through" 1 "no such file" -- "$fn" pick right --unused ./nope
-expect "--unused needs an argument" 1 "needs an argument" -- "$fn" pick right --unused
-expect "--unused -h is not namer-used's help" 1 "not a valid name: '-h'" -- "$fn" pick right --unused -h
+expect "--unused needs an argument" 2 "needs an argument" -- "$fn" pick right --unused
+expect "--unused -h is not namer-used's help" 2 "not a valid name: '-h'" -- "$fn" pick right --unused -h
 
 echo "pair themes"
 eq "pairs alliterate, skip same word, drop over 20 chars" "bold-bear brave-bear calm-cat longlonglong-lark x-y-x" -- \
@@ -234,11 +238,11 @@ eq "--name joins display names" "Brave Big Bear" -- \
 eq "--unused applies to the whole pair" "bold-bear calm-cat longlonglong-lark x-y-x" -- "$fn" list left+right --unused brave-bear
 eq "a used word does not block its pairs" "bold-bear brave-bear calm-cat longlonglong-lark x-y-x" -- \
   "$fn" list left+right --unused bear,brave
-expect "--where is rejected" 1 "not supported for combined" -- "$fn" pick left+right --where kind=mammal
-expect "--any-letter needs a combined theme" 1 "only applies to combined" -- "$fn" pick right --any-letter
-expect "three themes are rejected" 1 "exactly two themes" -- "$fn" pick left+right+left
-expect "unknown part is rejected" 1 "unknown theme 'nope'" -- "$fn" pick left+nope
-expect "empty part is rejected" 1 "exactly two themes" -- "$fn" pick left+
+expect "--where is rejected" 2 "not supported for combined" -- "$fn" pick left+right --where kind=mammal
+expect "--any-letter needs a combined theme" 2 "only applies to combined" -- "$fn" pick right --any-letter
+expect "three themes are rejected" 2 "exactly two themes" -- "$fn" pick left+right+left
+expect "unknown part is rejected" 2 "unknown theme 'nope'" -- "$fn" pick left+nope
+expect "empty part is rejected" 2 "exactly two themes" -- "$fn" pick left+
 
 echo "install and environment"
 mkdir -p "$tmp/install"
