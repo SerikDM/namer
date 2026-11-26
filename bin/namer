@@ -15,10 +15,15 @@ usage: namer <command> [args]
   list <theme> [options]         print all names
   info <id> [--theme <theme>]    show everything known about a name
 
+<theme> can also be any two themes joined by "+", e.g. adjectives+animals: two-word
+names (jolly-jaguar), ids of at most 20 characters. By default both words start with
+the same letter; --any-letter allows every combination. --where is not supported.
+
 options for pick and list:
   -n <count>        how many names to pick (default 1, no repeats)
   --where key=val   only items whose extra.key equals val (repeatable)
   --name            print display names ("São Paulo") instead of ids ("sao-paulo")
+  --any-letter      for A+B themes: do not require both words to share a first letter
   --unused ARG      skip names already in use (repeatable); ARG goes to namer-used:
                       -          names from stdin
                       ./x, ~/x   a file of names, or a directory (its entries, git
@@ -34,7 +39,34 @@ theme_list() { printf '%s/lists/%s.txt' "$NAMER_HOME" "$1"; }
 
 check_theme() {
   [[ -n ${1:-} ]] || die "missing theme (see: namer themes)"
+  if [[ $1 == *+* ]]; then
+    local left=${1%%+*} right=${1#*+}
+    [[ -n $left && -n $right && $right != *+* ]] || die "a combined theme is exactly two themes: A+B"
+    check_theme "$left"
+    check_theme "$right"
+    return
+  fi
   [[ -f $(theme_list "$1") ]] || die "unknown theme '$1' (see: namer themes)"
+}
+
+# Two-word pairs. $2: file of left items, stdin: right items; both "id" or
+# "id<TAB>name" lines. Prints "left-right" ids (or "id<TAB>Left Right"), skipping
+# pairs of the same word and ids longer than 20 characters. Both words share a
+# first letter unless $pair_letters is "any".
+pair_letters=same
+pair_items() {
+  awk -F'\t' -v named="$([[ $1 == name ]] && echo 1 || echo 0)" -v any="$([[ $pair_letters == any ]] && echo 1 || echo 0)" '
+    function key(id) { return any ? "" : substr(id, 1, 1) }
+    NR == FNR { l = key($1); n[l]++; ids[l, n[l]] = $1; names[l, n[l]] = $2; next }
+    {
+      l = key($1)
+      for (i = 1; i <= n[l]; i++) {
+        if (ids[l, i] == $1) continue
+        id = ids[l, i] "-" $1
+        if (length(id) > 20 || seen[id]++) continue
+        if (named) print id "\t" names[l, i] " " $2; else print id
+      }
+    }' "$2" -
 }
 
 # Random sample of N lines from stdin, without repeats.
@@ -56,8 +88,14 @@ used_tool() {
 # Print ids of a theme, or "id<TAB>name" lines when field is name, filtered by
 # --where pairs. Args: theme field pairs...
 select_items() {
-  local theme=$1 field=$2 src
+  local theme=$1 field=$2 src left
   shift 2
+  if [[ $theme == *+* ]]; then
+    (($# == 0)) || die "--where is not supported for combined themes"
+    left=$(select_items "${theme%%+*}" "$field")
+    select_items "${theme#*+}" "$field" | pair_items "$field" <(printf '%s\n' "$left")
+    return
+  fi
   if [[ $field == id && $# -eq 0 ]]; then
     cat "$(theme_list "$theme")"
     return
@@ -81,6 +119,8 @@ cmd_list() {
       --where) [[ ${2:-} == *=* ]] || die "--where needs key=value"; where+=("$2"); shift 2 ;;
       --unused) [[ -n ${2:-} ]] || die "--unused needs an argument"; unused+=("$2"); shift 2 ;;
       --name) field=name; shift ;;
+      --any-letter) [[ $theme == *+* ]] || die "--any-letter only applies to combined themes (A+B)"
+        pair_letters=any; shift ;;
       *) die "unknown option '$1'" ;;
     esac
   done

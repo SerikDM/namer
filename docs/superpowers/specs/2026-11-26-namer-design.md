@@ -14,7 +14,7 @@ Conductor's 295-city pool shows a curated list is the valuable part.
 
 ## Non-goals (this iteration)
 - ~~`--unused`~~ done in iteration 2: separate `bin/namer-used`; an ARG is a path only if it contains `/` (or is `.`, `..`, starts with `~`), otherwise a list of names.
-- Combining words (adjective-noun), mixing themes, package-manager installs.
+- ~~Combining words~~ done in iteration 3 as pair themes of any two themes (`adjectives+animals`), alliterative by default, `--any-letter` for every combination; still out: 3+ words, `--letter`, separators, `info` for pairs, package-manager installs.
 
 ## Anti-goals
 - Lists turning back into data dumps: keep `extra` to fields that are actually useful.

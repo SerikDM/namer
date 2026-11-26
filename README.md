@@ -43,6 +43,38 @@ namer info prometheus                        # every theme that has it, with all
 source files and need `jq`, plus `yq` for YAML sources — either
 [mikefarah/yq](https://github.com/mikefarah/yq) or [kislyuk/yq](https://github.com/kislyuk/yq).
 
+### Two-word names
+
+Join any two themes with `+`. By default the pairs are **alliterative**, Ubuntu style;
+`--any-letter` allows every combination:
+
+```bash
+namer pick adjectives+animals              # jolly-jaguar
+namer pick adjectives+cities -n 3 --unused .
+namer pick adjectives+plants --name        # Brave Birch
+namer pick cities+animals                  # bristol-badger
+namer pick adjectives+animals --any-letter # breezy-pangolin
+```
+
+By default both words start with the same letter, so this is not every combination;
+with `--any-letter` it is (about 81,000 for `adjectives+animals`). Either way pairs
+longer than 20 characters and pairs of the same word are dropped. Every pair is
+equally likely, which means letters with many words show up more (about 16% of
+`adjectives+animals` pairs start with s).
+
+| pair theme | alliterative pairs |
+|---|---|
+| adjectives+animals | 3618 |
+| adjectives+cities | 3807 |
+| adjectives+mythology | 3217 |
+| adjectives+plants | 2520 |
+| adjectives+spacecraft | 1150 |
+
+`--unused` checks the whole pair: an existing `jolly-jaguar` blocks only `jolly-jaguar`,
+not `jaguar` or `jolly-jellyfish`. `--where` is not supported for pairs. Single words stay
+the shorter, default choice: with `--unused`, one word out of a few hundred is plenty for
+worktrees.
+
 ### Skipping names already in use
 
 `--unused ARG` (repeatable) skips names that are taken. Finding them is the job of a

@@ -147,6 +147,34 @@ expect "all names used is an error" 1 "already used" -- "$namer" pick cities --w
 expect "namer-used errors are passed through" 1 "no such file" -- "$namer" pick cities --unused ./nope
 expect "--unused needs an argument" 1 "needs an argument" -- "$namer" pick cities --unused
 
+echo "pair themes"
+pairs=$("$namer" list adjectives+animals)
+bad=$(awk -F- '{ a = $1; b = substr($0, length(a) + 2) }
+  substr(a, 1, 1) != substr(b, 1, 1) || length($0) > 20 || a == b || $0 !~ /^[a-z0-9]+(-[a-z0-9]+)*$/' <<<"$pairs")
+[[ -z $bad ]] && ok "every pair alliterates, is a valid id, at most 20 chars" || ko "every pair alliterates" "$bad"
+[[ $(wc -l <<<"$pairs") -gt 3000 ]] && ok "adjectives+animals has over 3000 pairs" || ko "pair count" "$(wc -l <<<"$pairs")"
+[[ $(sort <<<"$pairs" | uniq -d) == "" ]] && ok "no duplicate pairs" || ko "no duplicate pairs"
+grep -qx whimsical-hummingbird <<<"$pairs" && ko "21-char pair is dropped" || ok "21-char pair is dropped"
+out=$("$namer" pick adjectives+animals -n 20)
+[[ $(sort -u <<<"$out" | wc -l) -eq 20 ]] && ok "-n 20 gives 20 distinct pairs" || ko "-n 20 distinct" "$out"
+expect "--name joins display names" 0 "^Hearty Hong Kong$" -- "$namer" list adjectives+cities --name
+grep -vx jolly-jaguar <<<"$pairs" >"$work/all-but-one-pair"
+eq "--unused applies to the whole pair" "jolly-jaguar" -- "$namer" pick adjectives+animals --unused "$work/all-but-one-pair"
+eq "a used pair does not block its words" "jolly-jaguar" -- sh -c "'$namer' list adjectives+animals --unused jolly-jellyfish,jaguar | grep -x jolly-jaguar"
+expect "--where is rejected" 1 "not supported for combined" -- "$namer" pick adjectives+animals --where class=bird
+expect "three themes are rejected" 1 "exactly two themes" -- "$namer" pick adjectives+animals+plants
+expect "unknown part is rejected" 1 "unknown theme 'nope'" -- "$namer" pick adjectives+nope
+expect "empty part is rejected" 1 "exactly two themes" -- "$namer" pick adjectives+
+expect "any two themes combine" 0 "^p[a-z0-9-]*-p" -- sh -c "'$namer' list cities+animals | grep -m1 '^p'"
+any=$("$namer" list adjectives+animals --any-letter)
+grep -qx brave-zebra <<<"$any" && ok "--any-letter allows mixed first letters" || ko "--any-letter mixed"
+[[ $(wc -l <<<"$any") -gt 70000 ]] && ok "--any-letter has every combination" || ko "--any-letter count" "$(wc -l <<<"$any")"
+bad=$(awk 'length($0) > 20 || $0 !~ /^[a-z0-9]+(-[a-z0-9]+)*$/' <<<"$any")
+[[ -z $bad ]] && ok "--any-letter ids are valid, at most 20 chars" || ko "--any-letter ids" "$bad"
+[[ $(sort <<<"$any" | uniq -d) == "" ]] && ok "--any-letter: no duplicate pairs" || ko "--any-letter duplicates"
+expect "--any-letter with --name" 0 "^Brave Zebra$" -- sh -c "'$namer' list adjectives+animals --any-letter --name | grep -x 'Brave Zebra'"
+expect "--any-letter on a single theme is rejected" 1 "only applies to combined" -- "$namer" pick cities --any-letter
+
 echo
 echo "$pass passed, $fail failed"
 ((fail == 0))
