@@ -34,7 +34,7 @@ scratch() {
 
 echo "repository"
 expect "build --check passes on committed lists" 0 "ok:" -- "$repo/scripts/build" --check
-for t in cities plants animals mythology spacecraft; do
+for t in adjectives cities plants animals mythology spacecraft; do
   expect "theme $t is listed" 0 "^$t " -- "$repo/bin/namer" themes
 done
 

@@ -1,0 +1,290 @@
+meta:
+  theme: adjectives
+  description: Positive or neutral adjectives, every letter a-z covered (for pairing with nouns)
+  license: CC0-1.0
+  extra_fields: {}
+
+# Rules: positive or neutral only (no lazy, odd, hasty, warty, ...), one word,
+# easy to read in a name like "brave-badger". Keep at least two per letter.
+items:
+  # a
+  - {id: able, name: "Able"}
+  - {id: active, name: "Active"}
+  - {id: agile, name: "Agile"}
+  - {id: airy, name: "Airy"}
+  - {id: amber, name: "Amber"}
+  - {id: ample, name: "Ample"}
+  - {id: ancient, name: "Ancient"}
+  - {id: arctic, name: "Arctic"}
+  - {id: artful, name: "Artful"}
+  - {id: astute, name: "Astute"}
+  - {id: atomic, name: "Atomic"}
+  - {id: avid, name: "Avid"}
+  - {id: azure, name: "Azure"}
+  # b
+  - {id: balmy, name: "Balmy"}
+  - {id: bionic, name: "Bionic"}
+  - {id: blithe, name: "Blithe"}
+  - {id: bold, name: "Bold"}
+  - {id: bouncy, name: "Bouncy"}
+  - {id: brave, name: "Brave"}
+  - {id: breezy, name: "Breezy"}
+  - {id: bright, name: "Bright"}
+  - {id: brilliant, name: "Brilliant"}
+  - {id: brisk, name: "Brisk"}
+  - {id: bubbly, name: "Bubbly"}
+  - {id: busy, name: "Busy"}
+  # c
+  - {id: calm, name: "Calm"}
+  - {id: candid, name: "Candid"}
+  - {id: cheerful, name: "Cheerful"}
+  - {id: chill, name: "Chill"}
+  - {id: civil, name: "Civil"}
+  - {id: classic, name: "Classic"}
+  - {id: clever, name: "Clever"}
+  - {id: cosmic, name: "Cosmic"}
+  - {id: cozy, name: "Cozy"}
+  - {id: crimson, name: "Crimson"}
+  - {id: crisp, name: "Crisp"}
+  - {id: curious, name: "Curious"}
+  # d
+  - {id: dapper, name: "Dapper"}
+  - {id: daring, name: "Daring"}
+  - {id: dashing, name: "Dashing"}
+  - {id: dazzling, name: "Dazzling"}
+  - {id: deft, name: "Deft"}
+  - {id: devoted, name: "Devoted"}
+  - {id: distant, name: "Distant"}
+  - {id: divine, name: "Divine"}
+  - {id: dreamy, name: "Dreamy"}
+  - {id: dusty, name: "Dusty"}
+  - {id: dynamic, name: "Dynamic"}
+  # e
+  - {id: eager, name: "Eager"}
+  - {id: early, name: "Early"}
+  - {id: earnest, name: "Earnest"}
+  - {id: easy, name: "Easy"}
+  - {id: eclectic, name: "Eclectic"}
+  - {id: elated, name: "Elated"}
+  - {id: electric, name: "Electric"}
+  - {id: elegant, name: "Elegant"}
+  - {id: emerald, name: "Emerald"}
+  - {id: epic, name: "Epic"}
+  - {id: eternal, name: "Eternal"}
+  - {id: exotic, name: "Exotic"}
+  # f
+  - {id: fancy, name: "Fancy"}
+  - {id: fearless, name: "Fearless"}
+  - {id: feisty, name: "Feisty"}
+  - {id: fierce, name: "Fierce"}
+  - {id: flying, name: "Flying"}
+  - {id: focal, name: "Focal"}
+  - {id: fond, name: "Fond"}
+  - {id: frank, name: "Frank"}
+  - {id: free, name: "Free"}
+  - {id: fresh, name: "Fresh"}
+  - {id: frosty, name: "Frosty"}
+  - {id: funky, name: "Funky"}
+  - {id: fuzzy, name: "Fuzzy"}
+  # g
+  - {id: gallant, name: "Gallant"}
+  - {id: gentle, name: "Gentle"}
+  - {id: giddy, name: "Giddy"}
+  - {id: gifted, name: "Gifted"}
+  - {id: glad, name: "Glad"}
+  - {id: gleaming, name: "Gleaming"}
+  - {id: golden, name: "Golden"}
+  - {id: graceful, name: "Graceful"}
+  - {id: grand, name: "Grand"}
+  - {id: groovy, name: "Groovy"}
+  - {id: gusty, name: "Gusty"}
+  - {id: gutsy, name: "Gutsy"}
+  # h
+  - {id: happy, name: "Happy"}
+  - {id: hardy, name: "Hardy"}
+  - {id: hearty, name: "Hearty"}
+  - {id: heroic, name: "Heroic"}
+  - {id: hidden, name: "Hidden"}
+  - {id: hirsute, name: "Hirsute"}
+  - {id: hollow, name: "Hollow"}
+  - {id: honest, name: "Honest"}
+  - {id: humble, name: "Humble"}
+  - {id: hushed, name: "Hushed"}
+  # i
+  - {id: icy, name: "Icy"}
+  - {id: iconic, name: "Iconic"}
+  - {id: ideal, name: "Ideal"}
+  - {id: immense, name: "Immense"}
+  - {id: impish, name: "Impish"}
+  - {id: indigo, name: "Indigo"}
+  - {id: infinite, name: "Infinite"}
+  - {id: inky, name: "Inky"}
+  - {id: intrepid, name: "Intrepid"}
+  - {id: ivory, name: "Ivory"}
+  # j
+  - {id: jade, name: "Jade"}
+  - {id: jammy, name: "Jammy"}
+  - {id: jaunty, name: "Jaunty"}
+  - {id: jazzy, name: "Jazzy"}
+  - {id: jolly, name: "Jolly"}
+  - {id: jovial, name: "Jovial"}
+  - {id: joyful, name: "Joyful"}
+  - {id: jubilant, name: "Jubilant"}
+  - {id: jumpy, name: "Jumpy"}
+  - {id: just, name: "Just"}
+  # k
+  - {id: karmic, name: "Karmic"}
+  - {id: keen, name: "Keen"}
+  - {id: kind, name: "Kind"}
+  - {id: kindred, name: "Kindred"}
+  - {id: kinetic, name: "Kinetic"}
+  - {id: kingly, name: "Kingly"}
+  - {id: kooky, name: "Kooky"}
+  # l
+  - {id: lean, name: "Lean"}
+  - {id: lilac, name: "Lilac"}
+  - {id: little, name: "Little"}
+  - {id: lively, name: "Lively"}
+  - {id: lofty, name: "Lofty"}
+  - {id: loyal, name: "Loyal"}
+  - {id: lucid, name: "Lucid"}
+  - {id: lucky, name: "Lucky"}
+  - {id: lunar, name: "Lunar"}
+  - {id: lush, name: "Lush"}
+  - {id: lyric, name: "Lyric"}
+  # m
+  - {id: magic, name: "Magic"}
+  - {id: majestic, name: "Majestic"}
+  - {id: mantic, name: "Mantic"}
+  - {id: marble, name: "Marble"}
+  - {id: mellow, name: "Mellow"}
+  - {id: merry, name: "Merry"}
+  - {id: mighty, name: "Mighty"}
+  - {id: mild, name: "Mild"}
+  - {id: misty, name: "Misty"}
+  - {id: modest, name: "Modest"}
+  - {id: mossy, name: "Mossy"}
+  - {id: mystic, name: "Mystic"}
+  # n
+  - {id: narrow, name: "Narrow"}
+  - {id: natty, name: "Natty"}
+  - {id: neat, name: "Neat"}
+  - {id: nifty, name: "Nifty"}
+  - {id: nimble, name: "Nimble"}
+  - {id: noble, name: "Noble"}
+  - {id: nomadic, name: "Nomadic"}
+  - {id: northern, name: "Northern"}
+  - {id: novel, name: "Novel"}
+  # o
+  - {id: oaken, name: "Oaken"}
+  - {id: oceanic, name: "Oceanic"}
+  - {id: olive, name: "Olive"}
+  - {id: opal, name: "Opal"}
+  - {id: optimal, name: "Optimal"}
+  - {id: oracular, name: "Oracular"}
+  - {id: orbital, name: "Orbital"}
+  - {id: ornate, name: "Ornate"}
+  - {id: outer, name: "Outer"}
+  # p
+  - {id: patient, name: "Patient"}
+  - {id: peaceful, name: "Peaceful"}
+  - {id: perky, name: "Perky"}
+  - {id: plucky, name: "Plucky"}
+  - {id: polar, name: "Polar"}
+  - {id: polished, name: "Polished"}
+  - {id: precise, name: "Precise"}
+  - {id: prime, name: "Prime"}
+  - {id: proud, name: "Proud"}
+  - {id: punchy, name: "Punchy"}
+  - {id: pure, name: "Pure"}
+  # q
+  - {id: quaint, name: "Quaint"}
+  - {id: quantal, name: "Quantal"}
+  - {id: questing, name: "Questing"}
+  - {id: quick, name: "Quick"}
+  - {id: quiet, name: "Quiet"}
+  - {id: quirky, name: "Quirky"}
+  - {id: quizzical, name: "Quizzical"}
+  # r
+  - {id: radiant, name: "Radiant"}
+  - {id: rapid, name: "Rapid"}
+  - {id: rare, name: "Rare"}
+  - {id: raring, name: "Raring"}
+  - {id: regal, name: "Regal"}
+  - {id: resolute, name: "Resolute"}
+  - {id: robust, name: "Robust"}
+  - {id: rosy, name: "Rosy"}
+  - {id: royal, name: "Royal"}
+  - {id: rugged, name: "Rugged"}
+  - {id: rustic, name: "Rustic"}
+  # s
+  - {id: saucy, name: "Saucy"}
+  - {id: scarlet, name: "Scarlet"}
+  - {id: serene, name: "Serene"}
+  - {id: shiny, name: "Shiny"}
+  - {id: silent, name: "Silent"}
+  - {id: silver, name: "Silver"}
+  - {id: sleek, name: "Sleek"}
+  - {id: smooth, name: "Smooth"}
+  - {id: snowy, name: "Snowy"}
+  - {id: solar, name: "Solar"}
+  - {id: sonic, name: "Sonic"}
+  - {id: spry, name: "Spry"}
+  - {id: stellar, name: "Stellar"}
+  - {id: sunny, name: "Sunny"}
+  - {id: swift, name: "Swift"}
+  # t
+  - {id: tender, name: "Tender"}
+  - {id: thrifty, name: "Thrifty"}
+  - {id: tidal, name: "Tidal"}
+  - {id: tidy, name: "Tidy"}
+  - {id: timely, name: "Timely"}
+  - {id: tiny, name: "Tiny"}
+  - {id: tranquil, name: "Tranquil"}
+  - {id: tropical, name: "Tropical"}
+  - {id: "true", name: "True"}
+  - {id: trusty, name: "Trusty"}
+  # u
+  - {id: ultra, name: "Ultra"}
+  - {id: unbound, name: "Unbound"}
+  - {id: unique, name: "Unique"}
+  - {id: upbeat, name: "Upbeat"}
+  - {id: urban, name: "Urban"}
+  - {id: useful, name: "Useful"}
+  - {id: utopic, name: "Utopic"}
+  # v
+  - {id: valiant, name: "Valiant"}
+  - {id: vast, name: "Vast"}
+  - {id: velvet, name: "Velvet"}
+  - {id: verdant, name: "Verdant"}
+  - {id: vibrant, name: "Vibrant"}
+  - {id: vintage, name: "Vintage"}
+  - {id: violet, name: "Violet"}
+  - {id: vital, name: "Vital"}
+  - {id: vivid, name: "Vivid"}
+  - {id: vocal, name: "Vocal"}
+  # w
+  - {id: warm, name: "Warm"}
+  - {id: wavy, name: "Wavy"}
+  - {id: whimsical, name: "Whimsical"}
+  - {id: wild, name: "Wild"}
+  - {id: wily, name: "Wily"}
+  - {id: windy, name: "Windy"}
+  - {id: wise, name: "Wise"}
+  - {id: witty, name: "Witty"}
+  - {id: woolly, name: "Woolly"}
+  # x
+  - {id: xenial, name: "Xenial"}
+  - {id: xeric, name: "Xeric"}
+  # y
+  - {id: yellow, name: "Yellow"}
+  - {id: young, name: "Young"}
+  - {id: youthful, name: "Youthful"}
+  - {id: yummy, name: "Yummy"}
+  # z
+  - {id: zany, name: "Zany"}
+  - {id: zealous, name: "Zealous"}
+  - {id: zen, name: "Zen"}
+  - {id: zesty, name: "Zesty"}
+  - {id: zingy, name: "Zingy"}
+  - {id: zippy, name: "Zippy"}

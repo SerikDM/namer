@@ -10,6 +10,7 @@ plus a tiny CLI to pick from them.
 | animals    | mammals, birds, reptiles, fish, insects, sea life   | `class`               |
 | mythology  | gods, heroes, creatures and places                  | `tradition`, `kind`   |
 | spacecraft | ships and stations from science fiction             | `franchise`, `class`  |
+| adjectives | positive or neutral adjectives, every letter a-z  | —                     |
 
 Run `namer themes` for current counts.
 
