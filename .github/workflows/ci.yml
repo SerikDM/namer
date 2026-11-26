@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        yq: [mikefarah, kislyuk]
+    steps:
+      - uses: actions/checkout@v4
+      # ubuntu-latest ships mikefarah/yq (Go); swap in kislyuk/yq (Python) for the other leg
+      - if: matrix.yq == 'kislyuk'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/yq"
+          "$RUNNER_TEMP/yq/bin/pip" install --quiet yq
+          echo "$RUNNER_TEMP/yq/bin" >> "$GITHUB_PATH"
+      - run: yq --version
+      - run: scripts/build --check
+      - run: tests/run

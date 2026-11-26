@@ -2,3 +2,87 @@
 
 Themed name lists for naming things — git worktrees, microservices, servers, pets —
 plus a tiny CLI to pick from them.
+
+| theme      | what's in it                                        | extra fields          |
+|------------|-----------------------------------------------------|-----------------------|
+| cities     | capitals and well-known cities                      | `country` (ISO code)  |
+| plants     | trees, flowers, herbs, grasses, vines, succulents   | `kind`                |
+| animals    | mammals, birds, reptiles, fish, insects, sea life   | `class`               |
+| mythology  | gods, heroes, creatures and places                  | `tradition`, `kind`   |
+| spacecraft | ships and stations from science fiction             | `franchise`, `class`  |
+
+Run `namer themes` for current counts.
+
+## Use the lists without the CLI
+
+`lists/<theme>.txt` has one id per line: lowercase, `a-z0-9` and single hyphens,
+at most 20 characters. Safe for directory and branch names.
+
+```bash
+shuf -n1 lists/cities.txt
+curl -s https://raw.githubusercontent.com/SerikDM/namer/main/lists/plants.txt | shuf -n1
+```
+
+## CLI
+
+```bash
+ln -s "$PWD/bin/namer" ~/.local/bin/namer
+
+namer themes                                 # themes and counts
+namer pick cities                            # lisbon
+namer pick spacecraft -n 3                   # three distinct names
+namer pick cities --where country=JP         # kyoto
+namer pick cities --where country=BR --name  # São Paulo (display name)
+namer list mythology --where tradition=norse
+namer info prometheus                        # every theme that has it, with all fields
+```
+
+`pick` and `list` without `--where`/`--name` need only bash and coreutils
+(`shuf`, falling back to `gshuf` or `awk`). `--where`, `--name` and `info` read the
+source files and need `jq`, plus `yq` for YAML sources — either
+[mikefarah/yq](https://github.com/mikefarah/yq) or [kislyuk/yq](https://github.com/kislyuk/yq).
+
+Example — a new worktree with a random name:
+
+```bash
+name=$(namer pick plants) && git worktree add "../$name" -b "$name"
+```
+
+## Data format
+
+Each theme is one source file in `sources/`, YAML (`.yml`/`.yaml`) or JSON (`.json`):
+
+```yaml
+meta:
+  theme: cities              # must equal the file name
+  description: Cities of the world
+  license: CC0-1.0
+  extra_fields:              # every key used in items[].extra must be declared here
+    country: ISO 3166-1 alpha-2 country code
+items:
+  - {id: sao-paulo, name: "São Paulo", extra: {country: BR}}
+```
+
+- `id` — unique within the theme, `^[a-z0-9]+(-[a-z0-9]+)*$`, at most 20 chars
+- `name` — display name, any characters
+- `extra` — optional, theme-specific facts
+
+YAML is converted to JSON first (that is all `yq` is used for); everything else is `jq`.
+
+## Changing a list
+
+1. Edit `sources/<theme>.yml` (or add a new theme file).
+2. `scripts/build` — validates and regenerates `lists/`.
+3. `tests/run`
+4. Commit both the source and the generated list. CI runs `scripts/build --check`.
+
+What makes a good entry: short, easy to say and type, not easily confused with
+another entry in the same theme, and not offensive.
+
+## License
+
+- Code (`bin/`, `lib/`, `scripts/`, `tests/`): MIT, see [LICENSE](LICENSE).
+- Lists (`sources/`, `lists/`): CC0 1.0, see [LICENSE-DATA](LICENSE-DATA).
+
+Names of fictional spacecraft are used for identification only and belong to their
+respective owners. This project is not affiliated with or endorsed by any of them.

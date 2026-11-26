@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Tests for scripts/build and bin/namer. Run: tests/run
+set -uo pipefail
+
+repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+pass=0 fail=0
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+ok() { pass=$((pass + 1)); printf '  ok   %s\n' "$1"; }
+ko() { fail=$((fail + 1)); printf '  FAIL %s\n%s\n' "$1" "${2:-}" | sed '2,$s/^/       /'; }
+
+# expect <description> <expected-exit> <pattern-or-empty> -- command...
+expect() {
+  local desc=$1 code=$2 pattern=$3 out rc
+  shift 4
+  out=$("$@" 2>&1)
+  rc=$?
+  if [[ $rc != "$code" ]]; then ko "$desc" "exit $rc, wanted $code: $out"
+  elif [[ -n $pattern ]] && ! grep -qE -- "$pattern" <<<"$out"; then ko "$desc" "no /$pattern/ in: $out"
+  else ok "$desc"
+  fi
+}
+
+# A scratch NAMER_HOME with the code and the given source files.
+scratch() {
+  local home="$tmp/$1"
+  shift
+  mkdir -p "$home/sources" "$home/lists"
+  cp -r "$repo/bin" "$repo/lib" "$repo/scripts" "$home/"
+  for f in "$@"; do cp "$f" "$home/sources/"; done
+  printf '%s\n' "$home"
+}
+
+echo "repository"
+expect "build --check passes on committed lists" 0 "ok:" -- "$repo/scripts/build" --check
+for t in cities plants animals mythology spacecraft; do
+  expect "theme $t is listed" 0 "^$t " -- "$repo/bin/namer" themes
+done
+
+echo "cli"
+namer="$repo/bin/namer"
+expect "pick prints one known id" 0 "^[a-z0-9-]+$" -- "$namer" pick cities
+out=$("$namer" pick animals -n 5)
+[[ $(sort -u <<<"$out" | wc -l) -eq 5 ]] && ok "pick -n 5 gives 5 distinct names" || ko "pick -n 5 gives 5 distinct names" "$out"
+out=$("$namer" pick cities --where country=PT -n 50)
+[[ $(sort <<<"$out" | tr '\n' ' ') == "lisbon porto " ]] && ok "--where filters by extra field" || ko "--where filters by extra field" "$out"
+expect "--name prints display name" 0 "^São Paulo$" -- "$namer" list cities --where country=BR --name
+expect "--where with = in value and missing key matches nothing" 1 "no names match" -- "$namer" pick cities --where nokey=a=b
+expect "info shows all fields" 0 "country: PT" -- "$namer" info lisbon
+expect "info --theme limits to one theme" 0 "^mythology/prometheus$" -- "$namer" info prometheus --theme mythology
+expect "info unknown id fails" 1 "no name" -- "$namer" info no-such-name
+expect "unknown theme fails" 1 "unknown theme" -- "$namer" pick no-such-theme
+expect "bad -n fails" 1 "positive number" -- "$namer" pick cities -n 0
+expect "no-match fails" 1 "no names match" -- "$namer" pick cities --where country=XX
+
+echo "json sources"
+cat >"$tmp/colors.json" <<'EOF'
+{"meta": {"theme": "colors", "extra_fields": {"warm": "is it warm"}},
+ "items": [
+  {"id": "red", "name": "Red", "extra": {"warm": true}},
+  {"id": "blue", "name": "Blue", "extra": {"warm": false}},
+  {"id": "sea-green", "name": "Sea Green"}
+ ]}
+EOF
+home=$(scratch mixed "$tmp/colors.json" "$repo/sources/spacecraft.yml")
+expect "build reads JSON and YAML side by side" 0 "colors +3" -- "$home/scripts/build"
+expect "json theme: plain pick" 0 "^(red|blue|sea-green)$" -- "$home/bin/namer" pick colors
+expect "json theme: --where on a boolean" 0 "^Red$" -- "$home/bin/namer" list colors --where warm=true --name
+expect "json theme: info" 0 "warm: false" -- "$home/bin/namer" info blue
+
+echo "validation"
+bad() { # bad <description> <pattern> <file-name> <content>
+  local home
+  printf '%s\n' "$4" >"$tmp/$3"
+  home=$(scratch "bad-$RANDOM" "$tmp/$3")
+  expect "rejects: $1" 1 "$2" -- "$home/scripts/build"
+  rm -f "$tmp/$3"
+}
+bad "uppercase id" "id must be" t.yml $'meta: {theme: t}\nitems: [{id: Foo, name: Foo}]'
+bad "double hyphen" "id must be" t.yml $'meta: {theme: t}\nitems: [{id: a--b, name: A}]'
+bad "long id" "longer than 20" t.yml $'meta: {theme: t}\nitems: [{id: abcdefghijklmnopqrstu, name: A}]'
+bad "missing name" "name missing" t.yml $'meta: {theme: t}\nitems: [{id: a}]'
+bad "duplicate id" "a: duplicate id" t.yml $'meta: {theme: t}\nitems: [{id: a, name: A}, {id: a, name: B}]'
+bad "undeclared extra" "extra.colour is not declared" t.yml $'meta: {theme: t, extra_fields: {color: x}}\nitems: [{id: a, name: A, extra: {colour: red}}]'
+bad "theme/file mismatch" "meta.theme must be" t.yml $'meta: {theme: other}\nitems: [{id: a, name: A}]'
+bad "empty items" "non-empty list" t.json '{"meta": {"theme": "t"}, "items": []}'
+bad "broken json" "cannot parse" t.json '{"meta": '
+home=$(scratch dup "$repo/sources/spacecraft.yml")
+printf '{"meta":{"theme":"spacecraft"},"items":[{"id":"a","name":"A"}]}\n' >"$home/sources/spacecraft.json"
+expect "rejects: theme with both yml and json" 1 "already has a source" -- "$home/scripts/build"
+
+echo "check mode"
+home=$(scratch stale "$repo/sources/spacecraft.yml")
+"$home/scripts/build" >/dev/null
+expect "check passes after build" 0 "ok:" -- "$home/scripts/build" --check
+echo extra-line >>"$home/lists/spacecraft.txt"
+expect "check fails on stale list" 1 "out of date" -- "$home/scripts/build" --check
+touch "$home/lists/ghost.txt"
+"$home/scripts/build" >/dev/null
+[[ ! -e $home/lists/ghost.txt ]] && ok "build removes lists without a source" || ko "build removes lists without a source"
+
+echo
+echo "$pass passed, $fail failed"
+((fail == 0))

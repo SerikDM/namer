@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Validate sources/* (YAML or JSON) and generate lists/<theme>.txt (one id per line).
+#   scripts/build           regenerate lists/
+#   scripts/build --check   fail if sources are invalid or lists/ is out of date (CI)
+set -euo pipefail
+
+NAMER_HOME=${NAMER_HOME:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+. "$NAMER_HOME/lib/common.sh"
+need jq "to validate sources"
+
+check=0
+case ${1:-} in
+  "") ;;
+  --check) check=1 ;;
+  *) die "usage: scripts/build [--check]" ;;
+esac
+
+# Prints one line per problem; nothing means valid.
+read -r -d '' VALIDATE <<'JQ' || true
+def items: if (.items | type) == "array" then .items else [] end;
+def allowed: (.meta.extra_fields // {}) | if type == "object" then keys else [] end;
+
+  (if (.meta | type) != "object" then "meta: missing or not a mapping" else empty end),
+  (if .meta.theme != $theme then "meta.theme must be \"\($theme)\" (the file name), got \(.meta.theme | tojson)" else empty end),
+  (if (.items | type) != "array" or (.items | length) == 0 then "items: must be a non-empty list" else empty end),
+  (allowed as $allowed
+   | items[]
+   | if type != "object" then "item \(tojson): must be a mapping"
+     else
+       . as $it
+       | ($it.id | if type == "string" then . else "?" end) as $id
+       | (if ($it.id | type) != "string" then "item \($it | tojson): id missing"
+          elif ($it.id | test("^[a-z0-9]+(-[a-z0-9]+)*$") | not) then "\($id): id must be lowercase a-z/0-9 words joined by single hyphens"
+          elif ($it.id | length) > 20 then "\($id): id is longer than 20 characters"
+          else empty end),
+         (if ($it.name | type) != "string" or $it.name == "" then "\($id): name missing" else empty end),
+         (($it.extra // {})
+          | if type != "object" then "\($id): extra must be a mapping"
+            else keys[] | select(IN($allowed[]) | not) | "\($id): extra.\(.) is not declared in meta.extra_fields"
+            end)
+     end),
+  ([items[] | objects | .id | strings] | group_by(.) | map(select(length > 1) | .[0]) | .[] | "\(.): duplicate id")
+JQ
+
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+fail=0
+declare -A seen=()
+
+for src in "$NAMER_HOME"/sources/*; do
+  file=${src##*/}
+  case $file in *.yml | *.yaml | *.json) ;; *) continue ;; esac
+  theme=${file%.*}
+
+  if [[ -n ${seen[$theme]:-} ]]; then
+    echo "$file: theme '$theme' already has a source (${seen[$theme]}); keep only one" >&2
+    fail=1
+    continue
+  fi
+  seen[$theme]=$file
+
+  if ! json=$(to_json "$src" 2>&1) || ! jq -e . >/dev/null 2>&1 <<<"$json"; then
+    echo "$file: cannot parse" >&2
+    fail=1
+    continue
+  fi
+
+  problems=$(jq -r --arg theme "$theme" "$VALIDATE" <<<"$json")
+  if [[ -n $problems ]]; then
+    sed "s|^|$file: |" <<<"$problems" >&2
+    fail=1
+    continue
+  fi
+
+  jq -r '.items[].id' <<<"$json" >"$out/$theme.txt"
+done
+
+((fail == 0)) || die "sources are invalid, lists/ not updated"
+
+if ((check)); then
+  if ! diff -r "$out" "$NAMER_HOME/lists" >/dev/null 2>&1; then
+    diff -r "$out" "$NAMER_HOME/lists" >&2 || true
+    die "lists/ is out of date; run scripts/build"
+  fi
+  echo "ok: sources valid, lists/ up to date"
+else
+  mkdir -p "$NAMER_HOME/lists"
+  find "$NAMER_HOME/lists" -maxdepth 1 -name '*.txt' -delete
+  cp "$out"/*.txt "$NAMER_HOME/lists/" 2>/dev/null || true
+  for f in "$NAMER_HOME"/lists/*.txt; do
+    [[ -f $f ]] && printf '%-12s %4d\n' "$(basename "$f" .txt)" "$(wc -l <"$f")"
+  done
+fi

@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# namer: pick random names from themed lists.
+set -euo pipefail
+
+self=$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || printf '%s' "${BASH_SOURCE[0]}")
+NAMER_HOME=${NAMER_HOME:-$(cd "$(dirname "$self")/.." && pwd)}
+. "$NAMER_HOME/lib/common.sh"
+
+usage() {
+  cat <<'EOF'
+usage: namer <command> [args]
+
+  themes                         list themes and how many names each has
+  pick <theme> [options]         print random name(s)
+  list <theme> [options]         print all names
+  info <id> [--theme <theme>]    show everything known about a name
+
+options for pick and list:
+  -n <count>        how many names to pick (default 1, no repeats)
+  --where key=val   only items whose extra.key equals val (repeatable)
+  --name            print display names ("São Paulo") instead of ids ("sao-paulo")
+
+pick/list without --where or --name need only bash and coreutils.
+--where, --name and info need jq (and yq when the theme's source is YAML).
+EOF
+}
+
+theme_list() { printf '%s/lists/%s.txt' "$NAMER_HOME" "$1"; }
+
+check_theme() {
+  [[ -n ${1:-} ]] || die "missing theme (see: namer themes)"
+  [[ -f $(theme_list "$1") ]] || die "unknown theme '$1' (see: namer themes)"
+}
+
+# Random sample of N lines from stdin, without repeats.
+sample() {
+  if command -v shuf >/dev/null; then shuf -n "$1"
+  elif command -v gshuf >/dev/null; then gshuf -n "$1"
+  else awk 'BEGIN { srand() } { print rand() "\t" $0 }' | sort -n | head -n "$1" | cut -f2-
+  fi
+}
+
+# Print ids (or names) of a theme, filtered by --where pairs. Args: theme field pairs...
+select_items() {
+  local theme=$1 field=$2 src
+  shift 2
+  if [[ $field == id && $# -eq 0 ]]; then
+    cat "$(theme_list "$theme")"
+    return
+  fi
+  need jq "for --where / --name"
+  src=$(find_source "$NAMER_HOME" "$theme") || die "no single source for theme '$theme'"
+  to_json "$src" | jq -r --arg field "$field" '
+    ($ARGS.positional | map(index("=") as $i | {k: .[:$i], v: .[$i + 1:]})) as $where
+    | .items[]
+    | select(. as $it | all($where[]; ($it.extra[.k] // "" | tostring) == .v))
+    | .[$field]' --args "$@"
+}
+
+cmd_list() {
+  local theme=${1:-} field=id count= where=()
+  check_theme "$theme"
+  shift
+  while (($#)); do
+    case $1 in
+      -n) [[ ${2:-} =~ ^[1-9][0-9]*$ ]] || die "-n needs a positive number"; count=$2; shift 2 ;;
+      --where) [[ ${2:-} == *=* ]] || die "--where needs key=value"; where+=("$2"); shift 2 ;;
+      --name) field=name; shift ;;
+      *) die "unknown option '$1'" ;;
+    esac
+  done
+  local names
+  names=$(select_items "$theme" "$field" ${where[@]+"${where[@]}"})
+  [[ -n $names ]] || die "no names match"
+  if [[ -n $count ]]; then sample "$count" <<<"$names"; else printf '%s\n' "$names"; fi
+}
+
+cmd_pick() {
+  local args=("$@")
+  [[ " ${args[*]} " == *" -n "* ]] || args+=(-n 1)
+  cmd_list "${args[@]}"
+}
+
+cmd_themes() {
+  local f
+  for f in "$NAMER_HOME"/lists/*.txt; do
+    [[ -f $f ]] && printf '%-12s %4d\n' "$(basename "$f" .txt)" "$(wc -l <"$f" | tr -d ' ')"
+  done
+}
+
+cmd_info() {
+  local id=${1:-} only= f theme src found=0
+  [[ -n $id ]] || die "usage: namer info <id> [--theme <theme>]"
+  shift
+  if [[ ${1:-} == --theme ]]; then check_theme "${2:-}"; only=$2; fi
+  need jq "for info"
+  for f in "$NAMER_HOME"/lists/*.txt; do
+    theme=$(basename "$f" .txt)
+    [[ -z $only || $theme == "$only" ]] || continue
+    grep -qxF -- "$id" "$f" || continue
+    src=$(find_source "$NAMER_HOME" "$theme") || continue
+    ((found++)) && echo
+    to_json "$src" | jq -r --arg id "$id" --arg theme "$theme" '
+      .items[] | select(.id == $id)
+      | "\($theme)/\(.id)", "  name: \(.name)",
+        ((.extra // {}) | to_entries[] | "  \(.key): \(.value)")'
+  done
+  ((found)) || die "no name '$id' in any theme"
+}
+
+case ${1:-} in
+  themes) shift; cmd_themes "$@" ;;
+  pick) shift; cmd_pick "$@" ;;
+  list) shift; cmd_list "$@" ;;
+  info) shift; cmd_info "$@" ;;
+  -h | --help | help | "") usage ;;
+  *) usage >&2; exit 1 ;;
+esac
