@@ -88,7 +88,7 @@ bad "empty items" "non-empty list" t.json '{"meta": {"theme": "t"}, "items": []}
 bad "broken json" "cannot parse" t.json '{"meta": '
 home=$(scratch dup "$repo/sources/spacecraft.yml")
 printf '{"meta":{"theme":"spacecraft"},"items":[{"id":"a","name":"A"}]}\n' >"$home/sources/spacecraft.json"
-expect "rejects: theme with both yml and json" 1 "already has a source" -- "$home/scripts/build"
+expect "rejects: theme with both yml and json" 1 "more than one source" -- "$home/scripts/build"
 
 echo "check mode"
 home=$(scratch stale "$repo/sources/spacecraft.yml")

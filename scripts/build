@@ -33,7 +33,9 @@ def allowed: (.meta.extra_fields // {}) | if type == "object" then keys else [] 
           elif ($it.id | test("^[a-z0-9]+(-[a-z0-9]+)*$") | not) then "\($id): id must be lowercase a-z/0-9 words joined by single hyphens"
           elif ($it.id | length) > 20 then "\($id): id is longer than 20 characters"
           else empty end),
-         (if ($it.name | type) != "string" or $it.name == "" then "\($id): name missing" else empty end),
+         (if ($it.name | type) != "string" or $it.name == "" then "\($id): name missing"
+          elif ($it.name | test("[[:cntrl:]]")) then "\($id): name contains a tab, newline or other control character"
+          else empty end),
          (($it.extra // {})
           | if type != "object" then "\($id): extra must be a mapping"
             else keys[] | select(IN($allowed[]) | not) | "\($id): extra.\(.) is not declared in meta.extra_fields"
@@ -45,21 +47,22 @@ JQ
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 fail=0
-declare -A seen=()
 
-for src in "$NAMER_HOME"/sources/*; do
-  file=${src##*/}
-  case $file in *.yml | *.yaml | *.json) ;; *) continue ;; esac
-  theme=${file%.*}
-
-  if [[ -n ${seen[$theme]:-} ]]; then
-    echo "$file: theme '$theme' already has a source (${seen[$theme]}); keep only one" >&2
+while IFS= read -r theme; do
+  if [[ ! $theme =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+    echo "sources/$theme.*: theme name must be lowercase a-z/0-9 words joined by single hyphens" >&2
     fail=1
     continue
   fi
-  seen[$theme]=$file
+  if ! src=$(find_source "$NAMER_HOME" "$theme"); then
+    echo "theme '$theme' has more than one source file; keep only one" >&2
+    fail=1
+    continue
+  fi
+  file=${src##*/}
 
-  if ! json=$(to_json "$src" 2>&1) || ! jq -e . >/dev/null 2>&1 <<<"$json"; then
+  # to_json's own errors (yq missing, parse errors) go straight to stderr
+  if ! json=$(to_json "$src") || ! jq -e . >/dev/null 2>&1 <<<"$json"; then
     echo "$file: cannot parse" >&2
     fail=1
     continue
@@ -73,7 +76,9 @@ for src in "$NAMER_HOME"/sources/*; do
   fi
 
   jq -r '.items[].id' <<<"$json" >"$out/$theme.txt"
-done
+done < <(for src in "$NAMER_HOME"/sources/*.{yml,yaml,json}; do
+  [[ -f $src ]] && { src=${src##*/}; printf '%s\n' "${src%.*}"; }
+done | sort -u)
 
 ((fail == 0)) || die "sources are invalid, lists/ not updated"
 

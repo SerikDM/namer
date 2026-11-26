@@ -73,7 +73,9 @@ pair_items() {
 sample() {
   if command -v shuf >/dev/null; then shuf -n "$1"
   elif command -v gshuf >/dev/null; then gshuf -n "$1"
-  else awk 'BEGIN { srand() } { print rand() "\t" $0 }' | sort -n | head -n "$1" | cut -f2-
+  # seed from $RANDOM: srand() alone uses the time in seconds on some awks.
+  # The last awk reads all input, so nothing upstream dies of SIGPIPE.
+  else awk -v seed="$RANDOM" 'BEGIN { srand(seed) } { print rand() "\t" $0 }' | sort -n | cut -f2- | awk -v n="$1" 'NR <= n'
   fi
 }
 
@@ -146,22 +148,28 @@ cmd_pick() {
 
 cmd_themes() {
   local f
+  (($# == 0)) || die "usage: namer themes"
   for f in "$NAMER_HOME"/lists/*.txt; do
     [[ -f $f ]] && printf '%-12s %4d\n' "$(basename "$f" .txt)" "$(wc -l <"$f" | tr -d ' ')"
   done
 }
 
 cmd_info() {
-  local id=${1:-} only= f theme src found=0
-  [[ -n $id ]] || die "usage: namer info <id> [--theme <theme>]"
+  local id=${1:-} only= f theme src found=0 usage="usage: namer info <id> [--theme <theme>]"
+  [[ -n $id && $id != -* ]] || die "$usage"
   shift
-  if [[ ${1:-} == --theme ]]; then check_theme "${2:-}"; only=$2; fi
+  if (($#)); then
+    [[ $# -eq 2 && $1 == --theme ]] || die "$usage"
+    [[ $2 != *+* ]] || die "info takes a single theme, not '$2'"
+    check_theme "$2"
+    only=$2
+  fi
   need jq "for info"
   for f in "$NAMER_HOME"/lists/*.txt; do
     theme=$(basename "$f" .txt)
     [[ -z $only || $theme == "$only" ]] || continue
     grep -qxF -- "$id" "$f" || continue
-    src=$(find_source "$NAMER_HOME" "$theme") || continue
+    src=$(find_source "$NAMER_HOME" "$theme") || die "no single source for theme '$theme'"
     ((found++)) && echo
     to_json "$src" | jq -r --arg id "$id" --arg theme "$theme" '
       .items[] | select(.id == $id)
